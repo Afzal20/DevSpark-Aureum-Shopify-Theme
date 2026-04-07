@@ -15,9 +15,11 @@
   },
   "cart": {
     "checkout": "Checkout",
-    "title": "Cart",
-    "update": "Update",
-    "remove": "Remove"
+    "title": "Your cart",
+    "update": "Update cart",
+    "remove": "Remove",
+    "empty": "Your cart is empty",
+    "subtotal": "Subtotal"
   },
   "customers": {
     "login": {
@@ -29,6 +31,9 @@
   },
   "collections": {
     "title": "Collections"
+  },
+  "collection": {
+    "manual_load": "Manual load"
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -46,7 +51,18 @@
     "title": "Search",
     "placeholder": "Search articles, pages, or products",
     "submit": "Search",
-    "no_results_html": "No results found for {{ terms }}",
-    "results_for_html": "{{ count }} results found for {{ terms }}"
+    "no_results_html": "No results found for <em>{{ terms }}</em>",
+    "results_for_html": "{{ count }} results found for <em>{{ terms }}</em>"
+  },
+  "product": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "buy_now": "Buy now",
+    "quantity": "Quantity",
+    "size": "Size",
+    "color": "Color",
+    "details": "Details",
+    "shipping": "Shipping",
+    "returns": "Returns"
   }
 }

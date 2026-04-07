@@ -1,0 +1,109 @@
+{% doc %}
+  Renders a product card used in collections, featured grids, etc.
+
+  @param {product} product - The product object to display
+  @param {string} [badge_text] - Optional badge text (e.g. "New", "Sale")
+  @param {string} [badge_type] - Badge style: accent | cta | danger | success (default: accent)
+  @param {boolean} [show_vendor] - Show vendor name (default: false)
+  @param {boolean} [show_rating] - Show star rating (default: true)
+  @param {boolean} [show_cta] - Show add-to-cart button (default: true)
+
+  @example
+  {% render 'product-card', product: product, badge_text: 'Sale', badge_type: 'danger' %}
+{% enddoc %}
+
+{%- liquid
+  assign show_vendor = show_vendor | default: false
+  assign show_rating = show_rating | default: true
+  assign show_cta    = show_cta    | default: true
+  assign badge_type  = badge_type  | default: 'accent'
+  assign current_variant = product.selected_or_first_available_variant
+  assign compare_price = current_variant.compare_at_price
+  assign price        = current_variant.price
+  if compare_price > price
+    assign on_sale = true
+  endif
+-%}
+
+<article class="product-card" data-product-id="{{ product.id }}">
+  {%- comment -%} Media {%- endcomment -%}
+  <div class="product-card__media">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 600, height: 600, crop: 'center' | image_tag: loading: 'lazy', decoding: 'async', alt: product.title }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+
+    {%- comment -%} Badges {%- endcomment -%}
+    <div class="product-card__badges">
+      {%- if badge_text -%}
+        <span class="badge badge--{{ badge_type }}">{{ badge_text }}</span>
+      {%- elsif on_sale -%}
+        <span class="badge badge--danger">Sale</span>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Wishlist {%- endcomment -%}
+    <button class="product-card__wishlist" aria-label="Add to wishlist" data-product-id="{{ product.id }}" id="wishlist-{{ product.id }}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+    </button>
+  </div>
+
+  {%- comment -%} Body {%- endcomment -%}
+  <div class="product-card__body">
+    {%- if show_vendor and product.vendor != blank -%}
+      <p class="product-card__vendor">{{ product.vendor }}</p>
+    {%- endif -%}
+
+    <a href="{{ product.url }}" class="product-card__title">{{ product.title }}</a>
+
+    {%- if show_rating -%}
+      {%- render 'star-rating', rating: product.metafields.reviews.rating.value, review_count: product.metafields.reviews.rating_count -%}
+    {%- endif -%}
+
+    <div class="product-card__pricing">
+      <span class="product-card__price">{{ price | money }}</span>
+      {%- if on_sale -%}
+        <span class="product-card__price--compare">{{ compare_price | money }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if show_cta -%}
+    <div class="product-card__footer">
+      {%- if current_variant.available -%}
+        <form action="{{ routes.cart_add_url }}" method="post" id="add-to-cart-{{ product.id }}">
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="btn btn--cta btn--full" id="atc-btn-{{ product.id }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            Add to cart
+          </button>
+        </form>
+      {%- else -%}
+        <button class="btn btn--ghost btn--full" disabled>Sold out</button>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</article>
+
+{% stylesheet %}
+  .product-card__footer form { margin: 0; }
+  .placeholder-svg { width: 100%; aspect-ratio: 1/1; }
+  .product-card__media {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--color-surface, #f4f4f4);
+  }
+  .product-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+{% endstylesheet %}

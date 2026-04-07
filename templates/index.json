@@ -9,12 +9,71 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
-      "settings": {}
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "New Season. New Style.",
+        "subheading": "Discover the latest collections curated for you.",
+        "cta_label": "Shop Now",
+        "badge_text": "New Arrivals",
+        "badge_style": "cta",
+        "cta_style": "cta",
+        "cta2_label": "Explore collections",
+        "alignment": "center",
+        "overlay_opacity": 35
+      }
+    },
+    "collections": {
+      "type": "collections-grid",
+      "block_order": ["col1", "col2", "col3"],
+      "blocks": {
+        "col1": {
+          "type": "collection",
+          "settings": {
+            "eyebrow": "Women",
+            "title": "Women's Collection",
+            "cta_label": "Shop Women",
+            "size_class": "collection-card--wide"
+          }
+        },
+        "col2": {
+          "type": "collection",
+          "settings": {
+            "eyebrow": "Men",
+            "title": "Men's Collection",
+            "cta_label": "Shop Men"
+          }
+        },
+        "col3": {
+          "type": "collection",
+          "settings": {
+            "eyebrow": "Kids",
+            "title": "Kids",
+            "cta_label": "Shop Kids"
+          }
+        }
+      },
+      "settings": {
+        "heading": "Shop by Category",
+        "heading_alignment": "center"
+      }
+    },
+    "featured": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Featured Products",
+        "subheading": "Hand-picked styles for the season.",
+        "badge_text": "Popular",
+        "heading_alignment": "center",
+        "products_to_show": 8,
+        "columns_desktop": "4",
+        "columns_mobile": "2",
+        "show_vendor": false,
+        "show_rating": true,
+        "show_cta": true,
+        "show_view_all": true
+      }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["hero", "collections", "featured"]
 }

@@ -1,19 +1,43 @@
-{% comment %}
-  This section is used in the 404 template to render page shown when customers
-  enter an invalid store URL.
+<div class="not-found-page" id="not-found-page">
+  <div class="not-found-page__illustration" aria-hidden="true">404</div>
+  <h1 class="not-found-page__title">{{ '404.not_found' | t }}</h1>
+  <p class="not-found-page__sub">The page you're looking for doesn't exist or has been moved.</p>
+  <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary btn--lg" id="404-shop-btn">
+    {{ '404.back_to_shopping' | t }}
+  </a>
+</div>
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/404
-{% endcomment %}
-
-<h1>{{ '404.title' | t }}</h1>
-
-<p>
-  {{ '404.not_found' | t }}
-</p>
-
-<a href="{{ routes.all_products_collection_url }}">
-  {{ '404.back_to_shopping' | t }}
-</a>
+{% stylesheet %}
+.not-found-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-5);
+  padding: var(--space-24) var(--space-4);
+  min-height: 60svh;
+}
+.not-found-page__illustration {
+  font-size: clamp(5rem, 20vw, 12rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  background: linear-gradient(135deg, var(--color-text) 0%, #9ca3af 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  animation: heroFadeUp 0.6s ease forwards;
+}
+.not-found-page__title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+.not-found-page__sub {
+  color: var(--color-text-muted);
+  max-width: 400px;
+}
+{% endstylesheet %}
 
 {% schema %}
 {

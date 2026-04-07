@@ -1,0 +1,236 @@
+<div class="hero {% if section.settings.full_height %}hero--full{% endif %}" style="--hero-bg: {{ section.settings.background_color | default: 'var(--color-bg)' }}">
+  {%- if section.settings.image != blank -%}
+    <div class="hero__bg-media">
+      {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'eager', class: 'hero__bg-img', alt: section.settings.heading }}
+      {%- if section.settings.overlay_opacity > 0 -%}
+        <div class="hero__overlay" style="--overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}"></div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="hero__content {% if section.settings.image != blank %}hero__content--on-image{% endif %} text-{{ section.settings.alignment }}">
+    {%- if section.settings.badge_text != blank -%}
+      <span class="badge badge--{{ section.settings.badge_style }} hero__badge">{{ section.settings.badge_text }}</span>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h1 class="hero__heading">{{ section.settings.heading }}</h1>
+    {%- endif -%}
+
+    {%- if section.settings.subheading != blank -%}
+      <p class="hero__subheading">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.cta_label != blank or section.settings.cta2_label != blank -%}
+      <div class="hero__ctas">
+        {%- if section.settings.cta_label != blank -%}
+          <a href="{{ section.settings.cta_url }}" class="btn btn--{{ section.settings.cta_style }} btn--lg" id="hero-cta-primary">
+            {{ section.settings.cta_label }}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.cta2_label != blank -%}
+          <a href="{{ section.settings.cta2_url }}" class="btn btn--ghost btn--lg" id="hero-cta-secondary">
+            {{ section.settings.cta2_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hero-bg);
+  min-height: 520px;
+  overflow: hidden;
+}
+.hero--full { min-height: 100svh; }
+
+.hero__bg-media {
+  position: absolute;
+  inset: 0;
+}
+.hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,var(--overlay-opacity));
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: var(--space-16) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  animation: heroFadeUp 0.7s ease forwards;
+}
+.hero__content--on-image { color: #fff; }
+.hero__content.text-center { align-items: center; text-align: center; }
+.hero__content.text-left   { align-items: flex-start; text-align: left; }
+.hero__content.text-right  { align-items: flex-end; text-align: right; }
+
+.hero__badge { font-size: var(--font-size-xs); }
+.hero__heading {
+  font-size: clamp(var(--font-size-2xl), 5vw, var(--font-size-4xl));
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.hero__subheading {
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  max-width: 560px;
+  opacity: 0.85;
+}
+.hero__ctas {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 640px) {
+  .hero { min-height: 420px; }
+  .hero__content { padding: var(--space-10) var(--space-4); }
+  .hero__ctas { flex-direction: column; }
+  .hero__ctas .btn { width: 100%; justify-content: center; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Image overlay opacity",
+      "min": 0, "max": 80, "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color (no image)",
+      "default": "#f8f7f4"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_height",
+      "label": "Full viewport height",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Content alignment",
+      "options": [
+        { "value": "left",   "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right",  "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text"
+    },
+    {
+      "type": "select",
+      "id": "badge_style",
+      "label": "Badge style",
+      "options": [
+        { "value": "accent",  "label": "Dark" },
+        { "value": "cta",     "label": "Yellow" },
+        { "value": "danger",  "label": "Red" },
+        { "value": "success", "label": "Green" },
+        { "value": "ghost",   "label": "Ghost" }
+      ],
+      "default": "cta"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Welcome to our store"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Discover the latest trends in fashion and lifestyle."
+    },
+    {
+      "type": "header",
+      "content": "Primary CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "cta_style",
+      "label": "Button style",
+      "options": [
+        { "value": "primary", "label": "Dark" },
+        { "value": "cta",     "label": "Yellow" },
+        { "value": "secondary","label": "Outline" }
+      ],
+      "default": "cta"
+    },
+    {
+      "type": "header",
+      "content": "Secondary CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta2_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "cta2_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,47 +1,456 @@
-{% comment %}
-  This section is used in the collection template to render collection page
-  listing all products within a collection.
+{%- comment -%}
+  Collection page — filterable, sortable product grid.
+{%- endcomment -%}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
-{% endcomment %}
+{%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
 
-<h1>{{ collection.title }}</h1>
+<div class="collection-page" id="collection-page" data-section-id="{{ section.id }}">
 
-<div class="collection-products">
-  {% paginate collection.products by 20 %}
-    {% for product in collection.products %}
-      <div class="collection-product">
-        {% if product.featured_image %}
-          {% render 'image',
-            class: 'collection-product__image',
-            image: product.featured_image,
-            url: product.url,
-            width: 400,
-            height: 400,
-            crop: 'center'
-          %}
-        {% endif %}
-        <div class="collection-product__content">
-          <p>{{ product.title | escape | link_to: product.url }}</p>
-          <p>{{ product.price | money }}</p>
-        </div>
+  {%- comment -%} Collection hero {%- endcomment -%}
+  <div class="collection-hero {% if collection.image %}collection-hero--has-image{% endif %}">
+    {%- if collection.image -%}
+      <div class="collection-hero__media">
+        {{ collection.image | image_url: width: 1400, height: 400, crop: 'center' | image_tag: loading: 'eager', alt: collection.title }}
+        <div class="collection-hero__overlay"></div>
       </div>
-    {% endfor %}
+    {%- endif -%}
+    <div class="collection-hero__content">
+      <h1 class="collection-hero__title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <p class="collection-hero__description">{{ collection.description | strip_html | truncatewords: 30 }}</p>
+      {%- endif -%}
+    </div>
+  </div>
 
-    {{ paginate | default_pagination }}
-  {% endpaginate %}
+  {%- comment -%} Toolbar {%- endcomment -%}
+  <div class="collection-toolbar">
+    <p class="collection-toolbar__count text-muted text-sm">{{ collection.products_count }} {{ 'collections.title' | t | downcase }}</p>
+
+    <div class="collection-toolbar__controls">
+      {%- comment -%} Sort {%- endcomment -%}
+      <div class="collection-sort" id="collection-sort">
+        <label for="SortBy" class="sr-only">Sort</label>
+        <select name="sort_by" id="SortBy" class="form-input collection-sort__select">
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+      </div>
+
+      {%- comment -%} View toggle {%- endcomment -%}
+      <div class="collection-view-toggle" role="group" aria-label="View mode">
+        <button class="collection-view-btn is-active" data-view="grid-4" id="view-grid-4" aria-label="4-column grid">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="0" y="0" width="7" height="7" rx="1"/>
+            <rect x="9" y="0" width="7" height="7" rx="1"/>
+            <rect x="0" y="9" width="7" height="7" rx="1"/>
+            <rect x="9" y="9" width="7" height="7" rx="1"/>
+          </svg>
+        </button>
+        <button class="collection-view-btn" data-view="grid-2" id="view-grid-2" aria-label="2-column grid">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="0" y="0" width="7" height="16" rx="1"/>
+            <rect x="9" y="0" width="7" height="16" rx="1"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Content area {%- endcomment -%}
+  <div class="collection-content">
+    {%- comment -%} Active filters {%- endcomment -%}
+    {%- if current_tags.size > 0 -%}
+      <div class="collection-tags" id="collection-tags">
+        {%- for tag in current_tags -%}
+          <a href="{{ tag | link_to_remove_tag: tag }}" class="badge badge--ghost collection-tag">
+            {{ tag }}
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Product grid with progressive loading {%- endcomment -%}
+    {%- if collection.products.size > 0 -%}
+      {%- paginate collection.products by 15 -%}
+        <div class="product-grid collection-grid" id="collection-grid" data-container-id="collection-grid">
+          {%- for product in collection.products -%}
+            {%- render 'product-card', product: product, show_vendor: section.settings.show_vendor, show_rating: section.settings.show_rating -%}
+          {%- endfor -%}
+        </div>
+
+        <div class="collection-pagination-data" id="collection-pagination-data" data-next-url="{% if paginate.next %}{{ paginate.next.url }}{% endif %}" hidden></div>
+
+        <div class="collection-infinite-controls" id="collection-infinite-controls">
+          <div class="collection-infinite-sentinel" id="collection-infinite-sentinel" aria-hidden="true"></div>
+        </div>
+      {%- endpaginate -%}
+    {%- else -%}
+      <div class="empty-state">
+        <span class="empty-state__icon">🛍</span>
+        <p class="empty-state__title">No products found</p>
+        <p>Try adjusting your filters or browse other categories.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">View all products</a>
+      </div>
+    {%- endif -%}
+  </div>
 </div>
 
 {% stylesheet %}
-  .collection-products {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
-  }
+/* ── Collection hero ─────────────────────────────────────────── */
+.collection-hero {
+  position: relative;
+  padding-block: var(--space-10);
+  background: var(--color-bg);
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+.collection-hero--has-image { min-height: 260px; display: flex; align-items: center; justify-content: center; }
+.collection-hero__media { position: absolute; inset: 0; }
+.collection-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+.collection-hero__overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
+.collection-hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+}
+.collection-hero--has-image .collection-hero__content { color: #fff; }
+.collection-hero__title {
+  font-size: clamp(var(--font-size-xl), 4vw, var(--font-size-3xl));
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.collection-hero__description { font-size: var(--font-size-base); max-width: 520px; opacity: 0.85; }
+
+/* ── Toolbar ──────────────────────────────────────────────────── */
+.collection-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+.collection-toolbar__controls { display: flex; align-items: center; gap: var(--space-3); }
+.collection-sort__select {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+  min-width: 180px;
+}
+
+/* View toggle */
+.collection-view-toggle {
+  display: flex;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.collection-view-btn {
+  padding: var(--space-2) var(--space-3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: all var(--transition-fast);
+}
+.collection-view-btn.is-active { background: var(--color-accent); color: #fff; }
+
+/* Active filter tags */
+.collection-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.collection-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: all var(--transition-fast);
+}
+.collection-tag:hover { border-color: var(--color-badge); color: var(--color-badge); }
+
+/* Product grid defaults */
+.collection-grid { grid-template-columns: repeat(6, 1fr); }
+.collection-grid.view-2 { grid-template-columns: repeat(2, 1fr); }
+
+.collection-infinite-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  margin-top: var(--space-6);
+}
+
+.collection-infinite-sentinel {
+  width: 100%;
+  height: 1px;
+}
+
+.product-card--virtualized {
+  contain: content;
+}
+
+.product-card__virtual-placeholder {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+
+@media (max-width: 1024px) { .collection-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 768px)  { .collection-grid { grid-template-columns: repeat(3, 1fr); } .collection-view-toggle { display: none; } }
+@media (max-width: 480px)  { .collection-grid { gap: var(--space-3); } }
 {% endstylesheet %}
+
+{% javascript %}
+(function () {
+  const viewBtns = document.querySelectorAll('.collection-view-btn');
+  const grid     = document.getElementById('collection-grid');
+  const sortSelect = document.getElementById('SortBy');
+  const pageRoot = document.getElementById('collection-page');
+  const sectionId = pageRoot ? pageRoot.dataset.sectionId : '';
+  const paginationData = document.getElementById('collection-pagination-data');
+  const sentinel = document.getElementById('collection-infinite-sentinel');
+  const manualLoadBtn = document.getElementById('collection-manual-load');
+
+  let nextUrl = paginationData ? paginationData.dataset.nextUrl : '';
+  let loading = false;
+  let autoLoadEnabled = true;
+  let observer;
+  let imageObserver;
+  let ticking = false;
+
+  // View toggle functionality
+  viewBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      viewBtns.forEach(function(b) { b.classList.remove('is-active'); });
+      this.classList.add('is-active');
+      if (grid) {
+        grid.classList.remove('view-2');
+        if (this.dataset.view === 'grid-2') grid.classList.add('view-2');
+      }
+    });
+  });
+
+  // Sort functionality without page reload
+  if (sortSelect) {
+    sortSelect.addEventListener('change', function() {
+      const sortValue = this.value;
+      const currentUrl = new URL(window.location);
+      
+      // Remove page parameter to avoid pagination
+      currentUrl.searchParams.delete('page');
+      
+      // Update sort parameter
+      currentUrl.searchParams.set('sort_by', sortValue);
+      
+      // Reload page with new sort but no pagination
+      window.location.href = currentUrl.toString();
+    });
+  }
+
+  function decodeImages(scope) {
+    scope.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('decoding', 'async');
+      if (!img.hasAttribute('loading')) {
+        img.setAttribute('loading', 'lazy');
+      }
+    });
+  }
+
+  function virtualizeCard(card) {
+    if (!card || card.dataset.virtualized === 'true') return;
+
+    const cardHeight = Math.max(card.offsetHeight, 220);
+    card.dataset.virtualHeight = String(cardHeight);
+    card.dataset.virtualMarkup = encodeURIComponent(card.innerHTML);
+    card.dataset.virtualized = 'true';
+    card.classList.add('product-card--virtualized');
+    card.style.minHeight = cardHeight + 'px';
+    card.innerHTML = '<div class="product-card__virtual-placeholder" style="height:' + cardHeight + 'px"></div>';
+  }
+
+  function restoreCard(card) {
+    if (!card || card.dataset.virtualized !== 'true') return;
+
+    const markup = card.dataset.virtualMarkup ? decodeURIComponent(card.dataset.virtualMarkup) : '';
+    if (!markup) return;
+
+    card.innerHTML = markup;
+    card.dataset.virtualized = 'false';
+    card.classList.remove('product-card--virtualized');
+    card.style.minHeight = '';
+
+    decodeImages(card);
+    observeCardImages(card);
+  }
+
+  function observeCardImages(card) {
+    if (!imageObserver || !card) return;
+    card.querySelectorAll('img').forEach(function (img) {
+      imageObserver.observe(img);
+    });
+  }
+
+  function applyVirtualList() {
+    if (!grid) return;
+
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    const cards = Array.from(grid.children);
+
+    cards.forEach(function (card) {
+      const rect = card.getBoundingClientRect();
+      const isFarAbove = rect.bottom < -1000;
+      const isFarBelow = rect.top > viewportHeight + 1000;
+
+      if (isFarAbove || isFarBelow) {
+        virtualizeCard(card);
+      } else {
+        restoreCard(card);
+      }
+    });
+  }
+
+  function onScrollOrResize() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      applyVirtualList();
+      ticking = false;
+    });
+  }
+
+  async function loadNextProducts() {
+    if (!grid || !sectionId || !nextUrl || loading) return;
+
+    loading = true;
+
+    try {
+      const requestUrl = new URL(nextUrl, window.location.origin);
+      requestUrl.searchParams.set('sections', sectionId);
+
+      const response = await fetch(requestUrl.toString(), {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+      });
+
+      if (!response.ok) {
+        throw new Error('Request failed');
+      }
+
+      const sections = await response.json();
+      const sectionHtml = sections[sectionId];
+
+      if (!sectionHtml) {
+        throw new Error('Section payload missing');
+      }
+
+      const doc = new DOMParser().parseFromString(sectionHtml, 'text/html');
+      const incomingGrid = doc.getElementById('collection-grid');
+      const incomingPaginationData = doc.getElementById('collection-pagination-data');
+
+      if (!incomingGrid) {
+        throw new Error('Product grid missing');
+      }
+
+      const fragment = document.createDocumentFragment();
+      const appendedCards = [];
+      Array.from(incomingGrid.children).forEach(function (card) {
+        card.dataset.virtualized = 'false';
+        appendedCards.push(card);
+        fragment.appendChild(card);
+      });
+
+      grid.appendChild(fragment);
+      appendedCards.forEach(function (card) {
+        decodeImages(card);
+        observeCardImages(card);
+      });
+      applyVirtualList();
+
+      nextUrl = incomingPaginationData ? incomingPaginationData.dataset.nextUrl : '';
+
+      if (manualLoadBtn) {
+        manualLoadBtn.hidden = true;
+      }
+      autoLoadEnabled = true;
+    } catch (error) {
+      autoLoadEnabled = false;
+
+      if (manualLoadBtn) {
+        manualLoadBtn.hidden = false;
+      }
+    } finally {
+      loading = false;
+    }
+  }
+
+  if (grid && sentinel) {
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && autoLoadEnabled) {
+          loadNextProducts();
+        }
+      });
+    }, { rootMargin: '200px 0px' });
+
+    imageObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const img = entry.target;
+        img.setAttribute('decoding', 'async');
+        if (!img.hasAttribute('loading')) {
+          img.setAttribute('loading', 'lazy');
+        }
+      });
+    }, { rootMargin: '200px 0px' });
+
+    Array.from(grid.children).forEach(function (card) {
+      card.dataset.virtualized = card.dataset.virtualized || 'false';
+      decodeImages(card);
+      observeCardImages(card);
+    });
+
+    applyVirtualList();
+
+    observer.observe(sentinel);
+  }
+
+  if (manualLoadBtn) {
+    manualLoadBtn.addEventListener('click', function () {
+      autoLoadEnabled = true;
+      loadNextProducts();
+    });
+  }
+
+  window.addEventListener('scroll', onScrollOrResize, { passive: true });
+  window.addEventListener('resize', onScrollOrResize);
+})();
+{% endjavascript %}
 
 {% schema %}
 {
   "name": "t:general.collection",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show rating",
+      "default": true
+    }
+  ]
 }
 {% endschema %}

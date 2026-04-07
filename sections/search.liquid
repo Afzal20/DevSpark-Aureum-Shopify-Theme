@@ -1,65 +1,136 @@
-{% comment %}
-  This section is used in the search template to render search results for
-  products, articles, and pages.
+{%- comment -%}
+  Search results page
+{%- endcomment -%}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/search
-{% endcomment %}
+<div class="search-page" id="search-page">
+  <h1 class="search-page__title">{{ 'search.title' | t }}</h1>
 
-<h1>{{ 'search.title' | t }}</h1>
-
-<form action="{{ routes.search_url }}" method="get" role="search">
-  <input
-    type="search"
-    size="50"
-    name="q"
-    value="{{ search.terms | escape }}"
-    placeholder="{{ 'search.placeholder' | t }}"
-  >
-  <button type="submit">{{ 'search.submit' | t }}</button>
-</form>
-
-{% if search.performed %}
-  {% if search.results_count == 0 %}
-    <p>{{ 'search.no_results_html' | t: terms: search.terms }}</p>
-  {% else %}
-    <p>{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
-
-    <div class="search-results">
-      {% paginate search.results by 20 %}
-        {% # Search result items may be an article, a page, or a product. %}
-        {% for result in search.results %}
-          <div class="search-result">
-            {% assign featured_image = result.featured_image | default: result.image %}
-            {% if featured_image %}
-              {% render 'image', class: 'search-result__image', image: featured_image, url: result.url, width: 400 %}
-            {% endif %}
-            <div class="search-result__content">
-              <p>
-                {{ result.title | link_to: result.url }}
-                {% if result.price %}
-                  {{ result.price | money_with_currency }}
-                {% endif %}
-              </p>
-            </div>
-          </div>
-        {% endfor %}
-
-        {{ paginate | default_pagination }}
-      {% endpaginate %}
+  {%- comment -%} Search form {%- endcomment -%}
+  <form action="{{ routes.search_url }}" method="get" class="search-form" id="search-form" role="search">
+    <div class="search-form__inner">
+      <svg class="search-form__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        class="form-input search-form__input"
+        id="search-input"
+        placeholder="{{ 'search.placeholder' | t }}"
+        autocomplete="off"
+        aria-label="{{ 'search.placeholder' | t }}"
+      >
+      <button type="submit" class="btn btn--primary search-form__submit" id="search-submit">
+        {{ 'search.submit' | t }}
+      </button>
     </div>
-  {% endif %}
-{% endif %}
+  </form>
+
+  {%- if search.performed -%}
+    {%- comment -%} Results count {%- endcomment -%}
+    <p class="search-page__meta text-muted">
+      {%- if search.results_count == 0 -%}
+        {{ 'search.no_results_html' | t: terms: search.terms }}
+      {%- else -%}
+        {{ 'search.results_for_html' | t: count: search.results_count, terms: search.terms }}
+      {%- endif -%}
+    </p>
+
+    {%- if search.results_count > 0 -%}
+      {%- paginate search.results by 24 -%}
+        <div class="product-grid search-results" id="search-results">
+          {%- for result in search.results -%}
+            {%- if result.object_type == 'product' -%}
+              {%- render 'product-card', product: result -%}
+            {%- else -%}
+              <article class="search-result-card" id="search-result-{{ result.id }}">
+                <a href="{{ result.url }}" class="search-result-card__link">
+                  <div class="search-result-card__type text-muted text-sm">
+                    {{ result.object_type | capitalize }}
+                  </div>
+                  <h3 class="search-result-card__title">{{ result.title }}</h3>
+                  {%- if result.body != blank -%}
+                    <p class="search-result-card__excerpt text-muted text-sm">
+                      {{ result.body | strip_html | truncatewords: 20 }}
+                    </p>
+                  {%- endif -%}
+                </a>
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" aria-label="Search results pagination" id="search-pagination">
+            {{ paginate | default_pagination }}
+          </nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- else -%}
+      <div class="empty-state">
+        <span class="empty-state__icon">🔍</span>
+        <p class="empty-state__title">No results found</p>
+        <p>Try searching for something different.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary" id="search-browse-all">Browse all products</a>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
 
 {% stylesheet %}
-  .search-results {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  }
-  .search-results .prev,
-  .search-results .page,
-  .search-results .next {
-    grid-column: 1 / -1;
-  }
+.search-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-block: var(--space-10) var(--space-16);
+}
+.search-page__title {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.search-form__inner {
+  display: flex;
+  gap: var(--space-2);
+  max-width: 640px;
+  position: relative;
+  align-items: center;
+}
+.search-form__icon {
+  position: absolute;
+  left: var(--space-4);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+.search-form__input {
+  padding-left: calc(var(--space-4) + 28px);
+  flex: 1;
+}
+.search-page__meta { font-size: var(--font-size-sm); }
+
+.search-result-card {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base);
+}
+.search-result-card:hover { box-shadow: var(--shadow-md); }
+.search-result-card__link {
+  display: block;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.search-result-card__title { font-weight: 600; font-size: var(--font-size-base); }
+.search-result-card__excerpt { line-height: 1.5; }
+
+.search-results { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 900px) { .search-results { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .search-results { grid-template-columns: repeat(2, 1fr); } .search-form__submit { display: none; } }
 {% endstylesheet %}
 
 {% schema %}

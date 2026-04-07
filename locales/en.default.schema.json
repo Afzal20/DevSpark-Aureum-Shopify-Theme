@@ -21,7 +21,7 @@
     "main": "Main",
     "page": "Page",
     "password": "Password",
-    "primary": "Primary",
+    "primary": "Primary font",
     "product": "Product",
     "row": "Row",
     "search": "Search",
@@ -35,8 +35,8 @@
   },
   "labels": {
     "alignment": "Alignment",
-    "background": "Background",
-    "foreground": "Foreground",
+    "background": "Background color",
+    "foreground": "Text color",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
     "input_corner_radius": "Input corner radius",
@@ -73,5 +73,7 @@
       "subtitle": "Subtitle",
       "normal": "Normal text"
     },
+    "full": "Full width",
+    "narrow": "Narrow"
   }
 }

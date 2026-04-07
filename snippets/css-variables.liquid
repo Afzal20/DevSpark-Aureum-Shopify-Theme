@@ -1,18 +1,34 @@
+{% doc %}
+  Injects CSS custom properties from theme settings into :root.
+  Rendered in theme.liquid <head> before critical.css.
+{% enddoc %}
+
 {% style %}
-  {% # Loads all font variantions with display: swap %}
+  {%- comment -%} Font faces {%- endcomment -%}
   {{ settings.type_primary_font | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
 
   :root {
+    /* Font */
     --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
-    --font-primary--style: {{ settings.type_primary_font.style }};
+    --font-primary--style:  {{ settings.type_primary_font.style }};
     --font-primary--weight: {{ settings.type_primary_font.weight }};
-    --page-width: {{ settings.max_page_width }};
+
+    /* Layout */
+    --page-width:  {{ settings.max_page_width }};
     --page-margin: {{ settings.min_page_margin }}px;
-    --color-background: {{ settings.background_color }};
-    --color-foreground: {{ settings.foreground_color }};
+
+    /* Colors from theme editor */
+    --color-bg:       {{ settings.background_color }};
+    --color-surface:  {{ settings.surface_color  | default: '#ffffff' }};
+    --color-text:     {{ settings.foreground_color }};
+    --color-accent:   {{ settings.accent_color   | default: '#1a1a1a' }};
+    --color-cta:      {{ settings.cta_color      | default: '#f5c518' }};
+    --color-border:   {{ settings.border_color   | default: '#e5e7eb' }};
+
+    /* Border radius */
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
   }
 {% endstyle %}
