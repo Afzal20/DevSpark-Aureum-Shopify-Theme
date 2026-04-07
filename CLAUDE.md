@@ -1,0 +1,1 @@
+/media/afzal/SET/shopifytheme/AGENTS.md
