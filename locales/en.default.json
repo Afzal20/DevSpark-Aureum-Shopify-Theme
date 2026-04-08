@@ -70,5 +70,30 @@
     "toggle_light": "Enable light mode",
     "switch_to_dark": "Dark mode",
     "switch_to_light": "Light mode"
+  },
+  "contact": {
+    "luxury_eyebrow": "Private support",
+    "subtitle": "Our concierge team is available to help with sizing, styling, and priority requests.",
+    "success": "Thank you. Your message has been sent.",
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "message": "Message",
+      "date": "Preferred date",
+      "time": "Preferred time"
+    },
+    "concierge": {
+      "title": "Concierge service",
+      "description": "Share your requirements and our team will respond with a curated recommendation.",
+      "message_placeholder": "Tell us what you need, including product names, size, and preferred style.",
+      "submit": "Email the respons"
+    },
+    "appointment": {
+      "title": "Books an appointment",
+      "description": "Reserve a private appointment for personalized guidance and priority support.",
+      "message_placeholder": "Share your preferred session details and what you would like to discuss.",
+      "submit": "Book an appointment"
+    }
   }
 }

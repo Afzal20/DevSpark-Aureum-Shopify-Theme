@@ -1,0 +1,234 @@
+{% comment %}
+  Luxury contact page with two forms:
+  1) Concierge Service
+  2) Books an appointment
+{% endcomment %}
+
+<section class="concierge-page full-width" id="concierge-page">
+  <div class="concierge-page__inner">
+    <header class="concierge-page__header">
+      <p class="concierge-page__eyebrow">{{ 'contact.luxury_eyebrow' | t }}</p>
+      <h1 class="concierge-page__title">{{ page.title | default: section.settings.heading }}</h1>
+      <p class="concierge-page__subtitle">{{ 'contact.subtitle' | t }}</p>
+    </header>
+
+    <div class="concierge-page__grid">
+      <article class="concierge-card" id="concierge-service-card">
+        <h2 class="concierge-card__title">{{ 'contact.concierge.title' | t }}</h2>
+        <p class="concierge-card__text">{{ 'contact.concierge.description' | t }}</p>
+
+        {% form 'contact', id: 'concierge-service-form' %}
+          {% if form.posted_successfully? %}
+            <p class="concierge-card__success">{{ 'contact.success' | t }}</p>
+          {% endif %}
+          {{ form.errors | default_errors }}
+
+          <input type="hidden" name="contact[tags]" value="concierge-service">
+
+          <div class="concierge-field-group">
+            <label class="sr-only" for="concierge-name">{{ 'contact.fields.name' | t }}</label>
+            <input class="form-input concierge-input" id="concierge-name" type="text" name="contact[name]" placeholder="{{ 'contact.fields.name' | t }}" required>
+
+            <label class="sr-only" for="concierge-email">{{ 'contact.fields.email' | t }}</label>
+            <input class="form-input concierge-input" id="concierge-email" type="email" name="contact[email]" placeholder="{{ 'contact.fields.email' | t }}" required>
+
+            <label class="sr-only" for="concierge-phone">{{ 'contact.fields.phone' | t }}</label>
+            <input class="form-input concierge-input" id="concierge-phone" type="tel" name="contact[phone]" placeholder="{{ 'contact.fields.phone' | t }}">
+
+            <label class="sr-only" for="concierge-message">{{ 'contact.fields.message' | t }}</label>
+            <textarea class="form-input concierge-input concierge-input--textarea" id="concierge-message" name="contact[body]" rows="5" placeholder="{{ 'contact.concierge.message_placeholder' | t }}" required></textarea>
+          </div>
+
+          <button type="submit" class="btn concierge-btn">{{ 'contact.concierge.submit' | t }}</button>
+        {% endform %}
+      </article>
+
+      <article class="concierge-card" id="book-appointment-card">
+        <h2 class="concierge-card__title">{{ 'contact.appointment.title' | t }}</h2>
+        <p class="concierge-card__text">{{ 'contact.appointment.description' | t }}</p>
+
+        {% form 'contact', id: 'book-appointment-form' %}
+          {% if form.posted_successfully? %}
+            <p class="concierge-card__success">{{ 'contact.success' | t }}</p>
+          {% endif %}
+          {{ form.errors | default_errors }}
+
+          <input type="hidden" name="contact[tags]" value="books-an-appointment">
+
+          <div class="concierge-field-group">
+            <label class="sr-only" for="appointment-name">{{ 'contact.fields.name' | t }}</label>
+            <input class="form-input concierge-input" id="appointment-name" type="text" name="contact[name]" placeholder="{{ 'contact.fields.name' | t }}" required>
+
+            <label class="sr-only" for="appointment-email">{{ 'contact.fields.email' | t }}</label>
+            <input class="form-input concierge-input" id="appointment-email" type="email" name="contact[email]" placeholder="{{ 'contact.fields.email' | t }}" required>
+
+            <label class="sr-only" for="appointment-phone">{{ 'contact.fields.phone' | t }}</label>
+            <input class="form-input concierge-input" id="appointment-phone" type="tel" name="contact[phone]" placeholder="{{ 'contact.fields.phone' | t }}">
+
+            <label class="sr-only" for="appointment-date">{{ 'contact.fields.date' | t }}</label>
+            <input class="form-input concierge-input" id="appointment-date" type="date" name="contact[preferred_date]">
+
+            <label class="sr-only" for="appointment-time">{{ 'contact.fields.time' | t }}</label>
+            <input class="form-input concierge-input" id="appointment-time" type="time" name="contact[preferred_time]">
+
+            <label class="sr-only" for="appointment-message">{{ 'contact.fields.message' | t }}</label>
+            <textarea class="form-input concierge-input concierge-input--textarea" id="appointment-message" name="contact[body]" rows="4" placeholder="{{ 'contact.appointment.message_placeholder' | t }}" required></textarea>
+          </div>
+
+          <button type="submit" class="btn concierge-btn">{{ 'contact.appointment.submit' | t }}</button>
+        {% endform %}
+      </article>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .concierge-page {
+    background: radial-gradient(circle at 20% 0%, #181f2a 0%, #0b0d12 45%, #090b10 100%);
+    padding: var(--space-16) var(--space-4);
+  }
+
+  .concierge-page__inner {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .concierge-page__header {
+    text-align: center;
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+  }
+
+  .concierge-page__eyebrow {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .concierge-page__title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: clamp(var(--font-size-2xl), 5vw, var(--font-size-4xl));
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .concierge-page__subtitle {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-base);
+  }
+
+  .concierge-page__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .concierge-card {
+    background: linear-gradient(180deg, #111620 0%, #0d1017 100%);
+    border: 1px solid color-mix(in srgb, var(--color-accent), transparent 65%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    padding: var(--space-6);
+    display: grid;
+    gap: var(--space-4);
+    border-radius: 10px;
+  }
+
+  .concierge-card__title {
+    margin: 0;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: var(--font-size-md);
+    font-weight: 600;
+  }
+
+  .concierge-card__text {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .concierge-field-group {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .concierge-input {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: color-mix(in srgb, var(--color-accent), transparent 74%);
+    color: var(--color-text);
+    border-radius: 10px;
+  }
+
+  .concierge-input::placeholder {
+    color: color-mix(in srgb, var(--color-text-muted), transparent 10%);
+  }
+
+  .concierge-input:focus {
+    border-color: color-mix(in srgb, var(--color-accent), transparent 20%);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent), transparent 80%);
+  }
+
+  .concierge-input--textarea {
+    resize: vertical;
+    min-height: 130px;
+  }
+
+  .concierge-btn {
+    width: 100%;
+    background: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    color: var(--color-on-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    padding-block: var(--space-4);
+    margin-top: var(--space-3);
+    border-radius: 10px;
+  }
+
+  .concierge-btn:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+
+  .concierge-card__success {
+    margin: 0;
+    color: #8fd6a8;
+    font-size: var(--font-size-sm);
+  }
+
+  @media (max-width: 900px) {
+    .concierge-page__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Concierge contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading fallback",
+      "default": "Contact"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Concierge contact"
+    }
+  ]
+}
+{% endschema %}
