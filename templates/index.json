@@ -12,68 +12,99 @@
     "hero": {
       "type": "hero-banner",
       "settings": {
-        "heading": "New Season. New Style.",
-        "subheading": "Discover the latest collections curated for you.",
-        "cta_label": "Shop Now",
-        "badge_text": "New Arrivals",
+        "heading": "The art of the step.",
+        "subheading": "Where craft meets creation. Every pair is a statement of intent — engineered for those who move with purpose.",
+        "cta_label": "Shop the collection",
+        "badge_text": "New collection • ss 2026",
         "badge_style": "cta",
         "cta_style": "cta",
-        "cta2_label": "Explore collections",
-        "alignment": "center",
-        "overlay_opacity": 35
+        "cta2_label": "Explore lookbook",
+        "alignment": "left",
+        "overlay_opacity": 55,
+        "trust_strip": "Crafted for collectors • Free shipping worldwide • Secure checkout",
+        "stat_1_value": "12K+",
+        "stat_1_label": "Pair sold",
+        "stat_2_value": "98%",
+        "stat_2_label": "Satisfaction",
+        "stat_3_value": "40+",
+        "stat_3_label": "Ateliers"
+      }
+    },
+    "featured_new": {
+      "type": "featured-products",
+      "settings": {
+        "collection": "new-arrivals",
+        "heading": "New arrivals",
+        "subheading": "Latest drops from the house.",
+        "badge_text": "Just landed",
+        "heading_alignment": "left",
+        "products_to_show": 12,
+        "show_view_all": true
       }
     },
     "collections": {
       "type": "collections-grid",
-      "block_order": ["col1", "col2", "col3"],
-      "blocks": {
-        "col1": {
-          "type": "collection",
-          "settings": {
-            "eyebrow": "Women",
-            "title": "Women's Collection",
-            "cta_label": "Shop Women",
-            "size_class": "collection-card--wide"
-          }
-        },
-        "col2": {
-          "type": "collection",
-          "settings": {
-            "eyebrow": "Men",
-            "title": "Men's Collection",
-            "cta_label": "Shop Men"
-          }
-        },
-        "col3": {
-          "type": "collection",
-          "settings": {
-            "eyebrow": "Kids",
-            "title": "Kids",
-            "cta_label": "Shop Kids"
-          }
-        }
-      },
       "settings": {
-        "heading": "Shop by Category",
+        "heading": "Shop by category",
         "heading_alignment": "center"
       }
     },
-    "featured": {
+    "featured_best": {
       "type": "featured-products",
       "settings": {
-        "heading": "Featured Products",
-        "subheading": "Hand-picked styles for the season.",
-        "badge_text": "Popular",
-        "heading_alignment": "center",
-        "products_to_show": 8,
-        "columns_desktop": "4",
-        "columns_mobile": "2",
-        "show_vendor": false,
-        "show_rating": true,
-        "show_cta": true,
+        "collection": "best-sells",
+        "heading": "Best sellers",
+        "subheading": "Customer favorites and signature silhouettes.",
+        "badge_text": "Most loved",
+        "heading_alignment": "left",
+        "products_to_show": 12,
         "show_view_all": true
+      }
+    },
+    "promo": {
+      "type": "luxury-promo",
+      "settings": {
+        "eyebrow": "Limited time",
+        "heading": "Season finale sale",
+        "text": "Select styles are now reduced for a short period. Discover crafted footwear at privileged pricing.",
+        "cta_label": "Shop the sale"
+      }
+    },
+    "stories": {
+      "type": "client-stories",
+      "blocks": {
+        "quote_1": {
+          "type": "quote",
+          "settings": {
+            "quote": "The finish quality is exceptional and the comfort is immediate.",
+            "author": "Marcus T."
+          }
+        },
+        "quote_2": {
+          "type": "quote",
+          "settings": {
+            "quote": "A refined silhouette with premium materials. Exactly what I was looking for.",
+            "author": "Alina R."
+          }
+        },
+        "quote_3": {
+          "type": "quote",
+          "settings": {
+            "quote": "Understated luxury done right. Elegant and wearable every day.",
+            "author": "James L."
+          }
+        }
+      },
+      "block_order": [
+        "quote_1",
+        "quote_2",
+        "quote_3"
+      ],
+      "settings": {
+        "eyebrow": "What they say",
+        "heading": "Client stories"
       }
     }
   },
-  "order": ["hero", "collections", "featured"]
+  "order": ["hero", "featured_new", "collections", "featured_best", "promo", "stories"]
 }

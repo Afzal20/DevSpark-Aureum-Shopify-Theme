@@ -41,7 +41,7 @@
     grid-template-rows: auto 1fr;
     height: 100%;
     border: 1px solid color-mix(in srgb, var(--color-accent), transparent 72%);
-    border-radius: 0;
+    border-radius: 12px;
     overflow: hidden;
     background: linear-gradient(180deg, #0b0d12 0%, #090b10 55%, #07090d 100%);
     text-decoration: none;
@@ -66,6 +66,8 @@
     aspect-ratio: 1 / 1;
     overflow: hidden;
     background: radial-gradient(circle at 50% 35%, #1b2230 0%, #0d1118 60%, #090c12 100%);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
   }
   .product-card__media img {
     width: 100%;
@@ -85,6 +87,8 @@
     gap: 8px;
     min-height: 92px;
     border-top: 1px solid color-mix(in srgb, var(--color-accent), transparent 84%);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
   }
   .product-card__title {
     margin: 0;

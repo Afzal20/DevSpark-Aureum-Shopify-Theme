@@ -35,18 +35,50 @@
         {%- endif -%}
       </div>
     {%- endif -%}
+
+    {%- if section.settings.stat_1_value != blank or section.settings.stat_2_value != blank or section.settings.stat_3_value != blank -%}
+      <div class="hero__stats" role="list" aria-label="Store highlights">
+        {%- if section.settings.stat_1_value != blank -%}
+          <div class="hero__stat" role="listitem">
+            <p class="hero__stat-value">{{ section.settings.stat_1_value }}</p>
+            <p class="hero__stat-label">{{ section.settings.stat_1_label }}</p>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.stat_2_value != blank -%}
+          <div class="hero__stat" role="listitem">
+            <p class="hero__stat-value">{{ section.settings.stat_2_value }}</p>
+            <p class="hero__stat-label">{{ section.settings.stat_2_label }}</p>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.stat_3_value != blank -%}
+          <div class="hero__stat" role="listitem">
+            <p class="hero__stat-value">{{ section.settings.stat_3_value }}</p>
+            <p class="hero__stat-label">{{ section.settings.stat_3_label }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
+
+  {%- if section.settings.trust_strip != blank -%}
+    <div class="hero__trust-strip">
+      <p>{{ section.settings.trust_strip }}</p>
+    </div>
+  {%- endif -%}
 </div>
 
 {% stylesheet %}
 .hero {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   background: var(--hero-bg);
-  min-height: 520px;
+  min-height: 620px;
   overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 82%);
+  border-radius: 14px;
 }
 .hero--full { min-height: 100svh; }
 
@@ -69,11 +101,12 @@
 .hero__content {
   position: relative;
   z-index: 2;
-  max-width: 700px;
-  padding: var(--space-16) var(--space-8);
+  width: min(1200px, 100%);
+  max-width: 1200px;
+  padding: var(--space-16) var(--space-8) var(--space-10);
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-6);
   animation: heroFadeUp 0.7s ease forwards;
 }
 .hero__content--on-image { color: #fff; }
@@ -81,18 +114,26 @@
 .hero__content.text-left   { align-items: flex-start; text-align: left; }
 .hero__content.text-right  { align-items: flex-end; text-align: right; }
 
-.hero__badge { font-size: var(--font-size-xs); }
+.hero__badge {
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
 .hero__heading {
-  font-size: clamp(var(--font-size-2xl), 5vw, var(--font-size-4xl));
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.6rem, 7vw, 5.3rem);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  max-width: 10ch;
+  text-wrap: balance;
 }
 .hero__subheading {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   line-height: 1.6;
-  max-width: 560px;
-  opacity: 0.85;
+  max-width: 54ch;
+  opacity: 0.78;
+  color: color-mix(in srgb, var(--color-text), transparent 12%);
 }
 .hero__ctas {
   display: flex;
@@ -100,13 +141,67 @@
   flex-wrap: wrap;
 }
 
+.hero__ctas .btn {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+}
+
+.hero__stats {
+  margin-top: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  gap: var(--space-6);
+  border-top: 1px solid color-mix(in srgb, var(--color-accent), transparent 82%);
+  padding-top: var(--space-4);
+}
+
+.hero__stat {
+  display: grid;
+  gap: 2px;
+}
+
+.hero__stat-value {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.hero__stat-label {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.62rem;
+}
+
+.hero__trust-strip {
+  width: 100%;
+  border-top: 1px solid color-mix(in srgb, var(--color-accent), transparent 84%);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent), transparent 84%);
+  background: rgba(4, 5, 8, 0.5);
+  text-align: center;
+  padding: 10px var(--space-4);
+}
+
+.hero__trust-strip p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 640px) {
-  .hero { min-height: 420px; }
+  .hero { min-height: 540px; }
   .hero__content { padding: var(--space-10) var(--space-4); }
+  .hero__heading { max-width: 100%; }
+  .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
   .hero__ctas { flex-direction: column; }
   .hero__ctas .btn { width: 100%; justify-content: center; }
 }
@@ -160,6 +255,12 @@
       "type": "text",
       "id": "badge_text",
       "label": "Badge text"
+    },
+    {
+      "type": "text",
+      "id": "trust_strip",
+      "label": "Trust strip text",
+      "default": "Crafted for collectors • Free shipping worldwide • Secure checkout"
     },
     {
       "type": "select",
@@ -225,6 +326,46 @@
       "type": "url",
       "id": "cta2_url",
       "label": "Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Metrics"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_value",
+      "label": "Metric 1 value",
+      "default": "12K+"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Metric 1 label",
+      "default": "Collectors"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_value",
+      "label": "Metric 2 value",
+      "default": "98%"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Metric 2 label",
+      "default": "Satisfaction"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_value",
+      "label": "Metric 3 value",
+      "default": "40+"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Metric 3 label",
+      "default": "Ateliers"
     }
   ],
   "presets": [

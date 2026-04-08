@@ -1,0 +1,146 @@
+<section class="client-stories" id="client-stories">
+  <div class="client-stories__header">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="client-stories__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="client-stories__title">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+  </div>
+
+  <div class="client-stories__grid" role="list">
+    {%- for block in section.blocks -%}
+      <article class="story-card" role="listitem" {{ block.shopify_attributes }}>
+        <p class="story-card__stars">★★★★★</p>
+        <blockquote class="story-card__quote">“{{ block.settings.quote }}”</blockquote>
+        <p class="story-card__author">{{ block.settings.author }}</p>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .client-stories {
+    padding-block: var(--space-16);
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .client-stories__header {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .client-stories__eyebrow {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .client-stories__title {
+    margin: 0;
+    color: var(--color-text);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(var(--font-size-2xl), 5vw, 3.2rem);
+    line-height: 1;
+  }
+
+  .client-stories__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .story-card {
+    border: 1px solid color-mix(in srgb, var(--color-accent), transparent 78%);
+    background: linear-gradient(180deg, #0f131a 0%, #0b0d12 100%);
+    padding: var(--space-5);
+    min-height: 220px;
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    border-radius: 12px;
+  }
+
+  .story-card__stars {
+    margin: 0;
+    color: var(--color-accent);
+    letter-spacing: 0.2em;
+    font-size: 0.72rem;
+  }
+
+  .story-card__quote {
+    margin: 0;
+    color: var(--color-text);
+    line-height: 1.7;
+    font-size: var(--font-size-sm);
+    font-style: italic;
+  }
+
+  .story-card__author {
+    margin: 0;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.65rem;
+  }
+
+  @media (max-width: 900px) {
+    .client-stories__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Client stories",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "The craftsmanship and finish are exceptional."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Client name"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "What clients say"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Client stories"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Client stories",
+      "blocks": [
+        { "type": "quote" },
+        { "type": "quote" },
+        { "type": "quote" }
+      ]
+    }
+  ]
+}
+{% endschema %}

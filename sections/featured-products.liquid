@@ -6,8 +6,6 @@
 
 {%- liquid
   assign products_to_show  = section.settings.products_to_show | default: 8
-  assign columns_desktop   = section.settings.columns_desktop | default: 4
-  assign columns_mobile    = section.settings.columns_mobile  | default: 2
 
   comment
     Prefer the merchant-chosen collection; fall back to the built-in
@@ -25,12 +23,29 @@
   {%- comment -%} Section header {%- endcomment -%}
   {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
     <div class="section-header text-{{ section.settings.heading_alignment }}">
-      {%- if section.settings.badge_text != blank -%}
-        <span class="badge badge--cta">{{ section.settings.badge_text }}</span>
-      {%- endif -%}
-      {%- if section.settings.heading != blank -%}
-        <h2 class="section-header__title">{{ section.settings.heading }}</h2>
-      {%- endif -%}
+      <div class="section-header__top">
+        <div class="section-header__title-wrap">
+          {%- if section.settings.badge_text != blank -%}
+            <span class="badge badge--cta">{{ section.settings.badge_text }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="section-header__title">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.show_view_all -%}
+          {%- if section.settings.collection != blank and source_collection.handle != 'all' -%}
+            <a href="{{ source_collection.url }}" class="section-header__all-link" id="featured-products-view-all-inline">
+              all products <span aria-hidden="true">→</span>
+            </a>
+          {%- else -%}
+            <a href="{{ routes.all_products_collection_url }}" class="section-header__all-link" id="featured-products-view-all-inline">
+              all products <span aria-hidden="true">→</span>
+            </a>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+
       {%- if section.settings.subheading != blank -%}
         <p class="section-header__sub">{{ section.settings.subheading }}</p>
       {%- endif -%}
@@ -41,12 +56,7 @@
   {%- if source_collection.products.size > 0 -%}
     <div class="product-grid" id="featured-products-grid">
       {%- for product in source_collection.products limit: products_to_show -%}
-        {%- render 'product-card',
-          product: product,
-          show_vendor: section.settings.show_vendor,
-          show_rating: section.settings.show_rating,
-          show_cta: section.settings.show_cta
-        -%}
+        {%- render 'product-card', product: product -%}
       {%- endfor -%}
     </div>
   {%- else -%}
@@ -58,20 +68,6 @@
     </div>
   {%- endif -%}
 
-  {%- comment -%} View all CTA {%- endcomment -%}
-  {%- if section.settings.show_view_all -%}
-    <div class="featured-products__footer">
-      {%- if section.settings.collection != blank and source_collection.handle != 'all' -%}
-        <a href="{{ source_collection.url }}" class="btn btn--secondary btn--lg" id="featured-products-view-all">
-          View all {{ source_collection.title }}
-        </a>
-      {%- else -%}
-        <a href="{{ routes.all_products_collection_url }}" class="btn btn--secondary btn--lg" id="featured-products-view-all">
-          View all products
-        </a>
-      {%- endif -%}
-    </div>
-  {%- endif -%}
 </div>
 
 {% stylesheet %}
@@ -82,11 +78,39 @@
 .section-header.text-center { align-items: center; text-align: center; }
 .section-header.text-left   { align-items: flex-start; }
 .section-header.text-right  { align-items: flex-end; text-align: right; }
+.section-header__top {
+  width: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.section-header__title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
 .section-header__title {
   font-size: clamp(var(--font-size-xl), 3vw, var(--font-size-3xl));
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
+}
+.section-header__all-link {
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent), transparent 40%);
+  padding-bottom: 3px;
+}
+.section-header__all-link:hover {
+  color: var(--color-text);
+  border-color: color-mix(in srgb, var(--color-text), transparent 50%);
 }
 .section-header__sub {
   font-size: var(--font-size-base);
@@ -102,13 +126,14 @@
   gap: var(--space-6);
 }
 
-/* Footer */
-.featured-products__footer { display: flex; justify-content: center; }
-
 @media (max-width: 1024px) {
   .product-grid { grid-template-columns: repeat(4, 1fr); }
 }
 @media (max-width: 768px) {
+  .section-header__top {
+    align-items: start;
+    flex-direction: column;
+  }
   .product-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
   .featured-products { padding-block: var(--space-10); }
 }
