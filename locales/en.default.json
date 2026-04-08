@@ -64,5 +64,11 @@
     "details": "Details",
     "shipping": "Shipping",
     "returns": "Returns"
+  },
+  "theme": {
+    "toggle_dark": "Enable dark mode",
+    "toggle_light": "Enable light mode",
+    "switch_to_dark": "Dark mode",
+    "switch_to_light": "Light mode"
   }
 }
