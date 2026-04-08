@@ -115,7 +115,7 @@
   min-height: 320px;
   cursor: pointer;
   text-decoration: none;
-  color: #fff;
+  color: var(--color-text);
   transition: transform var(--transition-base);
 }
 .collection-card:hover { transform: scale(1.01); }
@@ -128,7 +128,7 @@
 .collection-card__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+  background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.2) 55%, transparent 100%);
 }
 
 .collection-card__body {
@@ -144,26 +144,27 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: rgba(255,255,255,0.7);
+  color: color-mix(in srgb, var(--color-accent), #fff 12%);
 }
 .collection-card__title {
   font-size: var(--font-size-xl);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  color: var(--color-text);
 }
 .collection-card__cta {
-  border-color: rgba(255,255,255,0.6);
-  color: #fff;
+  border-color: color-mix(in srgb, var(--color-accent), transparent 45%);
+  color: var(--color-text);
   width: fit-content;
   margin-top: var(--space-2);
   backdrop-filter: blur(4px);
-  background: rgba(255,255,255,0.1);
+  background: rgba(10, 12, 18, 0.42);
 }
 .collection-card:hover .collection-card__cta {
-  background: #fff;
-  color: var(--color-text);
-  border-color: #fff;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
 }
 
 @media (max-width: 900px) {

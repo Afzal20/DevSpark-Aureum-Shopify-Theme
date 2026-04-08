@@ -58,37 +58,49 @@
       {
         "type": "color",
         "id": "background_color",
-        "default": "#f8f7f4",
+        "default": "#0b0d12",
         "label": "t:labels.background"
       },
       {
         "type": "color",
         "id": "surface_color",
-        "default": "#ffffff",
+        "default": "#12161d",
         "label": "Card / surface color"
       },
       {
         "type": "color",
         "id": "foreground_color",
-        "default": "#1a1a1a",
+        "default": "#efe8dc",
         "label": "t:labels.foreground"
       },
       {
         "type": "color",
+        "id": "text_muted_color",
+        "default": "#a89a84",
+        "label": "Muted text color"
+      },
+      {
+        "type": "color",
         "id": "accent_color",
-        "default": "#1a1a1a",
+        "default": "#be9458",
         "label": "Accent / button color"
       },
       {
         "type": "color",
+        "id": "on_accent_color",
+        "default": "#0b0d12",
+        "label": "Text on accent color"
+      },
+      {
+        "type": "color",
         "id": "cta_color",
-        "default": "#f5c518",
+        "default": "#be9458",
         "label": "CTA button color (Add to cart)"
       },
       {
         "type": "color",
         "id": "border_color",
-        "default": "#e5e7eb",
+        "default": "#2f261a",
         "label": "Border color"
       },
       {

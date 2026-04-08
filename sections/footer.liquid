@@ -1,76 +1,4 @@
 <footer class="site-footer" role="contentinfo">
-  {%- comment -%} Top grid {%- endcomment -%}
-  <div class="footer-top">
-    <div class="container footer-top__inner">
-
-      {%- comment -%} Brand column {%- endcomment -%}
-      <div class="footer-brand">
-        {%- if section.settings.logo != blank -%}
-          {{ section.settings.logo | image_url: width: 160 | image_tag: loading: 'lazy', alt: shop.name }}
-        {%- else -%}
-          <span class="footer-brand__name">{{ shop.name }}</span>
-        {%- endif -%}
-        {%- if section.settings.tagline != blank -%}
-          <p class="footer-brand__tagline">{{ section.settings.tagline }}</p>
-        {%- endif -%}
-        {%- if section.settings.show_payment_icons -%}
-          <div class="footer-payment" aria-label="Payment methods">
-            {%- for type in shop.enabled_payment_types -%}
-              {{ type | payment_type_svg_tag: class: 'footer-payment__icon' }}
-            {%- endfor -%}
-          </div>
-        {%- endif -%}
-      </div>
-
-      {%- comment -%} Link columns {%- endcomment -%}
-      {%- for i in (1..3) -%}
-        {%- liquid
-          assign menu_key    = 'menu_' | append: i
-          assign heading_key = 'heading_' | append: i
-          assign menu_handle = section.settings[menu_key]
-          assign heading     = section.settings[heading_key]
-        -%}
-        {%- if menu_handle != blank -%}
-          <div class="footer-col">
-            {%- if heading != blank -%}
-              <p class="footer-col__heading">{{ heading }}</p>
-            {%- endif -%}
-            <ul class="footer-col__list" role="list">
-              {%- for link in linklists[menu_handle].links -%}
-                <li><a href="{{ link.url }}" class="footer-col__link">{{ link.title }}</a></li>
-              {%- endfor -%}
-            </ul>
-          </div>
-        {%- endif -%}
-      {%- endfor -%}
-
-      {%- comment -%} Newsletter {%- endcomment -%}
-      {%- if section.settings.show_newsletter -%}
-        <div class="footer-newsletter">
-          <p class="footer-col__heading">Newsletter</p>
-          <p class="footer-newsletter__sub">{{ section.settings.newsletter_text | default: 'Get updates, exclusive deals, and more.' }}</p>
-          {%- form 'customer', id: 'footer-newsletter-form' -%}
-            <input type="hidden" name="contact[tags]" value="newsletter">
-            <div class="footer-newsletter__field">
-              <input
-                type="email"
-                name="contact[email]"
-                id="footer-newsletter-email"
-                class="form-input"
-                placeholder="Your email"
-                autocomplete="email"
-                aria-label="Email address"
-                required
-              >
-              <button type="submit" class="btn btn--accent footer-newsletter__btn" id="footer-newsletter-submit">Subscribe</button>
-            </div>
-          {%- endform -%}
-        </div>
-      {%- endif -%}
-
-    </div>
-  </div>
-
   {%- comment -%} Bottom bar {%- endcomment -%}
   <div class="footer-bottom">
     <div class="container footer-bottom__inner">
@@ -91,8 +19,8 @@
 
 {% stylesheet %}
 .site-footer {
-  background: var(--color-text);
-  color: #e5e7eb;
+  background: #080a0e;
+  color: var(--color-text);
   margin-top: auto;
 }
 
@@ -110,9 +38,9 @@
   font-size: var(--font-size-xl);
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: #fff;
+  color: var(--color-accent);
 }
-.footer-brand__tagline { font-size: var(--font-size-sm); line-height: 1.6; color: #9ca3af; }
+.footer-brand__tagline { font-size: var(--font-size-sm); line-height: 1.6; color: var(--color-text-muted); }
 
 /* Payment icons */
 .footer-payment { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
@@ -125,44 +53,44 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #fff;
+  color: var(--color-accent);
 }
 .footer-col__list { display: flex; flex-direction: column; gap: var(--space-2); }
 .footer-col__link {
   font-size: var(--font-size-sm);
-  color: #9ca3af;
+  color: var(--color-text-muted);
   transition: color var(--transition-fast);
 }
-.footer-col__link:hover { color: #fff; }
+.footer-col__link:hover { color: var(--color-text); }
 
 /* Newsletter */
 .footer-newsletter { display: flex; flex-direction: column; gap: var(--space-4); }
-.footer-newsletter__sub { font-size: var(--font-size-sm); color: #9ca3af; line-height: 1.5; }
+.footer-newsletter__sub { font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: 1.5; }
 .footer-newsletter__field { display: flex; gap: var(--space-2); }
 .footer-newsletter__field .form-input {
-  background: rgba(255,255,255,0.08);
-  border-color: rgba(255,255,255,0.15);
-  color: #fff;
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(190,148,88,0.26);
+  color: var(--color-text);
   flex: 1;
 }
-.footer-newsletter__field .form-input::placeholder { color: #6b7280; }
+.footer-newsletter__field .form-input::placeholder { color: var(--color-text-muted); }
 .footer-newsletter__field .form-input:focus {
-  border-color: rgba(255,255,255,0.4);
-  box-shadow: 0 0 0 3px rgba(255,255,255,0.06);
+  border-color: rgba(190,148,88,0.7);
+  box-shadow: 0 0 0 3px rgba(190,148,88,0.16);
 }
 .footer-newsletter__btn {
-  background: #fff;
-  color: var(--color-text);
-  border-color: #fff;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
   flex-shrink: 0;
   font-size: var(--font-size-xs);
   padding-inline: var(--space-4);
 }
-.footer-newsletter__btn:hover { background: #e5e7eb; border-color: #e5e7eb; }
+.footer-newsletter__btn:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
 
 /* Bottom bar */
 .footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.08);
+  border-top: 1px solid rgba(190,148,88,0.18);
   padding-block: var(--space-5);
 }
 .footer-bottom__inner {
@@ -172,16 +100,16 @@
   gap: var(--space-4);
   flex-wrap: wrap;
 }
-.footer-bottom__copy { font-size: var(--font-size-xs); color: #6b7280; }
-.footer-bottom__copy a { color: #9ca3af; }
-.footer-bottom__copy a:hover { color: #fff; }
+.footer-bottom__copy { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.footer-bottom__copy a { color: var(--color-accent); }
+.footer-bottom__copy a:hover { color: var(--color-text); }
 .footer-bottom__links {
   display: flex;
   align-items: center;
   gap: var(--space-5);
 }
-.footer-bottom__links a { font-size: var(--font-size-xs); color: #6b7280; transition: color var(--transition-fast); }
-.footer-bottom__links a:hover { color: #fff; }
+.footer-bottom__links a { font-size: var(--font-size-xs); color: var(--color-text-muted); transition: color var(--transition-fast); }
+.footer-bottom__links a:hover { color: var(--color-text); }
 
 /* Responsive */
 @media (max-width: 1100px) {

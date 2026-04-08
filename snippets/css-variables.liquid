@@ -21,12 +21,14 @@
     --page-margin: {{ settings.min_page_margin }}px;
 
     /* Colors from theme editor */
-    --color-bg:       {{ settings.background_color }};
-    --color-surface:  {{ settings.surface_color  | default: '#ffffff' }};
-    --color-text:     {{ settings.foreground_color }};
-    --color-accent:   {{ settings.accent_color   | default: '#1a1a1a' }};
-    --color-cta:      {{ settings.cta_color      | default: '#f5c518' }};
-    --color-border:   {{ settings.border_color   | default: '#e5e7eb' }};
+    --color-bg:       {{ settings.background_color | default: '#0b0d12' }};
+    --color-surface:  {{ settings.surface_color  | default: '#12161d' }};
+    --color-text:     {{ settings.foreground_color | default: '#efe8dc' }};
+    --color-accent:   {{ settings.accent_color   | default: '#be9458' }};
+    --color-cta:      {{ settings.cta_color      | default: '#be9458' }};
+    --color-border:   {{ settings.border_color   | default: '#2f261a' }};
+    --color-text-muted: {{ settings.text_muted_color | default: '#a89a84' }};
+    --color-on-accent: {{ settings.on_accent_color | default: '#0b0d12' }};
 
     /* Border radius */
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
