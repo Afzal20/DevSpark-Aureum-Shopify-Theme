@@ -8,7 +8,7 @@
     </div>
   {%- endif -%}
 
-  <div class="hero__content {% if section.settings.image != blank %}hero__content--on-image{% endif %} text-{{ section.settings.alignment }}">
+  <div class="hero__content {% if section.settings.image != blank %}hero__content--on-image{% endif %} text-center">
     {%- if section.settings.badge_text != blank -%}
       <span class="badge badge--{{ section.settings.badge_style }} hero__badge">{{ section.settings.badge_text }}</span>
     {%- endif -%}
@@ -111,8 +111,6 @@
 }
 .hero__content--on-image { color: #fff; }
 .hero__content.text-center { align-items: center; text-align: center; }
-.hero__content.text-left   { align-items: flex-start; text-align: left; }
-.hero__content.text-right  { align-items: flex-end; text-align: right; }
 
 .hero__badge {
   font-size: var(--font-size-xs);
@@ -151,6 +149,7 @@
   margin-top: var(--space-4);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, auto));
+  justify-content: center;
   gap: var(--space-6);
   border-top: 1px solid color-mix(in srgb, var(--color-accent), transparent 82%);
   padding-top: var(--space-4);
@@ -159,6 +158,7 @@
 .hero__stat {
   display: grid;
   gap: 2px;
+  text-align: center;
 }
 
 .hero__stat-value {
