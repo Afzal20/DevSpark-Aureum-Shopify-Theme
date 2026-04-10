@@ -19,9 +19,13 @@
 
         {% form 'contact', id: 'concierge-service-form' %}
           {% if form.posted_successfully? %}
-            <p class="concierge-card__success">{{ 'contact.success' | t }}</p>
+            <p class="concierge-card__success form-message form-message--success">{{ 'contact.success' | t }}</p>
           {% endif %}
-          {{ form.errors | default_errors }}
+          {% if form.errors %}
+            <div class="form-message form-message--error" role="alert">
+              {{ form.errors | default_errors }}
+            </div>
+          {% endif %}
 
           <input type="hidden" name="contact[tags]" value="concierge-service">
 
@@ -39,7 +43,7 @@
             <textarea class="form-input concierge-input concierge-input--textarea" id="concierge-message" name="contact[body]" rows="5" placeholder="{{ 'contact.concierge.message_placeholder' | t }}" required></textarea>
           </div>
 
-          <button type="submit" class="btn concierge-btn">{{ 'contact.concierge.submit' | t }}</button>
+          <button type="submit" class="btn btn--primary concierge-btn">{{ 'contact.concierge.submit' | t }}</button>
         {% endform %}
       </article>
 
@@ -49,9 +53,13 @@
 
         {% form 'contact', id: 'book-appointment-form' %}
           {% if form.posted_successfully? %}
-            <p class="concierge-card__success">{{ 'contact.success' | t }}</p>
+            <p class="concierge-card__success form-message form-message--success">{{ 'contact.success' | t }}</p>
           {% endif %}
-          {{ form.errors | default_errors }}
+          {% if form.errors %}
+            <div class="form-message form-message--error" role="alert">
+              {{ form.errors | default_errors }}
+            </div>
+          {% endif %}
 
           <input type="hidden" name="contact[tags]" value="books-an-appointment">
 
@@ -75,7 +83,7 @@
             <textarea class="form-input concierge-input concierge-input--textarea" id="appointment-message" name="contact[body]" rows="4" placeholder="{{ 'contact.appointment.message_placeholder' | t }}" required></textarea>
           </div>
 
-          <button type="submit" class="btn concierge-btn">{{ 'contact.appointment.submit' | t }}</button>
+          <button type="submit" class="btn btn--primary concierge-btn">{{ 'contact.appointment.submit' | t }}</button>
         {% endform %}
       </article>
     </div>
@@ -185,20 +193,12 @@
 
   .concierge-btn {
     width: 100%;
-    background: var(--color-accent);
-    border: 1px solid var(--color-accent);
-    color: var(--color-on-accent);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     font-weight: 700;
     padding-block: var(--space-4);
     margin-top: var(--space-3);
     border-radius: 10px;
-  }
-
-  .concierge-btn:hover {
-    background: var(--color-accent-hover);
-    border-color: var(--color-accent-hover);
   }
 
   .concierge-card__success {
