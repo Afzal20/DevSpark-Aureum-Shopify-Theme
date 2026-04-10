@@ -89,7 +89,8 @@
     }
   },
   "collections": {
-    "title": "Collections"
+    "title": "Collections",
+    "default_title": "Collection"
   },
   "collection": {
     "manual_load": "Manual load"

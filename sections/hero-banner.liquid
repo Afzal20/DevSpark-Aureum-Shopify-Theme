@@ -1,20 +1,6 @@
-{%- comment -%}
-  Premium conversion-focused hero (dark mode).
-
-  UX decisions:
-  - Strong hierarchy: urgency -> headline -> value -> primary CTA.
-  - Primary CTA uses gold accent (single dominant action).
-  - Secondary CTA remains lower visual weight.
-  - Trust badges placed directly under CTAs to reduce friction.
-  - Mobile-first spacing and readable line lengths.
-{%- endcomment -%}
-
-<section
-  class="relative isolate overflow-hidden rounded-xl border border-[#2a2415] bg-[#070707] text-[#f5f2eb]"
-  aria-label="{{ section.settings.heading | default: 'Hero banner' | escape }}"
->
+<section class="hero-convert" aria-label="{{ section.settings.heading | default: 'Hero banner' | escape }}">
   {%- if section.settings.background_image != blank -%}
-    <div class="absolute inset-0 -z-20" aria-hidden="true">
+    <div class="hero-convert__media" aria-hidden="true">
       {{
         section.settings.background_image
         | image_url: width: 2200
@@ -24,80 +10,154 @@
           loading: 'eager',
           fetchpriority: 'high',
           decoding: 'async',
-          class: 'h-full w-full object-cover object-center',
+          class: 'hero-convert__img',
           alt: section.settings.heading
       }}
     </div>
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/70 to-black/90" aria-hidden="true"></div>
+    <div class="hero-convert__overlay" aria-hidden="true"></div>
   {%- else -%}
-    <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_#1a1509_0%,_#070707_55%)]" aria-hidden="true"></div>
+    <div class="hero-convert__bg" aria-hidden="true"></div>
   {%- endif -%}
 
-  <div class="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
-    <div class="max-w-3xl">
+  <div class="hero-convert__inner">
+    <div class="hero-convert__content">
       {%- if section.settings.urgency_text != blank -%}
-        <p class="mb-4 inline-flex items-center rounded-full border border-[#7f6a2b] bg-[#3b3012]/45 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#f5d77d]" role="status" aria-live="polite">
-          {{ section.settings.urgency_text }}
-        </p>
+        <p class="hero-convert__urgency" role="status" aria-live="polite">{{ section.settings.urgency_text }}</p>
       {%- endif -%}
 
       {%- if section.settings.heading != blank -%}
-        <h1 class="text-4xl font-semibold leading-[0.95] tracking-[-0.02em] text-[#fffaf0] sm:text-5xl lg:text-7xl">
-          {{ section.settings.heading }}
-        </h1>
+        <h1 class="hero-convert__title">{{ section.settings.heading }}</h1>
       {%- endif -%}
 
       {%- if section.settings.subheading != blank -%}
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#d9d2c2] sm:mt-5 sm:text-lg">
-          {{ section.settings.subheading }}
-        </p>
+        <p class="hero-convert__subtitle">{{ section.settings.subheading }}</p>
       {%- endif -%}
 
-      <div class="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center" role="group" aria-label="Hero actions">
+      <div class="hero-convert__actions" role="group" aria-label="Hero actions">
         {%- if section.settings.primary_cta_text != blank -%}
-          <a
-            href="{{ section.settings.primary_cta_url | default: routes.all_products_collection_url }}"
-            class="inline-flex min-h-12 items-center justify-center rounded-md border border-[#f3cf72] bg-[#d4af37] px-6 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-[#111111] transition hover:bg-[#e7c15a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3cf72]"
-            id="hero-cta-primary"
-          >
-            {{ section.settings.primary_cta_text }}
-          </a>
+          <a href="{{ section.settings.primary_cta_url | default: routes.all_products_collection_url }}" class="hero-convert__btn hero-convert__btn--primary" id="hero-cta-primary">{{ section.settings.primary_cta_text }}</a>
         {%- endif -%}
-
         {%- if section.settings.secondary_cta_text != blank -%}
-          <a
-            href="{{ section.settings.secondary_cta_url | default: routes.collections_url }}"
-            class="inline-flex min-h-12 items-center justify-center rounded-md border border-[#3d3d3d] bg-transparent px-6 py-3 text-sm font-medium uppercase tracking-[0.08em] text-[#ece7dc] transition hover:border-[#6b6b6b] hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4af37]"
-            id="hero-cta-secondary"
-          >
-            {{ section.settings.secondary_cta_text }}
-          </a>
+          <a href="{{ section.settings.secondary_cta_url | default: routes.collections_url }}" class="hero-convert__btn hero-convert__btn--secondary" id="hero-cta-secondary">{{ section.settings.secondary_cta_text }}</a>
         {%- endif -%}
       </div>
 
-      <div class="mt-8 grid grid-cols-1 gap-2 text-sm text-[#d8d0bc] sm:mt-10 sm:grid-cols-3" aria-label="Trust badges">
-        {%- if section.settings.trust_badge_1 != blank -%}
-          <p class="inline-flex items-center gap-2 rounded-md border border-white/10 bg-black/25 px-3 py-2">
-            <svg class="h-4 w-4 text-[#d4af37]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg>
-            <span>{{ section.settings.trust_badge_1 }}</span>
-          </p>
-        {%- endif -%}
-        {%- if section.settings.trust_badge_2 != blank -%}
-          <p class="inline-flex items-center gap-2 rounded-md border border-white/10 bg-black/25 px-3 py-2">
-            <svg class="h-4 w-4 text-[#d4af37]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h10v10H5z"/><path d="M7 10h6"/></svg>
-            <span>{{ section.settings.trust_badge_2 }}</span>
-          </p>
-        {%- endif -%}
-        {%- if section.settings.trust_badge_3 != blank -%}
-          <p class="inline-flex items-center gap-2 rounded-md border border-white/10 bg-black/25 px-3 py-2">
-            <svg class="h-4 w-4 text-[#d4af37]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2l6 3v5c0 4-2.5 6.5-6 8-3.5-1.5-6-4-6-8V5l6-3z"/></svg>
-            <span>{{ section.settings.trust_badge_3 }}</span>
-          </p>
-        {%- endif -%}
+      <div class="hero-convert__trust" aria-label="Trust badges">
+        {%- if section.settings.trust_badge_1 != blank -%}<p>{{ section.settings.trust_badge_1 }}</p>{%- endif -%}
+        {%- if section.settings.trust_badge_2 != blank -%}<p>{{ section.settings.trust_badge_2 }}</p>{%- endif -%}
+        {%- if section.settings.trust_badge_3 != blank -%}<p>{{ section.settings.trust_badge_3 }}</p>{%- endif -%}
       </div>
     </div>
   </div>
 </section>
+
+{% stylesheet %}
+.hero-convert {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #2a2415;
+  background: #070707;
+  color: #f5f2eb;
+}
+.hero-convert__media,
+.hero-convert__overlay,
+.hero-convert__bg {
+  position: absolute;
+  inset: 0;
+}
+.hero-convert__img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-convert__overlay { background: linear-gradient(to bottom, rgba(0,0,0,.56), rgba(0,0,0,.9)); }
+.hero-convert__bg { background: radial-gradient(circle at top, #1a1509 0%, #070707 55%); }
+
+.hero-convert__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+.hero-convert__content { max-width: 760px; }
+.hero-convert__urgency {
+  display: inline-flex;
+  border: 1px solid #7f6a2b;
+  background: rgba(59,48,18,.45);
+  color: #f5d77d;
+  border-radius: 999px;
+  padding: 6px 12px;
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.hero-convert__title {
+  margin: 0;
+  color: #fffaf0;
+  font-size: clamp(2rem, 8vw, 4.4rem);
+  line-height: .95;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.hero-convert__subtitle {
+  margin: 14px 0 0;
+  max-width: 62ch;
+  color: #d9d2c2;
+  font-size: clamp(.95rem, 2.5vw, 1.1rem);
+  line-height: 1.65;
+}
+.hero-convert__actions { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-convert__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.hero-convert__btn--primary {
+  border: 1px solid #f3cf72;
+  background: #d4af37;
+  color: #111;
+}
+.hero-convert__btn--primary:hover { background: #e7c15a; }
+.hero-convert__btn--secondary {
+  border: 1px solid #3d3d3d;
+  color: #ece7dc;
+  background: transparent;
+}
+.hero-convert__btn--secondary:hover { border-color: #6b6b6b; background: rgba(255,255,255,.05); }
+
+.hero-convert__trust {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 8px;
+}
+.hero-convert__trust p {
+  margin: 0;
+  padding: 9px 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  background: rgba(0,0,0,.25);
+  color: #d8d0bc;
+  font-size: .84rem;
+}
+
+@media (max-width: 900px) {
+  .hero-convert__inner { padding: 42px 20px; }
+}
+@media (max-width: 700px) {
+  .hero-convert__actions { flex-direction: column; }
+  .hero-convert__btn { width: 100%; }
+  .hero-convert__trust { grid-template-columns: 1fr; }
+}
+{% endstylesheet %}
 
 {% schema %}
 {

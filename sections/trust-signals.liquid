@@ -7,70 +7,179 @@
   - Brand stat reinforces credibility and scale.
 {%- endcomment -%}
 
-<section class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-10" aria-label="{{ section.settings.heading | escape }}">
-  <div class="rounded-xl border border-[#2a2a2a] bg-[#0b0b0b] p-5 sm:p-7 lg:p-8">
-    <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-      <div class="max-w-2xl">
-        <h2 class="text-2xl font-semibold tracking-[-0.02em] text-[#f4f1ea] sm:text-3xl">
+<section class="trust-signals" aria-label="{{ section.settings.heading | escape }}">
+  <div class="trust-signals__panel">
+    <div class="trust-signals__top">
+      <div class="trust-signals__intro">
+        <h2 class="trust-signals__title">
           {{ section.settings.heading }}
         </h2>
         {%- if section.settings.subheading != blank -%}
-          <p class="mt-2 text-sm leading-relaxed text-[#b9b19f] sm:text-base">
+          <p class="trust-signals__subheading">
             {{ section.settings.subheading }}
           </p>
         {%- endif -%}
       </div>
 
       {%- if section.settings.show_stats and section.settings.stats_value != blank -%}
-        <div class="rounded-lg border border-[#3a3120] bg-[#14110a] px-4 py-3 text-start lg:min-w-[200px]">
-          <p class="text-xl font-semibold text-[#f3d27d] sm:text-2xl">{{ section.settings.stats_value }}</p>
-          <p class="mt-1 text-xs uppercase tracking-[0.08em] text-[#d0c4a2]">{{ section.settings.stats_label }}</p>
+        <div class="trust-signals__stat">
+          <p class="trust-signals__stat-value">{{ section.settings.stats_value }}</p>
+          <p class="trust-signals__stat-label">{{ section.settings.stats_label }}</p>
         </div>
       {%- endif -%}
     </div>
 
     {%- if section.blocks.size > 0 -%}
-      <div class="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3">
+      <div class="trust-signals__reviews">
         {%- for block in section.blocks -%}
-          <article class="rounded-lg border border-[#242424] bg-[#101010] p-4" {{ block.shopify_attributes }}>
-            <p class="mb-2 text-[#d4af37]" aria-label="{{ block.settings.stars }} out of 5 stars">
+          <article class="trust-signals__review" {{ block.shopify_attributes }}>
+            <p class="trust-signals__stars" aria-label="{{ block.settings.stars }} out of 5 stars">
               {%- for i in (1..block.settings.stars) -%}★{%- endfor -%}
               {%- assign remaining = 5 | minus: block.settings.stars -%}
-              {%- for i in (1..remaining) -%}<span class="text-[#5a513e]">★</span>{%- endfor -%}
+              {%- for i in (1..remaining) -%}<span class="trust-signals__stars--muted">★</span>{%- endfor -%}
             </p>
-            <p class="text-sm leading-relaxed text-[#e6e0d2]">{{ block.settings.review_text }}</p>
+            <p class="trust-signals__review-text">{{ block.settings.review_text }}</p>
             {%- if block.settings.reviewer_name != blank -%}
-              <p class="mt-3 text-xs uppercase tracking-[0.08em] text-[#a79c85]">{{ block.settings.reviewer_name }}</p>
+              <p class="trust-signals__reviewer">{{ block.settings.reviewer_name }}</p>
             {%- endif -%}
           </article>
         {%- endfor -%}
       </div>
     {%- endif -%}
 
-    <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Trust signals">
-      <div class="flex items-center gap-3 rounded-lg border border-[#242424] bg-[#101010] p-3">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#18130a] text-[#d4af37]" aria-hidden="true">
-          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h14M11 4l6 6-6 6"/></svg>
+    <div class="trust-signals__items" aria-label="Trust signals">
+      <div class="trust-signals__item">
+        <span class="trust-signals__icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h14M11 4l6 6-6 6"/></svg>
         </span>
-        <p class="text-sm font-medium text-[#f1ebdf]">{{ section.settings.free_shipping_text }}</p>
+        <p>{{ section.settings.free_shipping_text }}</p>
       </div>
 
-      <div class="flex items-center gap-3 rounded-lg border border-[#242424] bg-[#101010] p-3">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#18130a] text-[#d4af37]" aria-hidden="true">
-          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h14"/><path d="M8 6l-4 4 4 4"/></svg>
+      <div class="trust-signals__item">
+        <span class="trust-signals__icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h14"/><path d="M8 6l-4 4 4 4"/></svg>
         </span>
-        <p class="text-sm font-medium text-[#f1ebdf]">{{ section.settings.easy_returns_text }}</p>
+        <p>{{ section.settings.easy_returns_text }}</p>
       </div>
 
-      <div class="flex items-center gap-3 rounded-lg border border-[#242424] bg-[#101010] p-3">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#18130a] text-[#d4af37]" aria-hidden="true">
-          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2l6 3v5c0 4-2.5 6.5-6 8-3.5-1.5-6-4-6-8V5l6-3z"/></svg>
+      <div class="trust-signals__item">
+        <span class="trust-signals__icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2l6 3v5c0 4-2.5 6.5-6 8-3.5-1.5-6-4-6-8V5l6-3z"/></svg>
         </span>
-        <p class="text-sm font-medium text-[#f1ebdf]">{{ section.settings.secure_checkout_text }}</p>
+        <p>{{ section.settings.secure_checkout_text }}</p>
       </div>
     </div>
   </div>
 </section>
+
+{% stylesheet %}
+.trust-signals {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+.trust-signals__panel {
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  background: #0b0b0b;
+  padding: 20px;
+}
+.trust-signals__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+.trust-signals__intro { max-width: 760px; }
+.trust-signals__title {
+  margin: 0;
+  color: #f4f1ea;
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+.trust-signals__subheading {
+  margin: 8px 0 0;
+  color: #b9b19f;
+  font-size: .96rem;
+  line-height: 1.6;
+}
+.trust-signals__stat {
+  border: 1px solid #3a3120;
+  border-radius: 10px;
+  background: #14110a;
+  padding: 12px 16px;
+  min-width: 200px;
+}
+.trust-signals__stat-value { margin: 0; color: #f3d27d; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
+.trust-signals__stat-label {
+  margin: 4px 0 0;
+  color: #d0c4a2;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.trust-signals__reviews {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 12px;
+}
+.trust-signals__review {
+  border: 1px solid #242424;
+  border-radius: 10px;
+  background: #101010;
+  padding: 14px;
+}
+.trust-signals__stars { margin: 0 0 8px; color: #d4af37; }
+.trust-signals__stars--muted { color: #5a513e; }
+.trust-signals__review-text { margin: 0; color: #e6e0d2; font-size: .9rem; line-height: 1.6; }
+.trust-signals__reviewer {
+  margin: 12px 0 0;
+  color: #a79c85;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.trust-signals__items {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 12px;
+}
+.trust-signals__item {
+  border: 1px solid #242424;
+  border-radius: 10px;
+  background: #101010;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f1ebdf;
+  font-size: .9rem;
+  font-weight: 500;
+}
+.trust-signals__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #18130a;
+  color: #d4af37;
+  flex-shrink: 0;
+}
+.trust-signals__icon svg { width: 16px; height: 16px; }
+
+@media (max-width: 960px) {
+  .trust-signals__top { flex-direction: column; }
+  .trust-signals__stat { min-width: 0; }
+  .trust-signals__reviews,
+  .trust-signals__items { grid-template-columns: 1fr; }
+}
+{% endstylesheet %}
 
 {% schema %}
 {

@@ -36,61 +36,11 @@
     },
     "collections": {
       "type": "collections-grid",
-      "blocks": {
-        "category_1": {
-          "type": "category",
-          "settings": {
-            "category_name": "New arrivals",
-            "category_link": "/collections/new-arrivals"
-          }
-        },
-        "category_2": {
-          "type": "category",
-          "settings": {
-            "category_name": "Best sellers",
-            "category_link": "/collections/best-sells"
-          }
-        },
-        "category_3": {
-          "type": "category",
-          "settings": {
-            "category_name": "Formal",
-            "category_link": "/collections/all"
-          }
-        },
-        "category_4": {
-          "type": "category",
-          "settings": {
-            "category_name": "Casual",
-            "category_link": "/collections/all"
-          }
-        },
-        "category_5": {
-          "type": "category",
-          "settings": {
-            "category_name": "Accessories",
-            "category_link": "/collections/all"
-          }
-        },
-        "category_6": {
-          "type": "category",
-          "settings": {
-            "category_name": "Gift picks",
-            "category_link": "/collections/all"
-          }
-        }
-      },
-      "block_order": [
-        "category_1",
-        "category_2",
-        "category_3",
-        "category_4",
-        "category_5",
-        "category_6"
-      ],
       "settings": {
         "heading": "Shop by category",
-        "subheading": "Explore curated categories to find your perfect pair faster."
+        "subheading": "Explore curated categories to find your perfect pair faster.",
+        "max_collections": 6,
+        "cta_text": "Shop now"
       }
     },
     "featured_best": {

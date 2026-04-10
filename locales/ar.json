@@ -89,7 +89,8 @@
     }
   },
   "collections": {
-    "title": "المجموعات"
+    "title": "المجموعات",
+    "default_title": "المجموعة"
   },
   "collection": {
     "manual_load": "تحميل يدوي"
