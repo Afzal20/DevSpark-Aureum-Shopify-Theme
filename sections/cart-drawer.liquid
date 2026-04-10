@@ -4,7 +4,16 @@
   Dynamically updated via the CartDrawer JS module.
 {%- endcomment -%}
 
-<div class="cart-drawer" id="cart-drawer" aria-hidden="true" role="dialog" aria-label="Shopping cart" scroll-lock>
+<div
+  class="cart-drawer"
+  id="cart-drawer"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cart-drawer-title"
+  aria-describedby="cart-drawer-live-region"
+  scroll-lock
+>
 
   {%- comment -%} Overlay {%- endcomment -%}
   <div class="cart-drawer__overlay" id="cart-drawer-overlay" aria-hidden="true"></div>
@@ -14,11 +23,11 @@
 
     {%- comment -%} Header {%- endcomment -%}
     <header class="cart-drawer__header">
-      <h2 class="cart-drawer__title">
+      <h2 class="cart-drawer__title" id="cart-drawer-title">
         {{ 'cart.title' | t }}
         <span class="cart-drawer__count" id="cart-drawer-count">({{ cart.item_count }})</span>
       </h2>
-      <button type="button" class="cart-drawer__close" id="cart-drawer-close" aria-label="Close cart">
+      <button type="button" class="cart-drawer__close" id="cart-drawer-close" aria-label="{{ 'cart.close' | t }}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
@@ -26,7 +35,7 @@
     </header>
 
     {%- comment -%} Cart items {%- endcomment -%}
-    <div class="cart-drawer__body" id="cart-drawer-body">
+    <div class="cart-drawer__body" id="cart-drawer-body" aria-live="polite" aria-busy="false">
       {%- if cart.item_count > 0 -%}
         {%- for item in cart.items -%}
           {%- render 'cart-drawer-item', item: item -%}
@@ -45,8 +54,8 @@
         <span>{{ 'cart.subtotal' | t }}</span>
         <span id="cart-drawer-subtotal">{{ cart.total_price | money }}</span>
       </div>
-      <p class="cart-drawer__note text-muted text-sm">Shipping & taxes calculated at checkout</p>
-      <a href="{{ routes.cart_url }}" class="btn btn--ghost btn--full" id="cart-drawer-view-cart">View cart</a>
+      <p class="cart-drawer__note text-muted text-sm">{{ 'cart.shipping_taxes_checkout' | t }}</p>
+      <a href="{{ routes.cart_url }}" class="btn btn--ghost btn--full" id="cart-drawer-view-cart">{{ 'cart.view_cart' | t }}</a>
       <form action="{{ routes.cart_url }}" method="post" id="cart-drawer-checkout-form">
         <input type="hidden" name="checkout" value="1">
         <button type="submit" class="btn btn--primary btn--full btn--lg" id="cart-drawer-checkout">
@@ -54,6 +63,9 @@
         </button>
       </form>
     </footer>
+
+    {%- comment -%} A11Y: live status for async cart updates {%- endcomment -%}
+    <p id="cart-drawer-live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
   </div>
 </div>
 
@@ -98,6 +110,14 @@
   }
   .cart-drawer[aria-hidden="false"] .cart-drawer__panel {
     transform: translateX(0);
+  }
+
+  [dir='rtl'] .cart-drawer__panel {
+    right: auto;
+    left: 0;
+    border-left: none;
+    border-right: 1px solid var(--color-border);
+    transform: translateX(-100%);
   }
 
   /* Header */

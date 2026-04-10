@@ -7,6 +7,7 @@
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign featured_image  = current_variant.featured_image | default: product.featured_image
+  assign free_shipping_threshold = 10000
 -%}
 
 <div class="product-page" id="product-page-{{ product.id }}">
@@ -39,7 +40,7 @@
         {%- endif -%}
         {%- for tag in product.tags -%}
           {%- if tag == 'new' or tag == 'New' -%}
-            <span class="badge badge--success">New</span>
+            <span class="badge badge--success">{{ 'product.new' | t }}</span>
           {%- endif -%}
         {%- endfor -%}
       </div>
@@ -47,14 +48,14 @@
 
     {%- comment -%} Thumbnails {%- endcomment -%}
     {%- if product.images.size > 1 -%}
-      <div class="product-page__thumbs" id="product-thumbs" role="list" aria-label="Product images">
+      <div class="product-page__thumbs" id="product-thumbs" role="list" aria-label="{{ 'product.images' | t }}">
         {%- for image in product.images -%}
           <button
             class="product-page__thumb {% if forloop.first %}is-active{% endif %}"
             data-image-url="{{ image | image_url: width: 900, height: 900, crop: 'center' }}"
             data-alt="{{ image.alt | default: product.title }}"
             id="thumb-{{ forloop.index }}"
-            aria-label="View image {{ forloop.index }}"
+            aria-label="{{ 'product.view_image' | t: index: forloop.index }}"
             role="listitem"
           >
             {{ image | image_url: width: 120, height: 120, crop: 'center' | image_tag: loading: 'lazy', decoding: 'async', alt: image.alt }}
@@ -135,11 +136,11 @@
 
       {%- comment -%} Quantity {%- endcomment -%}
       <div class="product-page__qty">
-        <p class="form-label">Quantity</p>
+        <p class="form-label">{{ 'product.quantity' | t }}</p>
         <div class="qty-control" id="qty-control-{{ product.id }}">
-          <button type="button" class="qty-control__btn" data-qty-action="minus" aria-label="Decrease quantity">−</button>
-          <input type="number" name="quantity" value="1" min="1" class="qty-control__input" id="product-qty" aria-label="Quantity">
-          <button type="button" class="qty-control__btn" data-qty-action="plus" aria-label="Increase quantity">+</button>
+          <button type="button" class="qty-control__btn" data-qty-action="minus" aria-label="{{ 'cart.decrease_quantity' | t }}">−</button>
+          <input type="number" name="quantity" value="1" min="1" class="qty-control__input" id="product-qty" aria-label="{{ 'product.quantity' | t }}">
+          <button type="button" class="qty-control__btn" data-qty-action="plus" aria-label="{{ 'cart.increase_quantity' | t }}">+</button>
         </div>
       </div>
 
@@ -151,14 +152,14 @@
               <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
             </svg>
-            Add to cart
+            {{ 'product.add_to_cart' | t }}
           </button>
           {{ form | payment_button }}
         {%- else -%}
-          <button type="button" class="btn btn--ghost btn--lg btn--full" disabled>Sold out</button>
+          <button type="button" class="btn btn--ghost btn--lg btn--full" disabled>{{ 'product.sold_out' | t }}</button>
         {%- endif -%}
 
-        <button type="button" class="btn btn--ghost btn--icon product-page__wishlist-btn" id="product-wishlist-btn" aria-label="Add to wishlist">
+        <button type="button" class="btn btn--ghost btn--icon product-page__wishlist-btn" id="product-wishlist-btn" aria-label="{{ 'product.add_to_wishlist' | t: title: product.title }}">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
           </svg>
@@ -170,15 +171,15 @@
     <div class="product-page__trust">
       <div class="trust-badge">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        <span>Free shipping over $100</span>
+        <span>{{ 'product.free_shipping_over' | t: amount: free_shipping_threshold | money }}</span>
       </div>
       <div class="trust-badge">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
-        <span>30-day free returns</span>
+        <span>{{ 'product.free_returns' | t }}</span>
       </div>
       <div class="trust-badge">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span>Secure checkout</span>
+        <span>{{ 'product.secure_checkout' | t }}</span>
       </div>
     </div>
 

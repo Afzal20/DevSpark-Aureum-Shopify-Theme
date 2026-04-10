@@ -1,0 +1,208 @@
+{
+  "404": {
+    "title": "404",
+    "not_found": "Page introuvable.",
+    "back_to_shopping": "Retour aux achats"
+  },
+  "blog": {
+    "all": "Tous",
+    "read_more": "Lire la suite",
+    "no_articles": "Aucun article pour le moment",
+    "no_articles_description": "Revenez bientôt pour découvrir du nouveau contenu.",
+    "back_home": "Retour à l'accueil",
+    "share": "Partager",
+    "related_articles": "Articles associés",
+    "article_comments": "Commentaires",
+    "article_metadata_html": "{{ date }} par {{ author }}",
+    "comment_form_body": "Commentaire",
+    "comment_form_email": "E-mail",
+    "comment_form_name": "Nom",
+    "comment_form_submit": "Publier le commentaire",
+    "comment_form_title": "Laisser un commentaire",
+    "comment_posted": "Votre commentaire a été envoyé et est en attente de modération."
+  },
+  "cart": {
+    "checkout": "Paiement",
+    "title": "Votre panier",
+    "update": "Mettre à jour le panier",
+    "remove": "Supprimer",
+    "empty": "Votre panier est vide",
+    "subtotal": "Sous-total",
+    "close": "Fermer le panier",
+    "view_cart": "Voir le panier",
+    "shipping_taxes_checkout": "Les frais d'expédition et taxes sont calculés au paiement",
+    "decrease_quantity": "Diminuer la quantité",
+    "increase_quantity": "Augmenter la quantité",
+    "quantity_for": "Quantité pour {{ title }}",
+    "remove_product": "Supprimer {{ title }}",
+    "announcements": {
+      "opened": "Panier ouvert",
+      "closed": "Panier fermé",
+      "updated": "Panier mis à jour. {{ count }} articles",
+      "update_failed": "Échec de la mise à jour du panier"
+    }
+  },
+  "customers": {
+    "login": {
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "title": "Bon retour",
+      "subtitle": "Connectez-vous à votre compte",
+      "forgot_password": "Mot de passe oublié ?",
+      "recover_description": "Entrez votre e-mail et nous vous enverrons un lien de réinitialisation.",
+      "recover_submit": "Envoyer le lien",
+      "recover_success": "Nous vous avons envoyé un e-mail avec un lien pour mettre à jour votre mot de passe.",
+      "back_to_login": "Retour à la connexion",
+      "no_account": "Vous n'avez pas de compte ?",
+      "create_account": "Créer un compte"
+    },
+    "register": {
+      "title": "Créer un compte",
+      "subtitle": "Rejoignez-nous pour une expérience personnalisée",
+      "first_name": "Prénom",
+      "last_name": "Nom",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "password_hint": "Minimum 5 caractères",
+      "submit": "Créer un compte",
+      "has_account": "Vous avez déjà un compte ?",
+      "sign_in": "Se connecter"
+    },
+    "account": {
+      "title": "Mon compte",
+      "welcome": "Bon retour, {{ name }}",
+      "logout": "Se déconnecter",
+      "orders_title": "Historique des commandes",
+      "order_number": "Commande",
+      "order_date": "Date",
+      "order_status": "Statut",
+      "order_total": "Total",
+      "no_orders": "Aucune commande",
+      "no_orders_description": "Votre première commande apparaîtra ici.",
+      "start_shopping": "Commencer vos achats",
+      "details_title": "Détails du compte",
+      "name_label": "Nom",
+      "email_label": "E-mail",
+      "default_address": "Adresse par défaut",
+      "manage_addresses": "Gérer les adresses"
+    }
+  },
+  "collections": {
+    "title": "Collections"
+  },
+  "collection": {
+    "manual_load": "Chargement manuel"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Ajouter à Apple Wallet",
+    "card": "Carte cadeau",
+    "expired": "Cette carte cadeau a expiré",
+    "expires_on": "Expire le {{ expires_on }}",
+    "use_at_checkout": "Utilisez cette carte cadeau au paiement"
+  },
+  "pages": {
+    "last_updated": "Dernière mise à jour :"
+  },
+  "password": {
+    "title": "Cette boutique est privée",
+    "password": "Mot de passe",
+    "enter": "Entrer"
+  },
+  "search": {
+    "title": "Recherche",
+    "placeholder": "Rechercher des articles, pages ou produits",
+    "submit": "Rechercher",
+    "no_results_html": "Aucun résultat pour <em>{{ terms }}</em>",
+    "results_for_html": "{{ count }} résultats pour <em>{{ terms }}</em>",
+    "results_pagination": "Pagination des résultats de recherche",
+    "no_results_title": "Aucun résultat",
+    "no_results_description": "Essayez une autre recherche.",
+    "browse_all_products": "Parcourir tous les produits"
+  },
+  "product": {
+    "add_to_cart": "Ajouter au panier",
+    "sold_out": "Épuisé",
+    "buy_now": "Acheter maintenant",
+    "quantity": "Quantité",
+    "size": "Taille",
+    "color": "Couleur",
+    "details": "Détails",
+    "shipping": "Livraison",
+    "returns": "Retours",
+    "quick_add": "Ajout rapide",
+    "quick_add_added": "✓ Ajouté",
+    "options": "Options",
+    "add_to_wishlist": "Ajouter {{ title }} à la liste d'envies",
+    "quick_add_to_cart": "Ajouter rapidement {{ title }} au panier",
+    "view_options_for": "Voir les options pour {{ title }}",
+    "rating_aria": "{{ rating }} sur 5 étoiles",
+    "new": "Nouveau",
+    "images": "Images du produit",
+    "view_image": "Voir l'image {{ index }}",
+    "free_shipping_over": "Livraison offerte dès {{ amount }}",
+    "free_returns": "Retours gratuits sous 30 jours",
+    "secure_checkout": "Paiement sécurisé"
+  },
+  "theme": {
+    "toggle_dark": "Activer le mode sombre",
+    "toggle_light": "Activer le mode clair",
+    "switch_to_dark": "Mode sombre",
+    "switch_to_light": "Mode clair"
+  },
+  "wishlist": {
+    "title": "Votre liste d'envies",
+    "empty_title": "La liste d'envies est vide",
+    "empty_description": "Ajoutez vos articles préférés à votre liste d'envies.",
+    "start_shopping": "Commencer à explorer"
+  },
+  "contact": {
+    "luxury_eyebrow": "Assistance privée",
+    "subtitle": "Notre équipe concierge est disponible pour vous aider avec les tailles, le style et les demandes prioritaires.",
+    "success": "Merci. Votre message a été envoyé.",
+    "fields": {
+      "name": "Nom complet",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "message": "Message",
+      "date": "Date souhaitée",
+      "time": "Heure souhaitée"
+    },
+    "concierge": {
+      "title": "Service concierge",
+      "description": "Partagez vos besoins et notre équipe vous répondra avec une recommandation personnalisée.",
+      "message_placeholder": "Indiquez votre besoin, y compris les produits, tailles et style souhaité.",
+      "submit": "ENVOYER LA DEMANDE"
+    },
+    "appointment": {
+      "title": "Réserver un rendez-vous",
+      "description": "Réservez un rendez-vous privé pour un accompagnement personnalisé.",
+      "message_placeholder": "Partagez vos préférences de rendez-vous et sujets à discuter.",
+      "submit": "Réserver un rendez-vous"
+    }
+  },
+  "header": {
+    "open_menu": "Ouvrir le menu",
+    "close_menu": "Fermer le menu",
+    "main_navigation": "Navigation principale",
+    "mobile_menu": "Menu mobile",
+    "search": "Recherche",
+    "account": "Compte",
+    "cart": "Panier",
+    "currency": "Devise",
+    "cart_items_count": "Panier ({{ count }} articles)"
+  },
+  "general": {
+    "error": "Erreur",
+    "accessibility": {
+      "skip_to_content": "Aller au contenu"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {{ page }}",
+      "current_page": "Page {{ page }}, page actuelle"
+    }
+  }
+}

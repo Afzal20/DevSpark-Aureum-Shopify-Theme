@@ -1,5 +1,21 @@
+{%- liquid
+  assign locale_code = request.locale.iso_code | downcase
+  assign is_rtl = false
+  if locale_code contains 'ar'
+    assign is_rtl = true
+  endif
+  if locale_code contains 'he'
+    assign is_rtl = true
+  endif
+  if locale_code contains 'fa'
+    assign is_rtl = true
+  endif
+  if locale_code contains 'ur'
+    assign is_rtl = true
+  endif
+-%}
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}" data-theme="dark">
+<html lang="{{ request.locale.iso_code }}" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}" data-theme="dark">
   <head>
     {% # Inline CSS variables from theme settings %}
     {% render 'css-variables' %}
@@ -34,9 +50,31 @@
     {% endcomment %}
     <script>
       window.Shopify = window.Shopify || {};
+      window.themeStrings = {
+        cartOpened: {{ 'cart.announcements.opened' | t | json }},
+        cartClosed: {{ 'cart.announcements.closed' | t | json }},
+        cartUpdated: {{ 'cart.announcements.updated' | t | json }},
+        cartUpdateFailed: {{ 'cart.announcements.update_failed' | t | json }},
+        cartItemsCount: {{ 'header.cart_items_count' | t | json }},
+        cartLabel: {{ 'header.cart' | t | json }},
+        quickAddAdded: {{ 'product.quick_add_added' | t | json }},
+        quickAddError: {{ 'general.error' | t | json }}
+      };
+      window.themeLocale = {{ request.locale.iso_code | json }};
+      window.themeCurrency = {{ localization.country.currency.iso_code | default: cart.currency.iso_code | json }};
       Shopify.money_format = {{ shop.money_format | json }};
       Shopify.formatMoney = function (cents) {
         var fmt = Shopify.money_format || '$0.00';
+        var currency = window.themeCurrency;
+        var locale = window.themeLocale;
+        if (window.Intl && locale && currency) {
+          try {
+            return new Intl.NumberFormat(locale, {
+              style: 'currency',
+              currency: currency
+            }).format(cents / 100);
+          } catch (e) {}
+        }
         var val = (cents / 100).toFixed(2);
         return fmt.replace(/\{\{\s*amount\s*\}\}/g, val)
                   .replace(/\{\{\s*amount_no_decimals\s*\}\}/g, Math.round(cents / 100));
@@ -54,7 +92,7 @@
 
   <body>
     {%- comment -%} Skip to content for accessibility {%- endcomment -%}
-    <a href="#main-content" class="skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">{{ 'general.accessibility.skip_to_content' | t }}</a>
 
     {% sections 'header-group' %}
 

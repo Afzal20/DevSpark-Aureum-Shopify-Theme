@@ -1,0 +1,208 @@
+{
+  "404": {
+    "title": "404",
+    "not_found": "الصفحة غير موجودة.",
+    "back_to_shopping": "العودة للتسوق"
+  },
+  "blog": {
+    "all": "الكل",
+    "read_more": "اقرأ المزيد",
+    "no_articles": "لا توجد مقالات بعد",
+    "no_articles_description": "تحقق لاحقًا لقراءة محتوى جديد.",
+    "back_home": "العودة إلى الرئيسية",
+    "share": "مشاركة",
+    "related_articles": "مقالات ذات صلة",
+    "article_comments": "التعليقات",
+    "article_metadata_html": "{{ date }} بواسطة {{ author }}",
+    "comment_form_body": "التعليق",
+    "comment_form_email": "البريد الإلكتروني",
+    "comment_form_name": "الاسم",
+    "comment_form_submit": "نشر التعليق",
+    "comment_form_title": "اترك تعليقًا",
+    "comment_posted": "تم إرسال تعليقك وهو قيد المراجعة."
+  },
+  "cart": {
+    "checkout": "إتمام الشراء",
+    "title": "سلة التسوق",
+    "update": "تحديث السلة",
+    "remove": "إزالة",
+    "empty": "سلة التسوق فارغة",
+    "subtotal": "المجموع الفرعي",
+    "close": "إغلاق السلة",
+    "view_cart": "عرض السلة",
+    "shipping_taxes_checkout": "يتم احتساب الشحن والضرائب عند الدفع",
+    "decrease_quantity": "تقليل الكمية",
+    "increase_quantity": "زيادة الكمية",
+    "quantity_for": "الكمية للمنتج {{ title }}",
+    "remove_product": "إزالة {{ title }}",
+    "announcements": {
+      "opened": "تم فتح السلة",
+      "closed": "تم إغلاق السلة",
+      "updated": "تم تحديث السلة. عدد العناصر {{ count }}",
+      "update_failed": "فشل تحديث السلة"
+    }
+  },
+  "customers": {
+    "login": {
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "submit": "تسجيل الدخول",
+      "title": "مرحبًا بعودتك",
+      "subtitle": "سجل الدخول إلى حسابك",
+      "forgot_password": "هل نسيت كلمة المرور؟",
+      "recover_description": "أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين.",
+      "recover_submit": "إرسال الرابط",
+      "recover_success": "أرسلنا لك بريدًا إلكترونيًا يحتوي على رابط لتحديث كلمة المرور.",
+      "back_to_login": "العودة لتسجيل الدخول",
+      "no_account": "ليس لديك حساب؟",
+      "create_account": "أنشئ حسابًا"
+    },
+    "register": {
+      "title": "إنشاء حساب",
+      "subtitle": "انضم إلينا لتجربة مخصصة",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "password_hint": "5 أحرف كحد أدنى",
+      "submit": "إنشاء حساب",
+      "has_account": "لديك حساب بالفعل؟",
+      "sign_in": "تسجيل الدخول"
+    },
+    "account": {
+      "title": "حسابي",
+      "welcome": "مرحبًا بعودتك، {{ name }}",
+      "logout": "تسجيل الخروج",
+      "orders_title": "سجل الطلبات",
+      "order_number": "الطلب",
+      "order_date": "التاريخ",
+      "order_status": "الحالة",
+      "order_total": "الإجمالي",
+      "no_orders": "لا توجد طلبات بعد",
+      "no_orders_description": "سيظهر طلبك الأول هنا.",
+      "start_shopping": "ابدأ التسوق",
+      "details_title": "تفاصيل الحساب",
+      "name_label": "الاسم",
+      "email_label": "البريد الإلكتروني",
+      "default_address": "العنوان الافتراضي",
+      "manage_addresses": "إدارة العناوين"
+    }
+  },
+  "collections": {
+    "title": "المجموعات"
+  },
+  "collection": {
+    "manual_load": "تحميل يدوي"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "إضافة إلى Apple Wallet",
+    "card": "بطاقة هدية",
+    "expired": "انتهت صلاحية بطاقة الهدية",
+    "expires_on": "تنتهي في {{ expires_on }}",
+    "use_at_checkout": "استخدم بطاقة الهدية عند الدفع"
+  },
+  "pages": {
+    "last_updated": "آخر تحديث:"
+  },
+  "password": {
+    "title": "هذا المتجر خاص",
+    "password": "كلمة المرور",
+    "enter": "دخول"
+  },
+  "search": {
+    "title": "بحث",
+    "placeholder": "ابحث في المقالات أو الصفحات أو المنتجات",
+    "submit": "بحث",
+    "no_results_html": "لا توجد نتائج لـ <em>{{ terms }}</em>",
+    "results_for_html": "تم العثور على {{ count }} نتيجة لـ <em>{{ terms }}</em>",
+    "results_pagination": "ترقيم صفحات نتائج البحث",
+    "no_results_title": "لا توجد نتائج",
+    "no_results_description": "جرّب البحث بكلمات مختلفة.",
+    "browse_all_products": "تصفح كل المنتجات"
+  },
+  "product": {
+    "add_to_cart": "أضف إلى السلة",
+    "sold_out": "نفد المخزون",
+    "buy_now": "اشترِ الآن",
+    "quantity": "الكمية",
+    "size": "المقاس",
+    "color": "اللون",
+    "details": "التفاصيل",
+    "shipping": "الشحن",
+    "returns": "الإرجاع",
+    "quick_add": "إضافة سريعة",
+    "quick_add_added": "✓ تمت الإضافة",
+    "options": "الخيارات",
+    "add_to_wishlist": "أضف {{ title }} إلى المفضلة",
+    "quick_add_to_cart": "إضافة سريعة للمنتج {{ title }} إلى السلة",
+    "view_options_for": "عرض خيارات {{ title }}",
+    "rating_aria": "{{ rating }} من 5 نجوم",
+    "new": "جديد",
+    "images": "صور المنتج",
+    "view_image": "عرض الصورة {{ index }}",
+    "free_shipping_over": "شحن مجاني للطلبات فوق {{ amount }}",
+    "free_returns": "إرجاع مجاني خلال 30 يومًا",
+    "secure_checkout": "دفع آمن"
+  },
+  "theme": {
+    "toggle_dark": "تفعيل الوضع الداكن",
+    "toggle_light": "تفعيل الوضع الفاتح",
+    "switch_to_dark": "الوضع الداكن",
+    "switch_to_light": "الوضع الفاتح"
+  },
+  "wishlist": {
+    "title": "قائمة المفضلة",
+    "empty_title": "قائمة المفضلة فارغة",
+    "empty_description": "أضف المنتجات التي تحبها إلى قائمة المفضلة.",
+    "start_shopping": "ابدأ الاستكشاف"
+  },
+  "contact": {
+    "luxury_eyebrow": "دعم خاص",
+    "subtitle": "فريق الكونسيرج متاح لمساعدتك في المقاسات والتنسيق والطلبات ذات الأولوية.",
+    "success": "شكرًا لك. تم إرسال رسالتك.",
+    "fields": {
+      "name": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "message": "الرسالة",
+      "date": "التاريخ المفضل",
+      "time": "الوقت المفضل"
+    },
+    "concierge": {
+      "title": "خدمة الكونسيرج",
+      "description": "شارك متطلباتك وسيقوم فريقنا بالرد بتوصية مخصصة.",
+      "message_placeholder": "أخبرنا بما تحتاجه بما في ذلك أسماء المنتجات والمقاس والأسلوب المفضل.",
+      "submit": "إرسال الطلب"
+    },
+    "appointment": {
+      "title": "حجز موعد",
+      "description": "احجز موعدًا خاصًا للحصول على دعم شخصي وأولوية في الخدمة.",
+      "message_placeholder": "شارك تفاصيل الموعد المفضلة وما ترغب بمناقشته.",
+      "submit": "حجز موعد"
+    }
+  },
+  "header": {
+    "open_menu": "فتح القائمة",
+    "close_menu": "إغلاق القائمة",
+    "main_navigation": "التنقل الرئيسي",
+    "mobile_menu": "قائمة الجوال",
+    "search": "بحث",
+    "account": "الحساب",
+    "cart": "السلة",
+    "currency": "العملة",
+    "cart_items_count": "السلة ({{ count }} عناصر)"
+  },
+  "general": {
+    "error": "خطأ",
+    "accessibility": {
+      "skip_to_content": "تخطي إلى المحتوى"
+    },
+    "pagination": {
+      "label": "ترقيم الصفحات",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية",
+      "page": "الصفحة {{ page }}",
+      "current_page": "الصفحة {{ page }}، الصفحة الحالية"
+    }
+  }
+}

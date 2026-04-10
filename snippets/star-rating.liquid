@@ -19,7 +19,7 @@
   assign empty_stars = 5 | minus: full_stars | minus: half_star
 -%}
 
-<div class="rating" aria-label="{{ rating_value }} out of 5 stars">
+<div class="rating" aria-label="{{ 'product.rating_aria' | t: rating: rating_value }}">
   <span class="rating__stars" aria-hidden="true">
     {%- for i in (1..full_stars) -%}★{%- endfor -%}
     {%- if half_star == 1 -%}⯨{%- endif -%}

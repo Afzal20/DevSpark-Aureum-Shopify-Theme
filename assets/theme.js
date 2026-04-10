@@ -14,6 +14,22 @@
 (function () {
   'use strict';
 
+  var themeStrings = window.themeStrings || {};
+
+  function i18n(key, replacements) {
+    var value = themeStrings[key] || '';
+    if (!value) return '';
+
+    if (replacements) {
+      Object.keys(replacements).forEach(function (token) {
+        var pattern = new RegExp('\\{\\{\\s*' + token + '\\s*\\}\\}', 'g');
+        value = value.replace(pattern, replacements[token]);
+      });
+    }
+
+    return value;
+  }
+
   /* =====================================================================
    * 1. CartAPI — Shopify AJAX Cart wrapper
    * ===================================================================== */
@@ -77,21 +93,25 @@
   var CartDrawer = {
     _el: null,
     _overlay: null,
+    _panel: null,
     _body: null,
     _footer: null,
     _count: null,
     _subtotal: null,
     _headerCount: null,
-    _focusTrap: null,
+    _liveRegion: null,
+    _lastFocusedElement: null,
 
     init: function () {
       this._el       = document.getElementById('cart-drawer');
       this._overlay  = document.getElementById('cart-drawer-overlay');
+      this._panel    = document.getElementById('cart-drawer-panel');
       this._body     = document.getElementById('cart-drawer-body');
       this._footer   = document.getElementById('cart-drawer-footer');
       this._count    = document.getElementById('cart-drawer-count');
       this._subtotal = document.getElementById('cart-drawer-subtotal');
       this._headerCount = document.querySelector('.header__cart-count');
+      this._liveRegion = document.getElementById('cart-drawer-live-region');
 
       if (!this._el) return;
 
@@ -107,6 +127,12 @@
       /* Escape key */
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && self.isOpen()) self.close();
+      });
+
+      /* A11Y: focus trap for drawer while open */
+      this._el.addEventListener('keydown', function (e) {
+        if (!self.isOpen() || e.key !== 'Tab') return;
+        self._trapFocus(e);
       });
 
       /* Delegate body events (qty + remove) */
@@ -153,11 +179,20 @@
 
     open: function () {
       if (!this._el) return;
+      this._lastFocusedElement = document.activeElement;
       this._el.setAttribute('aria-hidden', 'false');
       this._el.setAttribute('open', '');
       document.body.style.overflow = 'hidden';
+
+      var appRoot = document.getElementById('main-content');
+      if (appRoot && 'inert' in appRoot) appRoot.inert = true;
+
       /* Refresh drawer content */
       this.refresh();
+
+      var firstFocusable = this._firstFocusable();
+      if (firstFocusable) firstFocusable.focus();
+      this._announce(i18n('cartOpened'));
     },
 
     close: function () {
@@ -165,6 +200,14 @@
       this._el.setAttribute('aria-hidden', 'true');
       this._el.removeAttribute('open');
       document.body.style.overflow = '';
+
+      var appRoot = document.getElementById('main-content');
+      if (appRoot && 'inert' in appRoot) appRoot.inert = false;
+
+      if (this._lastFocusedElement && typeof this._lastFocusedElement.focus === 'function') {
+        this._lastFocusedElement.focus();
+      }
+      this._announce(i18n('cartClosed'));
     },
 
     /**
@@ -172,6 +215,8 @@
      */
     refresh: function () {
       var self = this;
+      if (this._body) this._body.setAttribute('aria-busy', 'true');
+
       /* Use section rendering API for fresh HTML */
       fetch('/?sections=cart-drawer', { credentials: 'same-origin' })
         .then(function (r) { return r.json(); })
@@ -195,13 +240,58 @@
           /* Update footer visibility */
           var newFooter = doc.getElementById('cart-drawer-footer');
           if (newFooter && self._footer) self._footer.hidden = newFooter.hidden;
+
+          if (self._body) self._body.setAttribute('aria-busy', 'false');
         })
-        .catch(function () {});
+        .catch(function () {
+          if (self._body) self._body.setAttribute('aria-busy', 'false');
+          self._announce(i18n('cartUpdateFailed'));
+        });
 
       /* Update header badge */
       CartAPI.get().then(function (cart) {
         self._updateHeaderBadge(cart.item_count);
+        self._announce(i18n('cartUpdated', { count: cart.item_count }));
       });
+    },
+
+    _getFocusableElements: function () {
+      if (!this._el) return [];
+      return Array.prototype.slice.call(
+        this._el.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter(function (el) {
+        return el.offsetParent !== null || el === document.activeElement;
+      });
+    },
+
+    _firstFocusable: function () {
+      var focusables = this._getFocusableElements();
+      return focusables.length ? focusables[0] : null;
+    },
+
+    _trapFocus: function (e) {
+      var focusables = this._getFocusableElements();
+      if (!focusables.length) return;
+
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    },
+
+    _announce: function (message) {
+      if (!this._liveRegion) return;
+      this._liveRegion.textContent = '';
+      window.setTimeout(function () {
+        var region = document.getElementById('cart-drawer-live-region');
+        if (region) region.textContent = message;
+      }, 10);
     },
 
     _updateHeaderBadge: function (count) {
@@ -224,12 +314,18 @@
 
       /* Update aria label */
       if (cartBtn) {
-        cartBtn.setAttribute('aria-label', 'Cart (' + count + ' items)');
+        var labelTemplate = i18n('cartItemsCount', { count: count });
+        if (labelTemplate) {
+          cartBtn.setAttribute('aria-label', labelTemplate);
+        }
       }
 
       /* Update mobile cart link */
       var mobileCart = document.querySelector('.header__nav-mobile-footer .btn--primary');
-      if (mobileCart) mobileCart.textContent = 'Cart (' + count + ')';
+      if (mobileCart) {
+        var mobileLabel = i18n('cartItemsCount', { count: count });
+        if (mobileLabel) mobileCart.textContent = mobileLabel;
+      }
     },
 
     _handleRemove: function (key) {
@@ -294,7 +390,7 @@
             /* Success state */
             btn.classList.remove('quick-add--loading');
             btn.classList.add('quick-add--success');
-            btn.innerHTML = '✓ Added';
+            btn.innerHTML = i18n('quickAddAdded') || '✓';
 
             /* Open cart drawer */
             if (CartDrawer._el) CartDrawer.open();
@@ -309,7 +405,7 @@
           .catch(function (err) {
             btn.classList.remove('quick-add--loading');
             btn.classList.add('quick-add--error');
-            btn.innerHTML = err.description || 'Error';
+            btn.innerHTML = err.description || i18n('quickAddError') || 'Error';
             btn.disabled = false;
 
             setTimeout(function () {

@@ -27,7 +27,20 @@
     "update": "Update cart",
     "remove": "Remove",
     "empty": "Your cart is empty",
-    "subtotal": "Subtotal"
+    "subtotal": "Subtotal",
+    "close": "Close cart",
+    "view_cart": "View cart",
+    "shipping_taxes_checkout": "Shipping and taxes calculated at checkout",
+    "decrease_quantity": "Decrease quantity",
+    "increase_quantity": "Increase quantity",
+    "quantity_for": "Quantity for {{ title }}",
+    "remove_product": "Remove {{ title }}",
+    "announcements": {
+      "opened": "Cart opened",
+      "closed": "Cart closed",
+      "updated": "Cart updated. {{ count }} items",
+      "update_failed": "Cart update failed"
+    }
   },
   "customers": {
     "login": {
@@ -101,7 +114,11 @@
     "placeholder": "Search articles, pages, or products",
     "submit": "Search",
     "no_results_html": "No results found for <em>{{ terms }}</em>",
-    "results_for_html": "{{ count }} results found for <em>{{ terms }}</em>"
+    "results_for_html": "{{ count }} results found for <em>{{ terms }}</em>",
+    "results_pagination": "Search results pagination",
+    "no_results_title": "No results found",
+    "no_results_description": "Try searching for something different.",
+    "browse_all_products": "Browse all products"
   },
   "product": {
     "add_to_cart": "Add to cart",
@@ -112,7 +129,20 @@
     "color": "Color",
     "details": "Details",
     "shipping": "Shipping",
-    "returns": "Returns"
+    "returns": "Returns",
+    "quick_add": "Quick add",
+    "quick_add_added": "✓ Added",
+    "options": "Options",
+    "add_to_wishlist": "Add {{ title }} to wishlist",
+    "quick_add_to_cart": "Quick add {{ title }} to cart",
+    "view_options_for": "View options for {{ title }}",
+    "rating_aria": "{{ rating }} out of 5 stars",
+    "new": "New",
+    "images": "Product images",
+    "view_image": "View image {{ index }}",
+    "free_shipping_over": "Free shipping over {{ amount }}",
+    "free_returns": "30-day free returns",
+    "secure_checkout": "Secure checkout"
   },
   "theme": {
     "toggle_dark": "Enable dark mode",
@@ -149,6 +179,30 @@
       "description": "Reserve a private appointment for personalized guidance and priority support.",
       "message_placeholder": "Share your preferred session details and what you would like to discuss.",
       "submit": "Book an appointment"
+    }
+  },
+  "header": {
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "main_navigation": "Main navigation",
+    "mobile_menu": "Mobile menu",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart",
+    "currency": "Currency",
+    "cart_items_count": "Cart ({{ count }} items)"
+  },
+  "general": {
+    "error": "Error",
+    "accessibility": {
+      "skip_to_content": "Skip to content"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{ page }}",
+      "current_page": "Page {{ page }}, current page"
     }
   }
 }
