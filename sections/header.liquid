@@ -1,33 +1,56 @@
-<header class="site-header {{ section.settings.sticky | default: 'header--sticky' }}" id="site-header" role="banner">
-  <div class="header-inner container">
+<header class="site-header{% if section.settings.sticky %} header--sticky{% endif %}" id="site-header" role="banner">
+  <div class="header-shell container">
+    <div class="header-top">
+      <button class="header__burger" id="header-burger" aria-label="{{ 'header.open_menu' | t }}" aria-expanded="false" aria-controls="header-nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
 
-    {%- comment -%} Mobile menu toggle {%- endcomment -%}
-    <button class="header__burger" id="header-burger" aria-label="{{ 'header.open_menu' | t }}" aria-expanded="false" aria-controls="header-nav-mobile">
-      <span></span><span></span><span></span>
-    </button>
+      <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
+        {%- if section.settings.logo != blank -%}
+          {{ section.settings.logo | image_url: width: 220 | image_tag: loading: 'eager', alt: shop.name }}
+        {%- elsif shop.brand.logo != blank -%}
+          {{ shop.brand.logo | image_url: width: 220 | image_tag: loading: 'eager', alt: shop.name }}
+        {%- else -%}
+          <span class="header__logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
 
-    {%- comment -%} Logo / Shop name {%- endcomment -%}
-    <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
-      {%- if section.settings.logo != blank -%}
-        {{ section.settings.logo | image_url: width: 200 | image_tag: loading: 'eager', alt: shop.name }}
-      {%- elsif shop.brand.logo != blank -%}
-        {{ shop.brand.logo | image_url: width: 200 | image_tag: loading: 'eager', alt: shop.name }}
-      {%- else -%}
-        <span class="header__logo-text">{{ shop.name }}</span>
-      {%- endif -%}
-    </a>
+      <form action="{{ routes.search_url }}" method="get" class="header__search" role="search">
+        <label for="HeaderSearch" class="sr-only">{{ 'header.search' | t }}</label>
+        <svg class="header__search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="HeaderSearch" type="search" name="q" placeholder="{{ 'header.search' | t }}" class="header__search-input">
+      </form>
 
-    {%- comment -%} Desktop navigation {%- endcomment -%}
+      <div class="header__actions">
+        {%- if shop.customer_accounts_enabled -%}
+          <shopify-account menu="{{ section.settings.customer_account_menu }}" class="header__icon-btn" id="header-account-btn" aria-label="{{ 'header.account' | t }}">
+            {{ 'icon-account.svg' | inline_asset_content }}
+          </shopify-account>
+        {%- endif -%}
+
+        <a href="{{ routes.cart_url }}" class="header__icon-btn header__cart" aria-label="{{ 'header.cart_items_count' | t: count: cart.item_count }}" id="header-cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="header__cart-label">{{ 'header.cart' | t }}</span>
+          {%- if cart.item_count > 0 -%}
+            <span class="header__cart-count" aria-live="polite">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </a>
+      </div>
+    </div>
+
     <nav class="header__nav" id="header-nav" aria-label="{{ 'header.main_navigation' | t }}">
       <ul class="header__nav-list" role="list">
         {%- for link in section.settings.menu.links -%}
-          <li class="header__nav-item {{ link.active | default: '' }}">
+          <li class="header__nav-item">
             {%- if link.links != blank -%}
-              <button class="header__nav-link header__nav-link--dropdown" aria-haspopup="true" aria-expanded="false">
+              <button class="header__nav-link header__nav-link--dropdown" type="button" aria-haspopup="true" aria-expanded="false">
                 {{ link.title }}
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <ul class="header__dropdown" role="list">
                 {%- for child in link.links -%}
@@ -35,214 +58,215 @@
                 {%- endfor -%}
               </ul>
             {%- else -%}
-              <a href="{{ link.url }}" class="header__nav-link {% if link.active %}header__nav-link--active{% endif %}">
-                {{ link.title }}
-              </a>
+              <a href="{{ link.url }}" class="header__nav-link {% if link.active %}header__nav-link--active{% endif %}">{{ link.title }}</a>
             {%- endif -%}
           </li>
         {%- endfor -%}
       </ul>
-    </nav>
-
-    {%- comment -%} Header actions {%- endcomment -%}
-    <div class="header__actions">
-      {%- comment -%} Search {%- endcomment -%}
-      <a href="{{ routes.search_url }}" class="header__icon-btn" aria-label="{{ 'header.search' | t }}" id="header-search-btn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-      </a>
-
-      {%- comment -%} Account {%- endcomment -%}
-      {%- if shop.customer_accounts_enabled -%}
-        <shopify-account menu="{{ section.settings.customer_account_menu }}" class="header__icon-btn" id="header-account-btn" aria-label="{{ 'header.account' | t }}">
-          {{ 'icon-account.svg' | inline_asset_content }}
-        </shopify-account>
-      {%- endif -%}
 
       {% form 'localization', id: 'header-currency-form', class: 'header__currency-form' %}
         <label for="HeaderCurrency" class="sr-only">{{ 'header.currency' | t }}</label>
         <select id="HeaderCurrency" name="country_code" class="header__currency-select">
           {% for country in localization.available_countries %}
-            <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
-              {{ country.currency.iso_code }} {{ country.currency.symbol }}
-            </option>
+            <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>{{ country.currency.iso_code }} {{ country.currency.symbol }}</option>
           {% endfor %}
         </select>
       {% endform %}
-
-      {%- comment -%} Cart {%- endcomment -%}
-      <a href="{{ routes.cart_url }}" class="header__icon-btn header__cart" aria-label="{{ 'header.cart_items_count' | t: count: cart.item_count }}" id="header-cart-btn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-        </svg>
-        {%- if cart.item_count > 0 -%}
-          <span class="header__cart-count" aria-live="polite">{{ cart.item_count }}</span>
-        {%- endif -%}
-      </a>
-    </div>
+    </nav>
   </div>
 
-  {%- comment -%} Mobile navigation drawer {%- endcomment -%}
   <nav class="header__nav-mobile" id="header-nav-mobile" aria-label="{{ 'header.mobile_menu' | t }}" aria-hidden="true">
+    <div class="header__overlay" id="header-overlay" aria-hidden="true"></div>
     <div class="header__nav-mobile-inner">
       <button class="header__nav-mobile-close" id="header-mobile-close" aria-label="{{ 'header.close_menu' | t }}">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
+
+      <form action="{{ routes.search_url }}" method="get" class="header__search header__search--mobile" role="search">
+        <label for="HeaderSearchMobile" class="sr-only">{{ 'header.search' | t }}</label>
+        <svg class="header__search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="HeaderSearchMobile" type="search" name="q" placeholder="{{ 'header.search' | t }}" class="header__search-input">
+      </form>
+
       <ul class="header__nav-mobile-list" role="list">
         {%- for link in section.settings.menu.links -%}
           <li>
-            <a href="{{ link.url }}" class="header__nav-mobile-link {% if link.active %}active{% endif %}">
-              {{ link.title }}
-            </a>
             {%- if link.links != blank -%}
-              <ul role="list">
-                {%- for child in link.links -%}
-                  <li><a href="{{ child.url }}" class="header__nav-mobile-sub-link">{{ child.title }}</a></li>
-                {%- endfor -%}
-              </ul>
+              <details class="header__mobile-disclosure">
+                <summary class="header__nav-mobile-link">{{ link.title }}</summary>
+                <ul role="list" class="header__nav-mobile-sublist">
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}" class="header__nav-mobile-sub-link">{{ child.title }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}" class="header__nav-mobile-link {% if link.active %}active{% endif %}">{{ link.title }}</a>
             {%- endif -%}
           </li>
         {%- endfor -%}
       </ul>
 
       <div class="header__nav-mobile-footer">
-        <a href="{{ routes.search_url }}" class="btn btn--ghost btn--full">{{ 'header.search' | t }}</a>
         {%- if shop.customer_accounts_enabled -%}
           <a href="{{ routes.account_url }}" class="btn btn--secondary btn--full">{{ 'header.account' | t }}</a>
         {%- endif -%}
-        <a href="{{ routes.cart_url }}" class="btn btn--primary btn--full">{{ 'header.cart_items_count' | t: count: cart.item_count }}</a>
+        <a href="{{ routes.cart_url }}" class="btn btn--cta btn--full">{{ 'header.cart_items_count' | t: count: cart.item_count }}</a>
 
         {% form 'localization', id: 'header-currency-form-mobile', class: 'header__currency-form' %}
           <label for="HeaderCurrencyMobile" class="sr-only">{{ 'header.currency' | t }}</label>
           <select id="HeaderCurrencyMobile" name="country_code" class="header__currency-select">
             {% for country in localization.available_countries %}
-              <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
-                {{ country.currency.iso_code }} {{ country.currency.symbol }}
-              </option>
+              <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>{{ country.currency.iso_code }} {{ country.currency.symbol }}</option>
             {% endfor %}
           </select>
         {% endform %}
       </div>
     </div>
-    <div class="header__overlay" id="header-overlay" aria-hidden="true"></div>
   </nav>
 </header>
 
 {% stylesheet %}
-/* ── Header ─────────────────────────────────────────────────── */
 .site-header {
-  background: radial-gradient(circle at 50% -80%, color-mix(in srgb, var(--color-accent), transparent 75%) 0%, transparent 70%), var(--color-bg);
-  border-bottom: none;
-  z-index: 200;
-  transition: box-shadow var(--transition-base), background var(--transition-base);
+  z-index: 220;
   padding: 10px var(--page-margin);
+  background: linear-gradient(to bottom, rgba(7, 7, 7, 0.92), rgba(7, 7, 7, 0.72));
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent), transparent 86%);
+  transition: backdrop-filter var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
-.header--sticky {
-  position: sticky;
-  top: 0;
-}
+.header--sticky { position: sticky; top: 0; }
 .site-header.is-scrolled {
+  backdrop-filter: blur(10px);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
-.header-inner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  min-height: 54px;
-  height: auto;
-  background: color-mix(in srgb, var(--color-surface), #fff 2%);
-  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 72%);
+.header-shell {
+  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 75%);
   border-radius: 14px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
-  padding-inline: 14px;
+  background: color-mix(in srgb, var(--color-surface), #fff 2%);
+  padding: 10px 12px;
+}
+.header-top {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: var(--space-3);
+  align-items: center;
 }
 
-/* Logo */
-.header__logo {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  text-decoration: none;
-}
+.header__logo { display: flex; align-items: center; text-decoration: none; }
 .header__logo img { height: 2rem; width: auto; }
-.header__logo-text {
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--color-accent);
-}
+.header__logo-text { color: var(--color-accent); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
 
-/* Desktop nav */
-.header__nav { margin-inline-start: auto; }
-.header__nav-list {
+.header__search {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  min-height: 2.35rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 76%);
+  border-radius: 999px;
+  background: #0d0d0d;
+  padding-inline: 10px 12px;
+  max-width: 520px;
+  width: 100%;
 }
-.header__nav-item { position: relative; }
-.header__nav-link {
+.header__search-icon { color: var(--color-text-muted); flex-shrink: 0; }
+.header__search-input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  padding-inline: 8px;
+  font-size: 0.88rem;
+}
+
+.header__actions { display: flex; align-items: center; gap: 8px; }
+.header__icon-btn {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  padding: 8px 12px;
-  font-size: 0.76rem;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  color: var(--color-text);
+  position: relative;
+}
+.header__icon-btn:hover { background: color-mix(in srgb, var(--color-accent), transparent 88%); }
+
+.header__cart {
+  width: auto;
+  height: 2.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 45%);
+  padding-inline: 10px;
+  gap: 6px;
+  background: color-mix(in srgb, var(--color-accent), transparent 86%);
+}
+.header__cart-label {
+  font-size: 0.67rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   font-weight: 700;
+}
+.header__cart-count {
+  min-width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--color-badge);
+  color: var(--color-badge-text);
+  font-size: .62rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header__nav {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--color-accent), transparent 86%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.header__nav-list { display: flex; align-items: center; gap: 4px; }
+.header__nav-item { position: relative; }
+.header__nav-link {
+  border: 0;
+  background: transparent;
   color: var(--color-text);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: .1em;
+  font-size: .72rem;
+  font-weight: 700;
   border-radius: 999px;
-  transition: color var(--transition-fast), background var(--transition-fast);
-  cursor: pointer;
-  border: none;
-  background: none;
+  padding: 8px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 .header__nav-link:hover,
-.header__nav-link--active {
-  color: var(--color-on-accent);
-  background: var(--color-accent);
-}
+.header__nav-link--active { background: color-mix(in srgb, var(--color-accent), transparent 84%); }
 
-.header__nav-link:focus-visible,
-.header__icon-btn:focus-visible,
-.header__burger:focus-visible,
-.header__nav-mobile-link:focus-visible,
-.header__nav-mobile-sub-link:focus-visible,
-.header__nav-mobile-close:focus-visible,
-.header__dropdown-link:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-.header__nav-link--active { font-weight: 700; }
-
-/* Dropdown */
 .header__dropdown {
   position: absolute;
-  top: calc(100% + var(--space-2));
+  top: calc(100% + 6px);
   left: 0;
-  min-width: 180px;
-  background: color-mix(in srgb, var(--color-surface), #000 8%);
+  min-width: 220px;
+  border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--color-accent), transparent 70%);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  padding: var(--space-2);
+  background: #0f0f0f;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+  padding: 7px;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
   transition: all var(--transition-base);
-  z-index: 100;
+  z-index: 10;
 }
 .header__nav-item:hover .header__dropdown,
-.header__nav-item:focus-within .header__dropdown {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
+.header__nav-item:focus-within .header__dropdown,
 .header__nav-item.is-open .header__dropdown {
   opacity: 1;
   visibility: visible;
@@ -250,216 +274,123 @@
 }
 .header__dropdown-link {
   display: block;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  font-size: var(--font-size-sm);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: .85rem;
   color: var(--color-text-muted);
-  transition: all var(--transition-fast);
 }
-.header__dropdown-link:hover { background: var(--color-bg); color: var(--color-text); }
+.header__dropdown-link:hover { color: var(--color-text); background: #171717; }
 
-/* Actions */
-.header__actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-inline-start: auto;
-}
-.header__icon-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.15rem; height: 2.15rem;
-  border-radius: var(--radius-full);
-  color: var(--color-text);
-  transition: background var(--transition-fast);
-  position: relative;
-  cursor: pointer;
-}
-.header__icon-btn:hover { background: color-mix(in srgb, var(--color-accent), transparent 86%); }
-.header__icon-btn svg { display: block; }
-
-.header__currency-form {
-  display: inline-flex;
-  align-items: center;
-  margin-inline-start: var(--space-1);
-}
-
+.header__currency-form { display: inline-flex; }
 .header__currency-select {
-  min-height: 2.15rem;
-  border-radius: var(--radius-full);
-  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 70%);
-  background: color-mix(in srgb, var(--color-surface), #fff 2%);
+  min-height: 2rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 75%);
+  background: #0e0e0e;
   color: var(--color-text);
-  padding-inline: var(--space-2) var(--space-6);
-  font-size: var(--font-size-xs);
+  font-size: .72rem;
+  padding: 0 10px;
 }
 
-/* Cart badge */
-.header__cart-count {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 1.1rem;
-  height: 1.1rem;
-  background: var(--color-badge);
-  color: var(--color-badge-text);
-  border-radius: var(--radius-full);
-  font-size: 0.6rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
-/* Burger */
 .header__burger {
   display: none;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  padding: 8px;
   flex-direction: column;
-  gap: 5px;
-  padding: var(--space-2);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  background: none;
-  border: none;
+  gap: 4px;
 }
-.header__burger span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--color-text);
-  border-radius: 2px;
-  transition: all var(--transition-base);
-}
+.header__burger span { width: 20px; height: 2px; background: var(--color-text); border-radius: 10px; display: block; }
 
-/* Mobile nav */
 .header__nav-mobile {
-  display: none;
   position: fixed;
   inset: 0;
   z-index: 1000;
+  display: none;
 }
 .header__nav-mobile.is-open { display: block; }
-.header__overlay {
-  position: absolute;
-  inset: 0;
-  background: var(--color-overlay);
-  animation: fadeIn var(--transition-base) forwards;
-}
+.header__overlay { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
 .header__nav-mobile-inner {
   position: relative;
-  z-index: 1;
-  background: var(--color-surface);
-  width: min(320px, 85vw);
+  z-index: 2;
+  width: min(340px, 86vw);
   height: 100%;
-  padding: var(--space-6);
+  background: #0d0d0d;
+  border-right: 1px solid color-mix(in srgb, var(--color-accent), transparent 70%);
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: 14px;
   overflow-y: auto;
-  animation: slideInLeft var(--transition-base) ease forwards;
 }
-[dir='rtl'] .header__dropdown {
-  left: auto;
-  right: 0;
-}
-[dir='rtl'] .header__nav-mobile-inner {
-  margin-inline-start: auto;
-  animation: slideInRight var(--transition-base) ease forwards;
-}
+[dir='rtl'] .header__dropdown { left: auto; right: 0; }
+[dir='rtl'] .header__nav-mobile-inner { margin-inline-start: auto; border-right: 0; border-left: 1px solid color-mix(in srgb, var(--color-accent), transparent 70%); }
+
 .header__nav-mobile-close {
   align-self: flex-end;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem; height: 2.25rem;
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  background: var(--color-bg);
-  border: none;
+  border: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: #181818;
+  color: var(--color-text);
 }
-.header__nav-mobile-list { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.header__search--mobile { max-width: none; }
+.header__nav-mobile-list { display: flex; flex-direction: column; gap: 6px; }
 .header__nav-mobile-link {
   display: block;
-  padding: var(--space-3) var(--space-4);
-  font-size: var(--font-size-md);
-  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: .95rem;
   color: var(--color-text);
-  border-radius: var(--radius-md);
-  transition: background var(--transition-fast);
 }
-.header__nav-mobile-link:hover,
-.header__nav-mobile-link.active { background: var(--color-bg); }
+.header__mobile-disclosure summary { list-style: none; cursor: pointer; }
+.header__mobile-disclosure summary::-webkit-details-marker { display: none; }
+.header__nav-mobile-sublist { display: grid; gap: 4px; margin-top: 4px; }
 .header__nav-mobile-sub-link {
   display: block;
-  padding: var(--space-2) var(--space-6);
-  font-size: var(--font-size-sm);
+  padding: 8px 14px;
+  border-radius: 8px;
   color: var(--color-text-muted);
+  font-size: .88rem;
 }
-.header__nav-mobile-footer {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+.header__nav-mobile-footer { margin-top: auto; display: grid; gap: 10px; }
+
+.header__nav-link:focus-visible,
+.header__dropdown-link:focus-visible,
+.header__icon-btn:focus-visible,
+.header__burger:focus-visible,
+.header__search-input:focus-visible,
+.header__nav-mobile-link:focus-visible,
+.header__nav-mobile-sub-link:focus-visible,
+.header__nav-mobile-close:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
-/* Animations */
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes slideInLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
-@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
-
-/* Responsive */
-@media (max-width: 900px) {
-  .site-header {
-    padding-inline: 10px;
-  }
-  .header-inner {
-    min-height: 50px;
-    padding-inline: 10px;
-  }
-  .header__logo { display: none; }
-  .header__nav { display: none; }
-  .header__burger { display: flex; }
-  .header__actions { margin-inline-start: auto; }
+@media (max-width: 990px) {
+  .header-top { grid-template-columns: auto 1fr auto; }
+  .header__burger { display: inline-flex; }
+  .header__nav,
+  .header__search { display: none; }
+  .header__cart-label { display: none; }
 }
 {% endstylesheet %}
 
 {% javascript %}
 (function () {
-  const header   = document.getElementById('site-header');
-  const burger   = document.getElementById('header-burger');
-  const mobileNav= document.getElementById('header-nav-mobile');
+  const header = document.getElementById('site-header');
+  const burger = document.getElementById('header-burger');
+  const mobileNav = document.getElementById('header-nav-mobile');
   const closeBtn = document.getElementById('header-mobile-close');
-  const overlay  = document.getElementById('header-overlay');
-  const currencyForms = Array.from(document.querySelectorAll('.header__currency-form'));
+  const overlay = document.getElementById('header-overlay');
   const dropdownButtons = Array.from(document.querySelectorAll('.header__nav-link--dropdown'));
-  let lastFocusedBeforeMenu = null;
+  const currencyForms = Array.from(document.querySelectorAll('.header__currency-form'));
+  let restoreFocusEl = null;
 
-  function getFocusableWithin(root) {
-    if (!root) return [];
-    return Array.from(root.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
-  }
-
-  function trapFocusInMobileMenu(e) {
-    if (!mobileNav.classList.contains('is-open') || e.key !== 'Tab') return;
-
-    const focusables = getFocusableWithin(mobileNav);
-    if (!focusables.length) return;
-
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
-
-  function closeAllDesktopDropdowns() {
+  function closeDesktopDropdowns() {
     dropdownButtons.forEach((btn) => {
       btn.setAttribute('aria-expanded', 'false');
       const item = btn.closest('.header__nav-item');
@@ -471,87 +402,89 @@
     const item = btn.closest('.header__nav-item');
     if (!item) return;
     const expanded = btn.getAttribute('aria-expanded') === 'true';
-    closeAllDesktopDropdowns();
+    closeDesktopDropdowns();
     if (!expanded) {
-      btn.setAttribute('aria-expanded', 'true');
       item.classList.add('is-open');
-      const firstChild = item.querySelector('.header__dropdown-link');
-      if (firstChild) firstChild.focus();
+      btn.setAttribute('aria-expanded', 'true');
     }
   }
 
-  function openMenu() {
+  function getFocusable(root) {
+    return Array.from(root.querySelectorAll('a[href], button:not([disabled]), input, select, [tabindex]:not([tabindex="-1"])'));
+  }
+
+  function openMobileMenu() {
     if (!mobileNav || !burger) return;
-    lastFocusedBeforeMenu = document.activeElement;
+    restoreFocusEl = document.activeElement;
     mobileNav.classList.add('is-open');
     mobileNav.setAttribute('aria-hidden', 'false');
     burger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
     if (closeBtn) closeBtn.focus();
   }
-  function closeMenu() {
+
+  function closeMobileMenu() {
     if (!mobileNav || !burger) return;
     mobileNav.classList.remove('is-open');
     mobileNav.setAttribute('aria-hidden', 'true');
     burger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-    if (lastFocusedBeforeMenu && typeof lastFocusedBeforeMenu.focus === 'function') {
-      lastFocusedBeforeMenu.focus();
+    if (restoreFocusEl && typeof restoreFocusEl.focus === 'function') restoreFocusEl.focus();
+  }
+
+  function trapFocus(e) {
+    if (!mobileNav || !mobileNav.classList.contains('is-open') || e.key !== 'Tab') return;
+    const focusables = getFocusable(mobileNav);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    }
+    if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
     }
   }
 
-  if (burger) burger.addEventListener('click', openMenu);
-  if (closeBtn) closeBtn.addEventListener('click', closeMenu);
-  if (overlay)  overlay.addEventListener('click', closeMenu);
+  if (burger) burger.addEventListener('click', openMobileMenu);
+  if (closeBtn) closeBtn.addEventListener('click', closeMobileMenu);
+  if (overlay) overlay.addEventListener('click', closeMobileMenu);
+
+  dropdownButtons.forEach((btn) => {
+    btn.addEventListener('click', function () { toggleDesktopDropdown(btn); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        toggleDesktopDropdown(btn);
+      }
+    });
+  });
 
   currencyForms.forEach((form) => {
     const select = form.querySelector('select[name="country_code"]');
     if (!select) return;
-    select.addEventListener('change', function () {
-      form.submit();
-    });
+    select.addEventListener('change', function () { form.submit(); });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.header__nav-item')) closeDesktopDropdowns();
   });
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      closeAllDesktopDropdowns();
-      if (mobileNav && mobileNav.classList.contains('is-open')) closeMenu();
+      closeDesktopDropdowns();
+      if (mobileNav && mobileNav.classList.contains('is-open')) closeMobileMenu();
     }
-    trapFocusInMobileMenu(e);
+    trapFocus(e);
   });
 
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('.header__nav-item')) {
-      closeAllDesktopDropdowns();
-    }
-  });
-
-  dropdownButtons.forEach((btn) => {
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      toggleDesktopDropdown(btn);
-    });
-
-    btn.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleDesktopDropdown(btn);
-      }
-
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        toggleDesktopDropdown(btn);
-      }
-    });
-  });
-
-  // Sticky scroll shadow
   window.addEventListener('scroll', function () {
-    if (window.scrollY > 10) {
-      header.classList.add('is-scrolled');
-    } else {
-      header.classList.remove('is-scrolled');
-    }
+    if (!header) return;
+    if (window.scrollY > 12) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
   }, { passive: true });
 })();
 {% endjavascript %}
