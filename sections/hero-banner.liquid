@@ -1,7 +1,18 @@
 <div class="hero {% if section.settings.full_height %}hero--full{% endif %}" style="--hero-bg: {{ section.settings.background_color | default: 'var(--color-bg)' }}">
   {%- if section.settings.image != blank -%}
     <div class="hero__bg-media">
-      {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'eager', class: 'hero__bg-img', alt: section.settings.heading }}
+      {{
+        section.settings.image
+        | image_url: width: 1800
+        | image_tag:
+          widths: '720,1080,1440,1800',
+          sizes: '100vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          decoding: 'async',
+          class: 'hero__bg-img',
+          alt: section.settings.heading
+      }}
       {%- if section.settings.overlay_opacity > 0 -%}
         <div class="hero__overlay" style="--overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}"></div>
       {%- endif -%}

@@ -17,7 +17,16 @@
   <div class="product-card__media-wrap">
     <div class="product-card__media">
       {%- if product.featured_image -%}
-        {{ product.featured_image | image_url: width: 600, height: 600, crop: 'center' | image_tag: loading: 'lazy', decoding: 'async', alt: product.title }}
+        {{
+          product.featured_image
+          | image_url: width: 1080, height: 1080, crop: 'center'
+          | image_tag:
+            widths: '360,540,720,1080',
+            sizes: '(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw',
+            loading: 'lazy',
+            decoding: 'async',
+            alt: product.title
+        }}
       {%- else -%}
         {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
       {%- endif -%}

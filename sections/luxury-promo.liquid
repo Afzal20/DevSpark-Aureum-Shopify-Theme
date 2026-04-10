@@ -17,7 +17,16 @@
 
     <div class="luxury-promo__media">
       {%- if section.settings.image != blank -%}
-        {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: section.settings.heading }}
+        {{
+          section.settings.image
+          | image_url: width: 1440
+          | image_tag:
+            widths: '540,720,1080,1440',
+            sizes: '(max-width: 900px) 100vw, 50vw',
+            loading: 'lazy',
+            decoding: 'async',
+            alt: section.settings.heading
+        }}
       {%- endif -%}
     </div>
   </div>
