@@ -1,0 +1,71 @@
+{% doc %}
+  Renders a single line item inside the cart drawer.
+
+  @param {line_item} item - A cart line item object
+
+  @example
+  {% render 'cart-drawer-item', item: item %}
+{% enddoc %}
+
+<div class="drawer-item" id="drawer-item-{{ item.key | replace: ':', '-' }}" data-key="{{ item.key }}">
+
+  {%- comment -%} Product image {%- endcomment -%}
+  <a href="{{ item.url }}" class="drawer-item__image" aria-label="{{ item.product.title | escape }}">
+    {%- if item.image -%}
+      {{ item.image | image_url: width: 160, height: 160, crop: 'center' | image_tag: loading: 'lazy', alt: item.product.title }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </a>
+
+  {%- comment -%} Item details {%- endcomment -%}
+  <div class="drawer-item__info">
+    <a href="{{ item.url }}" class="drawer-item__title">{{ item.product.title }}</a>
+    {%- unless item.product.has_only_default_variant -%}
+      <p class="drawer-item__variant text-muted text-sm">{{ item.variant.title }}</p>
+    {%- endunless -%}
+
+    <div class="drawer-item__bottom">
+      <div class="qty-control qty-control--sm" data-qty-control>
+        <button
+          type="button"
+          class="qty-control__btn"
+          data-action="minus"
+          data-key="{{ item.key }}"
+          aria-label="Decrease quantity"
+        >−</button>
+        <input
+          type="number"
+          class="qty-control__input"
+          value="{{ item.quantity }}"
+          min="0"
+          data-key="{{ item.key }}"
+          data-qty-input
+          aria-label="Quantity for {{ item.product.title }}"
+        >
+        <button
+          type="button"
+          class="qty-control__btn"
+          data-action="plus"
+          data-key="{{ item.key }}"
+          aria-label="Increase quantity"
+        >+</button>
+      </div>
+
+      <span class="drawer-item__price">{{ item.final_line_price | money }}</span>
+    </div>
+  </div>
+
+  {%- comment -%} Remove button {%- endcomment -%}
+  <button
+    type="button"
+    class="drawer-item__remove"
+    data-remove-item
+    data-key="{{ item.key }}"
+    aria-label="Remove {{ item.product.title | escape }}"
+  >
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+</div>

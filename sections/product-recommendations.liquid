@@ -1,0 +1,91 @@
+{%- comment -%}
+  Product recommendations — uses Shopify Recommendations API.
+  Renders on product pages, reuses the product-card snippet.
+{%- endcomment -%}
+
+<div
+  class="product-recommendations"
+  id="product-recommendations"
+  data-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit={{ section.settings.limit }}&section_id={{ section.id }}"
+  data-product-id="{{ product.id }}"
+>
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="section-header text-{{ section.settings.alignment }}">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="section-header__title">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+
+    <div class="product-grid recommendations-grid" id="recommendations-grid">
+      {%- for product in recommendations.products -%}
+        {%- render 'product-card', product: product -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .product-recommendations {
+    padding-block: var(--space-12);
+  }
+  .recommendations-grid {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: var(--space-6);
+  }
+  @media (max-width: 900px)  { .recommendations-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px)  { .recommendations-grid { grid-template-columns: repeat(2, 1fr); } }
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  var container = document.getElementById('product-recommendations');
+  if (!container) return;
+  var url = container.dataset.url;
+  if (!url) return;
+
+  fetch(url)
+    .then(function (res) { return res.text(); })
+    .then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var fresh = doc.getElementById('product-recommendations');
+      if (fresh && fresh.innerHTML.trim().length > 0) {
+        container.innerHTML = fresh.innerHTML;
+      }
+    })
+    .catch(function () {});
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You may also like"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Number of products",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}

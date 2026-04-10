@@ -33,13 +33,26 @@
     {{ content_for_header }}
 
     {% comment %}
-      Expose product variant data to JavaScript on product pages
+      Expose Shopify money formatting and product variants to JavaScript
     {% endcomment %}
+    <script>
+      window.Shopify = window.Shopify || {};
+      Shopify.money_format = {{ shop.money_format | json }};
+      Shopify.formatMoney = function (cents) {
+        var fmt = Shopify.money_format || '${{amount}}';
+        var val = (cents / 100).toFixed(2);
+        return fmt.replace(/\{\{\s*amount\s*\}\}/g, val)
+                  .replace(/\{\{\s*amount_no_decimals\s*\}\}/g, Math.round(cents / 100));
+      };
+    </script>
     {% if request.page_type == 'product' %}
       <script>
         window.__productVariants = {{ product.variants | json }};
       </script>
     {% endif %}
+
+    {% comment %} Theme JS — cart, quick-add, wishlist modules {% endcomment %}
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
   </head>
 
   <body>
@@ -53,5 +66,8 @@
     </main>
 
     {% sections 'footer-group' %}
+
+    {%- comment -%} Cart drawer — always in the DOM for AJAX updates {%- endcomment -%}
+    {% section 'cart-drawer' %}
   </body>
 </html>

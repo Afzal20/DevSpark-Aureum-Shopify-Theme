@@ -1,0 +1,129 @@
+{%- comment -%}
+  Wishlist page — renders products stored in localStorage.
+  Fully client-side via the Wishlist JS module.
+{%- endcomment -%}
+
+<div class="wishlist-page" id="wishlist-page">
+  <h1 class="wishlist-page__title">{{ 'wishlist.title' | t }}</h1>
+
+  {%- comment -%} Products rendered by JavaScript {%- endcomment -%}
+  <div class="product-grid wishlist-grid" id="wishlist-grid"></div>
+
+  {%- comment -%} Empty state (shown by default, hidden when items exist) {%- endcomment -%}
+  <div class="empty-state" id="wishlist-empty">
+    <span class="empty-state__icon">♡</span>
+    <p class="empty-state__title">{{ 'wishlist.empty_title' | t }}</p>
+    <p class="text-muted">{{ 'wishlist.empty_description' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary" id="wishlist-start-shopping">
+      {{ 'wishlist.start_shopping' | t }}
+    </a>
+  </div>
+</div>
+
+{% stylesheet %}
+  .wishlist-page {
+    padding-block: var(--space-10) var(--space-16);
+  }
+  .wishlist-page__title {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-8);
+  }
+  .wishlist-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  @media (max-width: 900px)  { .wishlist-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px)  { .wishlist-grid { grid-template-columns: repeat(2, 1fr); } }
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  var STORAGE_KEY = 'devspark_wishlist';
+  var grid = document.getElementById('wishlist-grid');
+  var emptyState = document.getElementById('wishlist-empty');
+
+  if (!grid) return;
+
+  function render() {
+    try {
+      var items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        grid.style.display = 'none';
+        if (emptyState) emptyState.style.display = '';
+        return;
+      }
+
+      if (emptyState) emptyState.style.display = 'none';
+      grid.style.display = '';
+
+      var html = '';
+      items.forEach(function (p) {
+        html += '<div class="product-card" data-product-id="' + p.id + '">' +
+          '<a href="' + (p.url || '#') + '" class="product-card__link">' +
+          '<div class="product-card__media-wrap"><div class="product-card__media">' +
+          (p.image ? '<img src="' + p.image + '" alt="' + escapeHtml(p.title) + '" loading="lazy">' : '') +
+          '</div></div>' +
+          '<div class="product-card__body">' +
+          '<h3 class="product-card__title">' + escapeHtml(p.title) + '</h3>' +
+          '<p class="product-card__pricing">' +
+          '<span class="product-card__price-current">' + formatMoney(parseInt(p.price, 10)) + '</span>' +
+          '</p></div></a>' +
+          '<button type="button" class="quick-add wishlist-remove-btn" data-remove-wishlist="' + p.id + '">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> ' +
+          'Remove' +
+          '</button></div>';
+      });
+
+      grid.innerHTML = html;
+    } catch (e) {}
+  }
+
+  /* Delegate remove clicks */
+  grid.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-remove-wishlist]');
+    if (!btn) return;
+    e.preventDefault();
+
+    var id = btn.dataset.removeWishlist;
+    try {
+      var items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      items = items.filter(function (p) { return String(p.id) !== String(id); });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch (e) {}
+
+    render();
+
+    /* Sync wishlist buttons elsewhere on the page */
+    var toggleBtns = document.querySelectorAll('[data-wishlist-toggle][data-product-id="' + id + '"]');
+    toggleBtns.forEach(function (b) {
+      b.classList.remove('wishlist-btn--active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+  });
+
+  function formatMoney(cents) {
+    if (typeof Shopify !== 'undefined' && Shopify.formatMoney) {
+      return Shopify.formatMoney(cents);
+    }
+    return '$' + (cents / 100).toFixed(2);
+  }
+
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str || '';
+    return div.innerHTML;
+  }
+
+  render();
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Wishlist",
+  "settings": []
+}
+{% endschema %}

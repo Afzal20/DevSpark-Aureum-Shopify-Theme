@@ -1,0 +1,156 @@
+{%- comment -%}
+  Recently viewed products — rendered from localStorage via JavaScript.
+  Tracks products the customer has visited and displays them in a grid.
+{%- endcomment -%}
+
+{%- comment -%} Track this product if on a product page {%- endcomment -%}
+{%- if request.page_type == 'product' -%}
+  <script type="application/json" id="rv-current-product">
+    {
+      "id": {{ product.id | json }},
+      "title": {{ product.title | json }},
+      "url": {{ product.url | json }},
+      "price": {{ product.selected_or_first_available_variant.price | json }},
+      "compare_price": {{ product.selected_or_first_available_variant.compare_at_price | json }},
+      "image": {{ product.featured_image | image_url: width: 540, height: 540, crop: 'center' | json }},
+      "available": {{ product.available | json }}
+    }
+  </script>
+{%- endif -%}
+
+<div
+  class="recently-viewed"
+  id="recently-viewed"
+  data-limit="{{ section.settings.limit }}"
+  hidden
+>
+  <div class="section-header text-{{ section.settings.alignment }}">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="section-header__title">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+  </div>
+  <div class="product-grid recently-viewed__grid" id="recently-viewed-grid"></div>
+</div>
+
+{% stylesheet %}
+  .recently-viewed { padding-block: var(--space-12); }
+  .recently-viewed__grid {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: var(--space-6);
+  }
+  @media (max-width: 900px)  { .recently-viewed__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px)  { .recently-viewed__grid { grid-template-columns: repeat(2, 1fr); } }
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  var STORAGE_KEY = 'devspark_recently_viewed';
+  var MAX_ITEMS = 20;
+
+  var container = document.getElementById('recently-viewed');
+  var grid = document.getElementById('recently-viewed-grid');
+  if (!container || !grid) return;
+
+  var limit = parseInt(container.dataset.limit, 10) || 4;
+
+  /* ── Track current product ──────────────────────────────────── */
+  var currentData = document.getElementById('rv-current-product');
+  if (currentData) {
+    try {
+      var product = JSON.parse(currentData.textContent);
+      var items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      /* Remove duplicate */
+      items = items.filter(function (p) { return p.id !== product.id; });
+      /* Add to front */
+      items.unshift(product);
+      /* Trim */
+      if (items.length > MAX_ITEMS) items = items.slice(0, MAX_ITEMS);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch (e) {}
+  }
+
+  /* ── Render recently viewed ─────────────────────────────────── */
+  try {
+    var stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    /* Filter out current product if on product page */
+    var currentProductId = currentData ? JSON.parse(currentData.textContent).id : null;
+    var display = stored.filter(function (p) { return p.id !== currentProductId; }).slice(0, limit);
+
+    if (display.length === 0) return;
+
+    var html = '';
+    display.forEach(function (p) {
+      var compareHtml = '';
+      if (p.compare_price && p.compare_price > p.price) {
+        compareHtml = '<span class="product-card__price-compare">' + formatMoney(p.compare_price) + '</span>';
+      }
+
+      html += '<a href="' + p.url + '" class="product-card" data-product-id="' + p.id + '">' +
+        '<div class="product-card__media-wrap"><div class="product-card__media">' +
+        (p.image ? '<img src="' + p.image + '" alt="' + escapeHtml(p.title) + '" loading="lazy" decoding="async">' : '') +
+        '</div></div>' +
+        '<div class="product-card__body">' +
+        '<h3 class="product-card__title">' + escapeHtml(p.title) + '</h3>' +
+        '<p class="product-card__pricing">' +
+        '<span class="product-card__price-current">' + formatMoney(p.price) + '</span>' +
+        compareHtml +
+        '</p></div></a>';
+    });
+
+    grid.innerHTML = html;
+    container.hidden = false;
+  } catch (e) {}
+
+  /* ── Helpers ────────────────────────────────────────────────── */
+  function formatMoney(cents) {
+    if (typeof Shopify !== 'undefined' && Shopify.formatMoney) {
+      return Shopify.formatMoney(cents);
+    }
+    return '$' + (cents / 100).toFixed(2);
+  }
+
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Recently viewed",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Recently viewed"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recently viewed"
+    }
+  ]
+}
+{% endschema %}
