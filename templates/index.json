@@ -12,18 +12,21 @@
     "hero": {
       "type": "hero-banner",
       "settings": {
-        "heading": "The art of the step.",
-        "subheading": "Where craft meets creation. Every pair is a statement of intent — engineered for those who move with purpose.",
-        "cta_label": "Shop the collection",
-        "badge_text": "New collection • ss 2026",
+        "heading": "Crafted for those who lead.",
+        "subheading": "Limited-run footwear in premium materials. Built for presence, comfort, and lasting value.",
+        "cta_label": "Shop new arrivals",
+        "badge_text": "Limited drop • ss 2026",
         "badge_style": "cta",
-        "cta_style": "cta",
-        "cta2_label": "Explore lookbook",
+        "cta_style": "primary",
+        "cta2_label": "Explore best sellers",
         "alignment": "left",
-        "overlay_opacity": 55,
-        "trust_strip": "Crafted for collectors • Free shipping worldwide • Secure checkout",
+        "overlay_opacity": 50,
+        "trust_strip": "Free express shipping • 30-day returns • Secure checkout",
+        "show_countdown": true,
+        "urgency_label": "Offer ends in",
+        "countdown_end": "2026-04-30T23:59:59Z",
         "stat_1_value": "12K+",
-        "stat_1_label": "Pair sold",
+        "stat_1_label": "Pairs sold",
         "stat_2_value": "98%",
         "stat_2_label": "Satisfaction",
         "stat_3_value": "40+",
@@ -35,10 +38,10 @@
       "settings": {
         "collection": "new-arrivals",
         "heading": "New arrivals",
-        "subheading": "Latest drops from the house.",
+        "subheading": "Fresh releases in limited quantities.",
         "badge_text": "Just landed",
         "heading_alignment": "left",
-        "products_to_show": 12,
+        "products_to_show": 8,
         "show_view_all": true
       }
     },
@@ -54,20 +57,64 @@
       "settings": {
         "collection": "best-sells",
         "heading": "Best sellers",
-        "subheading": "Customer favorites and signature silhouettes.",
+        "subheading": "Most loved styles backed by verified buyers.",
         "badge_text": "Most loved",
         "heading_alignment": "left",
-        "products_to_show": 12,
+        "products_to_show": 8,
         "show_view_all": true
+      }
+    },
+    "trust": {
+      "type": "trust-signals",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "review_text": "Exceptional quality and comfort. Worth every penny.",
+            "reviewer_name": "Verified customer"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "review_text": "Fast shipping and exactly as described.",
+            "reviewer_name": "Amina R."
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "review_text": "Secure checkout and a smooth return process.",
+            "reviewer_name": "James T."
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "heading": "Trusted by customers",
+        "subheading": "Real reviews and clear guarantees that remove buying friction.",
+        "show_stats": true,
+        "stats_value": "10k+",
+        "stats_label": "Happy customers",
+        "free_shipping_text": "Free shipping",
+        "easy_returns_text": "Easy returns",
+        "secure_checkout_text": "Secure checkout"
       }
     },
     "promo": {
       "type": "luxury-promo",
       "settings": {
-        "eyebrow": "Limited time",
-        "heading": "Season finale sale",
-        "text": "Select styles are now reduced for a short period. Discover crafted footwear at privileged pricing.",
-        "cta_label": "Shop the sale"
+        "eyebrow": "Members only",
+        "heading": "Private offer: up to 20% off",
+        "text": "Short-window access on selected signature pieces. Ends this month.",
+        "cta_label": "Claim the offer"
       }
     },
     "stories": {
@@ -101,10 +148,10 @@
         "quote_3"
       ],
       "settings": {
-        "eyebrow": "What they say",
-        "heading": "Client stories"
+        "eyebrow": "Trusted by collectors",
+        "heading": "What clients say"
       }
     }
   },
-  "order": ["hero", "featured_new", "collections", "featured_best", "promo", "stories"]
+  "order": ["hero", "featured_new", "collections", "featured_best", "trust", "promo", "stories"]
 }

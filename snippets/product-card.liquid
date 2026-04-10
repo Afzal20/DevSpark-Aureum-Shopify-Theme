@@ -1,8 +1,8 @@
 {% doc %}
-  Renders a product card used in collections, featured grids, etc.
+  Renders a premium product card for collection and featured product grids.
 
   @param {product} product - The product object to display
-  @param {boolean} [show_quick_add] - Show "Quick Add" button (default: true)
+  @param {boolean} [show_quick_add] - Show add-to-cart action (default: true)
   @param {boolean} [show_wishlist] - Show wishlist toggle (default: true)
   @param {boolean} [show_vendor] - Show vendor (optional)
   @param {boolean} [show_rating] - Show rating (optional)
@@ -14,24 +14,28 @@
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign compare_price = current_variant.compare_at_price
-  assign price        = current_variant.price
+  assign price = current_variant.price
   assign show_quick_add = show_quick_add | default: true
-  assign show_wishlist  = show_wishlist | default: true
+  assign show_wishlist = show_wishlist | default: true
 -%}
 
-<div class="product-card" data-product-id="{{ product.id }}">
-  <a href="{{ product.url }}" class="product-card__link" aria-label="{{ product.title | escape }}">
-    <div class="product-card__media-wrap">
-      <div class="product-card__media">
+<article
+  class="product-card group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#2a2a2a] bg-[#0b0b0b] text-[#f4f1ea] transition duration-200 hover:-translate-y-0.5 hover:border-[#3a3a3a] hover:shadow-[0_14px_34px_rgba(0,0,0,0.38)]"
+  data-product-id="{{ product.id }}"
+>
+  <a href="{{ product.url }}" class="block text-inherit no-underline" aria-label="{{ product.title | escape }}">
+    <div class="relative overflow-hidden bg-[#101010]">
+      <div class="aspect-square overflow-hidden">
         {%- if product.featured_image -%}
           {{
             product.featured_image
-            | image_url: width: 1080, height: 1080, crop: 'center'
+            | image_url: width: 1200, height: 1200, crop: 'center'
             | image_tag:
-              widths: '360,540,720,1080',
+              widths: '360,540,720,900,1200',
               sizes: '(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw',
               loading: 'lazy',
               decoding: 'async',
+              class: 'h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]',
               alt: product.title
           }}
         {%- else -%}
@@ -39,11 +43,11 @@
         {%- endif -%}
       </div>
 
-      {%- comment -%} Wishlist button (heart icon) {%- endcomment -%}
+      {%- comment -%} Optional wishlist icon {%- endcomment -%}
       {%- if show_wishlist -%}
         <button
           type="button"
-          class="wishlist-btn"
+          class="wishlist-btn absolute right-3 top-3 z-[2] inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur-sm transition"
           data-wishlist-toggle
           data-product-id="{{ product.id }}"
           data-product-title="{{ product.title | escape }}"
@@ -53,198 +57,95 @@
           aria-label="{{ 'product.add_to_wishlist' | t: title: product.title }}"
           aria-pressed="false"
         >
-          <svg class="wishlist-btn__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="wishlist-btn__icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
           </svg>
         </button>
       {%- endif -%}
     </div>
 
-    <div class="product-card__body">
+    <div class="flex flex-col gap-2 p-4">
       {%- if show_vendor and product.vendor != blank -%}
-        <p class="product-card__vendor text-muted text-sm">{{ product.vendor }}</p>
+        <p class="m-0 text-[11px] uppercase tracking-[0.1em] text-[#9f9683]">{{ product.vendor }}</p>
       {%- endif -%}
-      <h3 class="product-card__title">{{ product.title }}</h3>
+
+      <h3 class="product-card__title-clamp m-0 min-h-[2.8em] text-[0.98rem] font-medium leading-[1.4] text-[#f4f1ea]">
+        {{ product.title }}
+      </h3>
+
       {%- if show_rating -%}
-        <div class="product-card__rating">
-          <span aria-hidden="true" class="collection-toolbar__count">★★★★★</span>
+        <div class="flex items-center gap-1 text-[0.78rem] text-[#d4af37]" aria-hidden="true">
+          <span>★★★★★</span>
         </div>
       {%- endif -%}
-      <p class="product-card__pricing" aria-hidden="true">
-        <span class="product-card__price-current">{{ price | money }}</span>
+
+      <p class="m-0 inline-flex items-end gap-2" aria-hidden="true">
+        <span class="text-[1.45rem] font-semibold leading-none tracking-[-0.01em] text-[#fffaf0]">{{ price | money }}</span>
         {%- if compare_price > price -%}
-          <span class="product-card__price-compare">{{ compare_price | money }}</span>
+          <span class="text-[0.82rem] leading-none text-[#a3967b] line-through">{{ compare_price | money }}</span>
         {%- endif -%}
       </p>
     </div>
   </a>
 
-  {%- comment -%} Quick Add button {%- endcomment -%}
+  {%- comment -%}
+    Add-to-cart action:
+    - Always visible on mobile.
+    - Subtle hover reveal on larger screens to reduce clutter.
+  {%- endcomment -%}
   {%- if show_quick_add and product.available -%}
     {%- if product.has_only_default_variant -%}
       <button
         type="button"
-        class="quick-add"
+        class="quick-add mt-auto inline-flex min-h-11 items-center justify-center gap-2 border-t border-[#232323] bg-[#111111] px-4 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.09em] text-[#e8dec6] transition hover:bg-[#161616] sm:opacity-0 sm:group-hover:opacity-100"
         data-quick-add
         data-variant-id="{{ current_variant.id }}"
         aria-label="{{ 'product.quick_add_to_cart' | t: title: product.title }}"
       >
-        <svg class="quick-add__cart-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
         </svg>
         {{ 'product.quick_add' | t }}
       </button>
     {%- else -%}
-      <a href="{{ product.url }}" class="quick-add quick-add--options" aria-label="{{ 'product.view_options_for' | t: title: product.title }}">
-        <svg class="quick-add__cart-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
-        </svg>
+      <a
+        href="{{ product.url }}"
+        class="quick-add quick-add--options mt-auto inline-flex min-h-11 items-center justify-center border-t border-[#232323] bg-[#111111] px-4 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.09em] text-[#e8dec6] transition hover:bg-[#161616] sm:opacity-0 sm:group-hover:opacity-100"
+        aria-label="{{ 'product.view_options_for' | t: title: product.title }}"
+      >
         {{ 'product.options' | t }}
       </a>
     {%- endif -%}
   {%- elsif show_quick_add -%}
-    <span class="quick-add quick-add--sold-out" aria-disabled="true">
+    <span class="quick-add quick-add--sold-out mt-auto inline-flex min-h-11 items-center justify-center border-t border-[#232323] bg-[#0f0f0f] px-4 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.09em] text-[#746b59]" aria-disabled="true">
       {{ 'product.sold_out' | t }}
     </span>
   {%- endif -%}
-</div>
+</article>
 
 {% stylesheet %}
   .product-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    border: 1px solid color-mix(in srgb, var(--color-accent), transparent 72%);
-    border-radius: var(--card-radius, 12px);
-    overflow: hidden;
-    background: linear-gradient(180deg, #0b0d12 0%, #090b10 55%, #07090d 100%);
-    color: var(--color-text);
-    position: relative;
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    --pc-gold: #d4af37;
   }
-  .product-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    border-color: color-mix(in srgb, var(--color-accent), transparent 44%);
-  }
+
   .product-card:focus-within {
-    outline: 2px solid color-mix(in srgb, var(--color-accent), white 8%);
+    outline: 2px solid color-mix(in srgb, var(--pc-gold), white 8%);
     outline-offset: 2px;
   }
 
-  .product-card__link {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    flex: 1;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .product-card__media-wrap {
-    position: relative;
-    background: #0c0f15;
-  }
-  .product-card__media {
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    background: radial-gradient(circle at 50% 35%, #1b2230 0%, #0d1118 60%, #090c12 100%);
-  }
-  .product-card__media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform var(--transition-base);
-  }
-  .product-card:hover .product-card__media img {
-    transform: scale(1.03);
-  }
-  .placeholder-svg { width: 100%; aspect-ratio: 1/1; }
-
-  .product-card__body {
-    padding: 14px 12px 12px;
-    display: grid;
-    align-content: start;
-    gap: 8px;
-    min-height: 92px;
-    border-top: 1px solid color-mix(in srgb, var(--color-accent), transparent 84%);
-  }
-  .product-card__vendor {
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.75rem;
-    color: var(--color-text-muted);
-  }
-  .product-card__rating {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--color-accent);
-    font-size: 0.85rem;
-  }
-  .product-card__title {
-    margin: 0;
-    color: var(--color-accent);
-    font-size: 1.02rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    line-height: 1.25;
+  .product-card__title-clamp {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    min-height: 2.5em;
-  }
-  .product-card__pricing {
-    margin: 0;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-  }
-  .product-card__price-current {
-    font-size: 2rem;
-    line-height: 1;
-    font-weight: 500;
-    color: var(--color-text);
-    font-family: Georgia, 'Times New Roman', serif;
-  }
-  .product-card__price-compare {
-    font-size: 0.9rem;
-    color: color-mix(in srgb, var(--color-accent), transparent 40%);
-    text-decoration: line-through;
-    font-family: Georgia, 'Times New Roman', serif;
   }
 
-  /* ── Quick Add button ─────────────────────────────────────── */
-  .quick-add {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-4);
-    border: none;
-    border-top: 1px solid color-mix(in srgb, var(--color-accent), transparent 84%);
-    background: color-mix(in srgb, var(--color-accent), transparent 90%);
-    color: var(--color-accent);
-    font-size: var(--font-size-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-    text-decoration: none;
-  }
-  .quick-add:hover {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-  }
   .quick-add--sold-out {
     cursor: not-allowed;
-    opacity: 0.5;
+    opacity: 0.85;
   }
+
   .quick-add--loading {
     pointer-events: none;
     opacity: 0.7;
@@ -271,59 +172,33 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* ── Wishlist button ──────────────────────────────────────── */
-  .wishlist-btn {
-    position: absolute;
-    top: var(--space-3);
-    right: var(--space-3);
-    width: 2.25rem;
-    height: 2.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-full);
-    background: rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(8px);
-    border: none;
-    cursor: pointer;
-    color: #fff;
-    opacity: 0;
-    transform: scale(0.85);
-    transition: all var(--transition-fast);
-    z-index: 2;
+  .wishlist-btn:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(0, 0, 0, 0.62);
   }
-  .product-card:hover .wishlist-btn,
-  .wishlist-btn--active {
-    opacity: 1;
-    transform: scale(1);
-  }
-  .wishlist-btn:hover { background: rgba(0, 0, 0, 0.65); }
+
   .wishlist-btn--active {
     color: #ef4444;
+    border-color: color-mix(in srgb, #ef4444, transparent 45%);
   }
+
   .wishlist-btn--active .wishlist-btn__icon {
     fill: currentColor;
   }
+
   .wishlist-btn--pop {
     animation: wishlistPop 0.35s ease;
   }
+
   @keyframes wishlistPop {
     0%   { transform: scale(1); }
     50%  { transform: scale(1.3); }
     100% { transform: scale(1); }
   }
 
-  @media (max-width: 767px) {
-    .product-card__title {
-      font-size: 0.92rem;
-      letter-spacing: 0.08em;
-    }
-    .product-card__price-current {
-      font-size: 1.75rem;
-    }
-    .wishlist-btn {
+  @media (min-width: 768px) {
+    .product-card:hover .quick-add {
       opacity: 1;
-      transform: scale(1);
     }
   }
 {% endstylesheet %}

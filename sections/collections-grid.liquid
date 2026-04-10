@@ -1,248 +1,119 @@
-<div class="collections-grid-section" style="padding-block: var(--space-16);">
+{%- comment -%}
+  High-converting Shop by category section.
+
+  UX intent:
+  - 4–6 visual entry points to encourage exploration.
+  - Strong image-first cards to break product-grid monotony.
+  - Overlay title + CTA for immediate clarity.
+  - Dark premium style with subtle hover zoom/darken.
+{%- endcomment -%}
+
+<section class="category-section mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-10 lg:py-16" aria-label="{{ section.settings.heading | default: 'Shop by category' | escape }}">
   {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
-    <div class="section-header text-{{ section.settings.heading_alignment }}" style="margin-bottom: var(--space-10);">
+    <header class="mb-7 sm:mb-9">
       {%- if section.settings.heading != blank -%}
-        <h2 class="section-header__title">{{ section.settings.heading }}</h2>
+        <h2 class="text-2xl font-semibold leading-tight tracking-[-0.02em] text-[#f4f1ea] sm:text-3xl">
+          {{ section.settings.heading }}
+        </h2>
       {%- endif -%}
       {%- if section.settings.subheading != blank -%}
-        <p class="section-header__sub">{{ section.settings.subheading }}</p>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#b9b19f] sm:text-base">
+          {{ section.settings.subheading }}
+        </p>
       {%- endif -%}
-    </div>
+    </header>
   {%- endif -%}
 
-  <div class="collections-grid" id="collections-grid">
-    {%- comment -%}
-      If the merchant has configured blocks, render those.
-      Otherwise, auto-populate from real store collections (up to 3).
-    {%- endcomment -%}
-
+  <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4" id="collections-grid">
     {%- if section.blocks.size > 0 -%}
-      {%- for block in section.blocks -%}
-        {%- case block.type -%}
-          {%- when 'collection' -%}
-            {%- liquid
-              assign col = collections[block.settings.collection]
-              if block.settings.image != blank
-                assign featured_img = block.settings.image
-              elsif col != blank and col.image != blank
-                assign featured_img = col.image
-              elsif col != blank and col.products.first != blank
-                assign featured_img = col.products.first.featured_image
-              else
-                assign featured_img = nil
-              endif
-              assign card_title = col.title | default: block.settings.title | default: 'Collection'
-              assign card_url   = col.url   | default: routes.all_products_collection_url
-            -%}
-            <a
-              href="{{ card_url }}"
-              class="collection-card {{ block.settings.size_class }}"
-              id="collection-card-{{ forloop.index }}"
-              {{ block.shopify_attributes }}
-            >
-              <div class="collection-card__media">
-                {%- if featured_img -%}
-                  {{
-                    featured_img
-                    | image_url: width: 1200, height: 900, crop: 'center'
-                    | image_tag:
-                      widths: '360,540,720,1080',
-                      sizes: '(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw',
-                      loading: 'lazy',
-                      decoding: 'async',
-                      alt: card_title
-                  }}
-                {%- else -%}
-                  {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-                {%- endif -%}
-                <div class="collection-card__overlay"></div>
-              </div>
-              <div class="collection-card__body">
-                <span class="collection-card__eyebrow">{{ block.settings.eyebrow | default: 'Collection' }}</span>
-                <h3 class="collection-card__title">{{ card_title }}</h3>
-                <span class="collection-card__cta btn btn--ghost btn--sm">
-                  {{ block.settings.cta_label | default: 'Shop now' }}
-                </span>
-              </div>
-            </a>
-        {%- endcase -%}
+      {%- for block in section.blocks limit: 6 -%}
+        {%- liquid
+          assign card_title = block.settings.category_name | default: 'Category'
+          assign card_link = block.settings.category_link | default: routes.all_products_collection_url
+          assign card_image = block.settings.category_image
+        -%}
+
+        <a
+          href="{{ card_link }}"
+          class="group relative block overflow-hidden rounded-xl border border-[#2a2a2a] bg-[#0f0f0f] min-h-[180px] sm:min-h-[220px]"
+          id="collection-card-{{ forloop.index }}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="absolute inset-0" aria-hidden="true">
+            {%- if card_image != blank -%}
+              {{
+                card_image
+                | image_url: width: 1200, height: 1400, crop: 'center'
+                | image_tag:
+                  widths: '360,540,720,900,1200',
+                  sizes: '(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw',
+                  loading: 'lazy',
+                  decoding: 'async',
+                  class: 'h-full w-full object-cover transition duration-500 group-hover:scale-105',
+                  alt: card_title
+              }}
+            {%- else -%}
+              {{ 'collection-apparel-1' | placeholder_svg_tag: 'h-full w-full object-cover opacity-70' }}
+            {%- endif -%}
+          </div>
+
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20 transition group-hover:from-black/88"></div>
+
+          <div class="relative z-[1] flex h-full flex-col justify-end p-4 sm:p-5">
+            <h3 class="text-base font-semibold tracking-[-0.01em] text-[#f8f4eb] sm:text-lg">
+              {{ card_title }}
+            </h3>
+            <span class="mt-2 inline-flex w-fit items-center rounded-md border border-[#c9a840] bg-[#d4af37] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#121212] transition group-hover:bg-[#e0bb53]">
+              Shop now
+            </span>
+          </div>
+        </a>
       {%- endfor -%}
 
     {%- else -%}
-      {%- comment -%}
-        Auto-populate: loop through real store collections, skip 'all'.
-        Shows up to 3 collections with images from the collection or its first product.
-      {%- endcomment -%}
-      {%- assign auto_count = 0 -%}
-      {%- for col in collections -%}
-        {%- if auto_count >= 3 -%}{%- break -%}{%- endif -%}
-        {%- if col.handle == 'all' -%}{%- continue -%}{%- endif -%}
-        {%- liquid
-          if col.image != blank
-            assign featured_img = col.image
-          elsif col.products.first != blank
-            assign featured_img = col.products.first.featured_image
-          else
-            assign featured_img = nil
-          endif
-          assign auto_count = auto_count | plus: 1
-        -%}
-        <a href="{{ col.url }}" class="collection-card" id="collection-card-auto-{{ forloop.index }}">
-          <div class="collection-card__media">
-            {%- if featured_img -%}
-              {{
-                featured_img
-                | image_url: width: 1200, height: 900, crop: 'center'
-                | image_tag:
-                  widths: '360,540,720,1080',
-                  sizes: '(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw',
-                  loading: 'lazy',
-                  decoding: 'async',
-                  alt: col.title
-              }}
-            {%- else -%}
-              {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-            {%- endif -%}
-            <div class="collection-card__overlay"></div>
+      {%- comment -%} Fallback state: show 4 placeholders to avoid empty feeling. {%- endcomment -%}
+      {%- for i in (1..4) -%}
+        <a href="{{ routes.all_products_collection_url }}" class="group relative block overflow-hidden rounded-xl border border-[#2a2a2a] bg-[#111111] min-h-[180px] sm:min-h-[220px]" id="collection-card-placeholder-{{ i }}">
+          <div class="absolute inset-0" aria-hidden="true">
+            {{ 'collection-apparel-1' | placeholder_svg_tag: 'h-full w-full object-cover opacity-65' }}
           </div>
-          <div class="collection-card__body">
-            <span class="collection-card__eyebrow">Collection</span>
-            <h3 class="collection-card__title">{{ col.title }}</h3>
-            <span class="collection-card__cta btn btn--ghost btn--sm">Shop now</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20"></div>
+          <div class="relative z-[1] flex h-full flex-col justify-end p-4 sm:p-5">
+            <h3 class="text-base font-semibold text-[#f8f4eb] sm:text-lg">Category</h3>
+            <span class="mt-2 inline-flex w-fit items-center rounded-md border border-[#c9a840] bg-[#d4af37] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#121212]">
+              Shop now
+            </span>
           </div>
         </a>
       {%- endfor -%}
     {%- endif -%}
   </div>
-</div>
-
-{% stylesheet %}
-.collections-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-4);
-}
-
-/* Collection card */
-.collection-card {
-  position: relative;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  min-height: 320px;
-  cursor: pointer;
-  text-decoration: none;
-  color: var(--color-text);
-  transition: transform var(--transition-base);
-}
-.collection-card:hover { transform: scale(1.01); }
-.collection-card--wide { grid-column: span 2; }
-.collection-card--tall { grid-row: span 2; min-height: 500px; }
-
-.collection-card__media { position: absolute; inset: 0; }
-.collection-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow); }
-.collection-card:hover .collection-card__media img { transform: scale(1.06); }
-.collection-card__overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.2) 55%, transparent 100%);
-}
-
-.collection-card__body {
-  position: relative;
-  z-index: 1;
-  padding: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-.collection-card__eyebrow {
-  font-size: var(--font-size-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: color-mix(in srgb, var(--color-accent), #fff 12%);
-}
-.collection-card__title {
-  font-size: var(--font-size-xl);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: var(--color-text);
-}
-.collection-card__cta {
-  border-color: color-mix(in srgb, var(--color-accent), transparent 45%);
-  color: var(--color-text);
-  width: fit-content;
-  margin-top: var(--space-2);
-  backdrop-filter: blur(4px);
-  background: rgba(10, 12, 18, 0.42);
-}
-.collection-card:hover .collection-card__cta {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  border-color: var(--color-accent);
-}
-
-@media (max-width: 900px) {
-  .collections-grid { grid-template-columns: 1fr 1fr; }
-  .collection-card--wide { grid-column: span 2; }
-  .collection-card--tall { grid-row: span 1; min-height: 280px; }
-}
-@media (max-width: 640px) {
-  .collections-grid { grid-template-columns: 1fr; }
-  .collection-card--wide { grid-column: span 1; }
-  .collection-card { min-height: 240px; }
-}
-{% endstylesheet %}
+</section>
 
 {% schema %}
 {
-  "name": "Collections grid",
+  "name": "Shop by category",
+  "max_blocks": 6,
   "blocks": [
     {
-      "type": "collection",
-      "name": "Collection card",
+      "type": "category",
+      "name": "Category",
       "settings": [
         {
-          "type": "collection",
-          "id": "collection",
-          "label": "Collection"
+          "type": "text",
+          "id": "category_name",
+          "label": "Category name",
+          "default": "New arrivals"
         },
         {
           "type": "image_picker",
-          "id": "image",
-          "label": "Override image"
+          "id": "category_image",
+          "label": "Image"
         },
         {
-          "type": "text",
-          "id": "eyebrow",
-          "label": "Eyebrow label",
-          "default": "Shop"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Title (fallback)",
-          "default": "Collection"
-        },
-        {
-          "type": "text",
-          "id": "cta_label",
-          "label": "CTA label",
-          "default": "Shop now"
-        },
-        {
-          "type": "select",
-          "id": "size_class",
-          "label": "Card size",
-          "options": [
-            { "value": "", "label": "Normal" },
-            { "value": "collection-card--wide", "label": "Wide (2 columns)" },
-            { "value": "collection-card--tall", "label": "Tall (2 rows)" }
-          ],
-          "default": ""
+          "type": "url",
+          "id": "category_link",
+          "label": "Link"
         }
       ]
     }
@@ -252,31 +123,23 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Shop by Category"
+      "default": "Shop by category"
     },
     {
       "type": "textarea",
       "id": "subheading",
-      "label": "Subheading"
-    },
-    {
-      "type": "select",
-      "id": "heading_alignment",
-      "label": "Heading alignment",
-      "options": [
-        { "value": "left",   "label": "Left" },
-        { "value": "center", "label": "Center" }
-      ],
-      "default": "center"
+      "label": "Subheading",
+      "default": "Explore curated categories to find your perfect pair faster."
     }
   ],
   "presets": [
     {
-      "name": "Collections grid",
+      "name": "Shop by category",
       "blocks": [
-        { "type": "collection" },
-        { "type": "collection" },
-        { "type": "collection" }
+        { "type": "category", "settings": { "category_name": "New arrivals" } },
+        { "type": "category", "settings": { "category_name": "Best sellers" } },
+        { "type": "category", "settings": { "category_name": "Formal" } },
+        { "type": "category", "settings": { "category_name": "Casual" } }
       ]
     }
   ]

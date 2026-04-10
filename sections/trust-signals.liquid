@@ -1,0 +1,183 @@
+{%- comment -%}
+  Trust signals section
+
+  Conversion intent:
+  - Social proof with short reviews reduces purchase anxiety.
+  - Clear service guarantees (shipping, returns, secure payment) lower risk perception.
+  - Brand stat reinforces credibility and scale.
+{%- endcomment -%}
+
+<section class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-10" aria-label="{{ section.settings.heading | escape }}">
+  <div class="rounded-xl border border-[#2a2a2a] bg-[#0b0b0b] p-5 sm:p-7 lg:p-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-semibold tracking-[-0.02em] text-[#f4f1ea] sm:text-3xl">
+          {{ section.settings.heading }}
+        </h2>
+        {%- if section.settings.subheading != blank -%}
+          <p class="mt-2 text-sm leading-relaxed text-[#b9b19f] sm:text-base">
+            {{ section.settings.subheading }}
+          </p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_stats and section.settings.stats_value != blank -%}
+        <div class="rounded-lg border border-[#3a3120] bg-[#14110a] px-4 py-3 text-start lg:min-w-[200px]">
+          <p class="text-xl font-semibold text-[#f3d27d] sm:text-2xl">{{ section.settings.stats_value }}</p>
+          <p class="mt-1 text-xs uppercase tracking-[0.08em] text-[#d0c4a2]">{{ section.settings.stats_label }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3">
+        {%- for block in section.blocks -%}
+          <article class="rounded-lg border border-[#242424] bg-[#101010] p-4" {{ block.shopify_attributes }}>
+            <p class="mb-2 text-[#d4af37]" aria-label="{{ block.settings.stars }} out of 5 stars">
+              {%- for i in (1..block.settings.stars) -%}★{%- endfor -%}
+              {%- assign remaining = 5 | minus: block.settings.stars -%}
+              {%- for i in (1..remaining) -%}<span class="text-[#5a513e]">★</span>{%- endfor -%}
+            </p>
+            <p class="text-sm leading-relaxed text-[#e6e0d2]">{{ block.settings.review_text }}</p>
+            {%- if block.settings.reviewer_name != blank -%}
+              <p class="mt-3 text-xs uppercase tracking-[0.08em] text-[#a79c85]">{{ block.settings.reviewer_name }}</p>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Trust signals">
+      <div class="flex items-center gap-3 rounded-lg border border-[#242424] bg-[#101010] p-3">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#18130a] text-[#d4af37]" aria-hidden="true">
+          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h14M11 4l6 6-6 6"/></svg>
+        </span>
+        <p class="text-sm font-medium text-[#f1ebdf]">{{ section.settings.free_shipping_text }}</p>
+      </div>
+
+      <div class="flex items-center gap-3 rounded-lg border border-[#242424] bg-[#101010] p-3">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#18130a] text-[#d4af37]" aria-hidden="true">
+          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h14"/><path d="M8 6l-4 4 4 4"/></svg>
+        </span>
+        <p class="text-sm font-medium text-[#f1ebdf]">{{ section.settings.easy_returns_text }}</p>
+      </div>
+
+      <div class="flex items-center gap-3 rounded-lg border border-[#242424] bg-[#101010] p-3">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#18130a] text-[#d4af37]" aria-hidden="true">
+          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2l6 3v5c0 4-2.5 6.5-6 8-3.5-1.5-6-4-6-8V5l6-3z"/></svg>
+        </span>
+        <p class="text-sm font-medium text-[#f1ebdf]">{{ section.settings.secure_checkout_text }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust signals",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review text",
+          "default": "Excellent quality and comfort. The finish feels premium."
+        },
+        {
+          "type": "text",
+          "id": "reviewer_name",
+          "label": "Reviewer name",
+          "default": "Verified customer"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Trusted by customers"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Real feedback and purchase protection that make buying easier."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show brand stats",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stats_value",
+      "label": "Stats value",
+      "default": "10k+"
+    },
+    {
+      "type": "text",
+      "id": "stats_label",
+      "label": "Stats label",
+      "default": "Happy customers"
+    },
+    {
+      "type": "text",
+      "id": "free_shipping_text",
+      "label": "Free shipping text",
+      "default": "Free shipping"
+    },
+    {
+      "type": "text",
+      "id": "easy_returns_text",
+      "label": "Easy returns text",
+      "default": "Easy returns"
+    },
+    {
+      "type": "text",
+      "id": "secure_checkout_text",
+      "label": "Secure checkout text",
+      "default": "Secure checkout"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust signals",
+      "blocks": [
+        {
+          "type": "review"
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "Fast shipping and the fit was exactly right.",
+            "reviewer_name": "Amina R."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "Easy return process and excellent support.",
+            "reviewer_name": "James T."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
