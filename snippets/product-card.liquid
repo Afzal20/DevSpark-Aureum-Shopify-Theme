@@ -4,6 +4,8 @@
   @param {product} product - The product object to display
   @param {boolean} [show_quick_add] - Show "Quick Add" button (default: true)
   @param {boolean} [show_wishlist] - Show wishlist toggle (default: true)
+  @param {boolean} [show_vendor] - Show vendor (optional)
+  @param {boolean} [show_rating] - Show rating (optional)
 
   @example
   {% render 'product-card', product: product %}
@@ -59,7 +61,15 @@
     </div>
 
     <div class="product-card__body">
+      {%- if show_vendor and product.vendor != blank -%}
+        <p class="product-card__vendor text-muted text-sm">{{ product.vendor }}</p>
+      {%- endif -%}
       <h3 class="product-card__title">{{ product.title }}</h3>
+      {%- if show_rating -%}
+        <div class="product-card__rating">
+          <span aria-hidden="true" class="collection-toolbar__count">★★★★★</span>
+        </div>
+      {%- endif -%}
       <p class="product-card__pricing" aria-hidden="true">
         <span class="product-card__price-current">{{ price | money }}</span>
         {%- if compare_price > price -%}
@@ -158,6 +168,20 @@
     gap: 8px;
     min-height: 92px;
     border-top: 1px solid color-mix(in srgb, var(--color-accent), transparent 84%);
+  }
+  .product-card__vendor {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+  .product-card__rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-accent);
+    font-size: 0.85rem;
   }
   .product-card__title {
     margin: 0;

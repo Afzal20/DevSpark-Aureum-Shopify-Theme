@@ -42,7 +42,16 @@
             >
               <div class="collection-card__media">
                 {%- if featured_img -%}
-                  {{ featured_img | image_url: width: 800, height: 600, crop: 'center' | image_tag: loading: 'lazy', alt: card_title }}
+                  {{
+                    featured_img
+                    | image_url: width: 1200, height: 900, crop: 'center'
+                    | image_tag:
+                      widths: '360,540,720,1080',
+                      sizes: '(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw',
+                      loading: 'lazy',
+                      decoding: 'async',
+                      alt: card_title
+                  }}
                 {%- else -%}
                   {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
                 {%- endif -%}
@@ -81,7 +90,16 @@
         <a href="{{ col.url }}" class="collection-card" id="collection-card-auto-{{ forloop.index }}">
           <div class="collection-card__media">
             {%- if featured_img -%}
-              {{ featured_img | image_url: width: 800, height: 600, crop: 'center' | image_tag: loading: 'lazy', alt: col.title }}
+              {{
+                featured_img
+                | image_url: width: 1200, height: 900, crop: 'center'
+                | image_tag:
+                  widths: '360,540,720,1080',
+                  sizes: '(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw',
+                  loading: 'lazy',
+                  decoding: 'async',
+                  alt: col.title
+              }}
             {%- else -%}
               {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
             {%- endif -%}

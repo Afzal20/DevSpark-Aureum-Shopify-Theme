@@ -5,15 +5,12 @@
     {% render 'css-variables' %}
 
     {% comment %}
-      Font preloading:
-      1. Preconnect to font CDN for faster connection
-      2. Preload critical font variants (heading + body base weight)
+      Performance optimization:
+      Preconnect once and preload only the primary body font to avoid
+      over-prioritizing non-critical font files.
     {% endcomment %}
-    {% unless settings.type_heading_font.system? or settings.type_primary_font.system? %}
+    {% unless settings.type_primary_font.system? %}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    {% endunless %}
-    {% unless settings.type_heading_font.system? %}
-      {{ settings.type_heading_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
     {% endunless %}
     {% unless settings.type_primary_font.system? %}
       {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
@@ -39,7 +36,7 @@
       window.Shopify = window.Shopify || {};
       Shopify.money_format = {{ shop.money_format | json }};
       Shopify.formatMoney = function (cents) {
-        var fmt = Shopify.money_format || '${{amount}}';
+        var fmt = Shopify.money_format || '$0.00';
         var val = (cents / 100).toFixed(2);
         return fmt.replace(/\{\{\s*amount\s*\}\}/g, val)
                   .replace(/\{\{\s*amount_no_decimals\s*\}\}/g, Math.round(cents / 100));

@@ -1,7 +1,7 @@
-<h1 class="cart-page__title">{{ 'cart.title' | t }}</h1>
+<h1 class="cart-page__title" id="cart-page-title">{{ 'cart.title' | t }}</h1>
 
 {%- if cart.item_count > 0 -%}
-  <div class="cart-page" id="cart-page">
+  <div class="cart-page" id="cart-page" aria-labelledby="cart-page-title">
 
     {%- comment -%} Line items {%- endcomment -%}
     <form action="{{ routes.cart_url }}" method="post" id="cart-form" class="cart-form">
@@ -12,7 +12,16 @@
             {%- comment -%} Image {%- endcomment -%}
             <a href="{{ item.url }}" class="cart-item__image" aria-label="{{ item.product.title }}">
               {%- if item.image -%}
-                {{ item.image | image_url: width: 200, height: 200, crop: 'center' | image_tag: loading: 'lazy', alt: item.product.title }}
+                {{
+                  item.image
+                  | image_url: width: 400, height: 400, crop: 'center'
+                  | image_tag:
+                    widths: '120,200,300,400',
+                    sizes: '(max-width: 900px) 25vw, 120px',
+                    loading: 'lazy',
+                    decoding: 'async',
+                    alt: item.product.title
+                }}
               {%- else -%}
                 {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
               {%- endif -%}

@@ -10,7 +10,17 @@
   <div class="collection-hero {% if collection.image %}collection-hero--has-image{% endif %}">
     {%- if collection.image -%}
       <div class="collection-hero__media">
-        {{ collection.image | image_url: width: 1400, height: 400, crop: 'center' | image_tag: loading: 'eager', alt: collection.title }}
+        {{
+          collection.image
+          | image_url: width: 1800, height: 600, crop: 'center'
+          | image_tag:
+            widths: '720,1080,1440,1800',
+            sizes: '100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            decoding: 'async',
+            alt: collection.title
+        }}
         <div class="collection-hero__overlay"></div>
       </div>
     {%- endif -%}
@@ -57,9 +67,36 @@
     </div>
   </div>
 
-  {%- comment -%} Content area {%- endcomment -%}
-  <div class="collection-content">
-    {%- comment -%} Active filters {%- endcomment -%}
+  {%- comment -%} Content area (Grid + Sidebar) {%- endcomment -%}
+  <div class="collection-content {% if section.settings.show_sidebar %}collection-content--has-sidebar collection-content--sidebar-{{ section.settings.sidebar_position }}{% endif %}">
+    
+    {%- comment -%} Sidebar filters {%- endcomment -%}
+    {%- if section.settings.show_sidebar -%}
+      <aside class="collection-sidebar" id="collection-sidebar">
+        <div class="collection-sidebar__inner">
+          <h2 class="collection-sidebar__title">Filter by Tags</h2>
+          <form class="collection-sidebar__form" id="collection-filter-form">
+            <input type="hidden" name="sort_by" value="{{ sort_by }}">
+            <ul class="collection-sidebar__list" role="list">
+              {%- for tag in collection.all_tags -%}
+                <li class="collection-sidebar__item">
+                  <label class="collection-sidebar__label">
+                    <input type="checkbox" name="constraint" value="{{ tag | handleize }}"
+                      class="collection-sidebar__checkbox"
+                      {% if current_tags contains tag %}checked{% endif %}
+                    >
+                    <span class="collection-sidebar__text">{{ tag }}</span>
+                  </label>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </form>
+        </div>
+      </aside>
+    {%- endif -%}
+
+    <div class="collection-main">
+      {%- comment -%} Active filters {%- endcomment -%}
     {%- if current_tags.size > 0 -%}
       <div class="collection-tags" id="collection-tags">
         {%- for tag in current_tags -%}
@@ -96,6 +133,7 @@
         <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">View all products</a>
       </div>
     {%- endif -%}
+    </div>
   </div>
 </div>
 
@@ -180,6 +218,53 @@
 .collection-grid { grid-template-columns: repeat(6, 1fr); }
 .collection-grid.view-2 { grid-template-columns: repeat(2, 1fr); }
 
+/* Sidebar layout */
+.collection-content {
+  display: flex;
+  gap: var(--space-8);
+  align-items: flex-start;
+}
+.collection-main { width: 100%; min-width: 0; }
+
+.collection-content--sidebar-right { flex-direction: row-reverse; }
+.collection-content--has-sidebar .collection-sidebar {
+  flex-shrink: 0;
+  width: 260px;
+  position: sticky;
+  top: var(--space-6);
+}
+.collection-content--has-sidebar .collection-grid { grid-template-columns: repeat(4, 1fr); }
+.collection-content--has-sidebar .collection-grid.view-2 { grid-template-columns: repeat(2, 1fr); }
+
+/* Sidebar contents */
+.collection-sidebar__title {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-4);
+  font-weight: 700;
+}
+.collection-sidebar__list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.collection-sidebar__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+.collection-sidebar__checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  accent-color: var(--color-accent);
+}
+.collection-sidebar__text { font-size: var(--font-size-sm); }
+
 .collection-infinite-controls {
   display: flex;
   justify-content: center;
@@ -205,9 +290,19 @@
 }
 
 
-@media (max-width: 1024px) { .collection-grid { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 768px)  { .collection-grid { grid-template-columns: repeat(3, 1fr); } .collection-view-toggle { display: none; } }
-@media (max-width: 480px)  { .collection-grid { gap: var(--space-3); } }
+@media (max-width: 1024px) { 
+  .collection-grid, .collection-content--has-sidebar .collection-grid { grid-template-columns: repeat(3, 1fr); } 
+}
+@media (max-width: 768px)  { 
+  .collection-grid, .collection-content--has-sidebar .collection-grid { grid-template-columns: repeat(2, 1fr); } 
+  .collection-view-toggle { display: none; } 
+  .collection-content { flex-direction: column; }
+  .collection-content--has-sidebar .collection-sidebar { width: 100%; position: static; margin-bottom: var(--space-6); }
+  .collection-sidebar__list { flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 480px)  { 
+  .collection-grid { gap: var(--space-3); } 
+}
 {% endstylesheet %}
 
 {% javascript %}
@@ -450,6 +545,26 @@
       "id": "show_rating",
       "label": "Show rating",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "Sidebar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sidebar",
+      "label": "Enable filter sidebar",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "sidebar_position",
+      "label": "Sidebar position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
     }
   ]
 }

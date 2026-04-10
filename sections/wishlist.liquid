@@ -7,7 +7,7 @@
   <h1 class="wishlist-page__title">{{ 'wishlist.title' | t }}</h1>
 
   {%- comment -%} Products rendered by JavaScript {%- endcomment -%}
-  <div class="product-grid wishlist-grid" id="wishlist-grid"></div>
+  <div class="product-grid wishlist-grid is-loading" id="wishlist-grid" role="list" aria-live="polite" aria-busy="true"></div>
 
   {%- comment -%} Empty state (shown by default, hidden when items exist) {%- endcomment -%}
   <div class="empty-state" id="wishlist-empty">
@@ -33,6 +33,9 @@
   .wishlist-grid {
     grid-template-columns: repeat(4, 1fr);
   }
+  .wishlist-grid.is-loading {
+    min-height: 200px;
+  }
   @media (max-width: 900px)  { .wishlist-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 640px)  { .wishlist-grid { grid-template-columns: repeat(2, 1fr); } }
 {% endstylesheet %}
@@ -52,6 +55,8 @@
       if (items.length === 0) {
         grid.innerHTML = '';
         grid.style.display = 'none';
+        grid.setAttribute('aria-busy', 'false');
+        grid.classList.remove('is-loading');
         if (emptyState) emptyState.style.display = '';
         return;
       }
@@ -78,6 +83,8 @@
       });
 
       grid.innerHTML = html;
+      grid.setAttribute('aria-busy', 'false');
+      grid.classList.remove('is-loading');
     } catch (e) {}
   }
 

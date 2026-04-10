@@ -120,6 +120,12 @@
     "switch_to_dark": "Dark mode",
     "switch_to_light": "Light mode"
   },
+  "wishlist": {
+    "title": "Your Wishlist",
+    "empty_title": "Wishlist is empty",
+    "empty_description": "Keep track of items you love by adding them to your wishlist.",
+    "start_shopping": "Start exploring"
+  },
   "contact": {
     "luxury_eyebrow": "Private support",
     "subtitle": "Our concierge team is available to help with sizing, styling, and priority requests.",

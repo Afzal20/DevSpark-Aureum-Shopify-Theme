@@ -271,6 +271,8 @@
    * ===================================================================== */
   var QuickAdd = {
     init: function () {
+      if (!document.querySelector('[data-quick-add]')) return;
+
       document.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-quick-add]');
         if (!btn) return;
@@ -327,6 +329,9 @@
     STORAGE_KEY: 'devspark_wishlist',
 
     init: function () {
+      var hasWishlistUi = document.querySelector('[data-wishlist-toggle], [data-wishlist-count]');
+      if (!hasWishlistUi) return;
+
       var self = this;
 
       /* Set initial states */
@@ -417,6 +422,8 @@
    * ===================================================================== */
   var CollectionFilters = {
     init: function () {
+      if (!document.querySelector('[data-filter-tag], #collection-filter-form')) return;
+
       /* Filter buttons */
       document.addEventListener('click', function (e) {
         var filterBtn = e.target.closest('[data-filter-tag]');
@@ -446,10 +453,21 @@
    * Boot all modules
    * ===================================================================== */
   function boot() {
+    /* Cart interactions are user-critical and initialized immediately. */
     CartDrawer.init();
-    QuickAdd.init();
-    Wishlist.init();
-    CollectionFilters.init();
+
+    /* Defer non-critical modules to idle time for better TBT/INP. */
+    var initDeferredModules = function () {
+      QuickAdd.init();
+      Wishlist.init();
+      CollectionFilters.init();
+    };
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(initDeferredModules, { timeout: 1200 });
+    } else {
+      setTimeout(initDeferredModules, 1);
+    }
   }
 
   if (document.readyState === 'loading') {
