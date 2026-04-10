@@ -124,11 +124,20 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   --transition-base:   250ms ease;
   --transition-slow:   400ms ease;
 
-  /* Layout */
-  --page-width:        90rem;
+  /* Layout (overridden by css-variables.liquid from theme settings) */
+  --page-width:        1440px;
   --page-margin:       20px;
+  --grid-gap:          24px;
+  --card-radius:       12px;
   --header-height:     4.5rem;
+  --sidebar-width:     280px;
   --style-border-radius-inputs: var(--radius-md);
+  --style-border-radius-buttons: 10px;
+
+  /* Section spacing (overridden by css-variables.liquid) */
+  --section-padding-top:    40px;
+  --section-padding-bottom: 40px;
+  --section-spacing:        0px;
   color-scheme: dark;
 }
 

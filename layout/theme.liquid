@@ -5,19 +5,24 @@
     {% render 'css-variables' %}
 
     {% comment %}
-      Font family: controlled via Theme Settings > Typography > Primary font
-      Inter is used as a safe fallback (many systems have it via Google Fonts cache)
-    {% endcomment %}
-
-    {% comment %}
-      Font preloading for custom picker font:
+      Font preloading:
       1. Preconnect to font CDN for faster connection
-      2. Preload only the critical font variant (base weight)
+      2. Preload critical font variants (heading + body base weight)
     {% endcomment %}
-    {% unless settings.type_primary_font.system? %}
+    {% unless settings.type_heading_font.system? or settings.type_primary_font.system? %}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {% endunless %}
+    {% unless settings.type_heading_font.system? %}
+      {{ settings.type_heading_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+    {% endunless %}
+    {% unless settings.type_primary_font.system? %}
       {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
     {% endunless %}
+
+    {% comment %} Favicon {% endcomment %}
+    {%- if settings.favicon -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
 
     {% # Critical CSS — design system, reset, tokens %}
     {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}

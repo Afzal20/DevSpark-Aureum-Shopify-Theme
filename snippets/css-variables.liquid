@@ -4,33 +4,213 @@
 {% enddoc %}
 
 {% style %}
-  {%- comment -%} Font faces {%- endcomment -%}
+  {%- comment -%} ── Font faces ─────────────────────────────────────────────── {%- endcomment -%}
+
+  {%- comment -%} Heading font {%- endcomment -%}
+  {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+  {{ settings.type_heading_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {{ settings.type_heading_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }}
+
+  {%- comment -%} Body font {%- endcomment -%}
   {{ settings.type_primary_font | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
 
+  {%- comment -%} ── Color presets ──────────────────────────────────────────── {%- endcomment -%}
+  {%- liquid
+    assign preset = settings.color_preset
+
+    if preset == 'midnight_blue'
+      assign bg = '#0a0e1a'
+      assign surface = '#111827'
+      assign text = '#e5e7eb'
+      assign muted = '#9ca3af'
+      assign accent = '#3b82f6'
+      assign accent_hover = '#60a5fa'
+      assign on_accent = '#ffffff'
+      assign secondary = '#8b5cf6'
+      assign cta = '#3b82f6'
+      assign cta_hover = '#60a5fa'
+      assign border = '#1f2937'
+      assign success = '#10b981'
+      assign error = '#ef4444'
+    elsif preset == 'warm_ivory'
+      assign bg = '#faf8f5'
+      assign surface = '#ffffff'
+      assign text = '#1c1917'
+      assign muted = '#78716c'
+      assign accent = '#b45309'
+      assign accent_hover = '#d97706'
+      assign on_accent = '#ffffff'
+      assign secondary = '#0f766e'
+      assign cta = '#b45309'
+      assign cta_hover = '#d97706'
+      assign border = '#e7e5e4'
+      assign success = '#16a34a'
+      assign error = '#dc2626'
+    elsif preset == 'forest_emerald'
+      assign bg = '#071210'
+      assign surface = '#0d1f1b'
+      assign text = '#d1fae5'
+      assign muted = '#6ee7b7'
+      assign accent = '#10b981'
+      assign accent_hover = '#34d399'
+      assign on_accent = '#022c22'
+      assign secondary = '#f59e0b'
+      assign cta = '#10b981'
+      assign cta_hover = '#34d399'
+      assign border = '#1a3a32'
+      assign success = '#10b981'
+      assign error = '#f87171'
+    elsif preset == 'rose_blush'
+      assign bg = '#1a0a10'
+      assign surface = '#2a1520'
+      assign text = '#fce7f3'
+      assign muted = '#f9a8d4'
+      assign accent = '#ec4899'
+      assign accent_hover = '#f472b6'
+      assign on_accent = '#ffffff'
+      assign secondary = '#a855f7'
+      assign cta = '#ec4899'
+      assign cta_hover = '#f472b6'
+      assign border = '#3b1a2c'
+      assign success = '#34d399'
+      assign error = '#fb7185'
+    elsif preset == 'dark_gold'
+      assign bg = '#0b0d12'
+      assign surface = '#12161d'
+      assign text = '#efe8dc'
+      assign muted = '#a89a84'
+      assign accent = '#be9458'
+      assign accent_hover = '#d2aa70'
+      assign on_accent = '#0b0d12'
+      assign secondary = '#6c8fa8'
+      assign cta = '#be9458'
+      assign cta_hover = '#d2aa70'
+      assign border = '#2f261a'
+      assign success = '#10b981'
+      assign error = '#ef4444'
+    else
+      assign bg = settings.background_color | default: '#0b0d12'
+      assign surface = settings.surface_color | default: '#12161d'
+      assign text = settings.foreground_color | default: '#efe8dc'
+      assign muted = settings.text_muted_color | default: '#a89a84'
+      assign accent = settings.accent_color | default: '#be9458'
+      assign accent_hover = settings.accent_hover_color | default: '#d2aa70'
+      assign on_accent = settings.on_accent_color | default: '#0b0d12'
+      assign secondary = settings.secondary_accent_color | default: '#6c8fa8'
+      assign cta = settings.cta_color | default: '#be9458'
+      assign cta_hover = settings.cta_hover_color | default: '#d2aa70'
+      assign border = settings.border_color | default: '#2f261a'
+      assign success = settings.success_color | default: '#10b981'
+      assign error = settings.error_color | default: '#ef4444'
+    endif
+  -%}
+
   :root {
-    /* Font */
+    /* ── Typography ───────────────────────────────────────────── */
+
+    /* Heading font */
+    --font-heading--family: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    --font-heading--style:  {{ settings.type_heading_font.style }};
+    --font-heading--weight: {{ settings.heading_font_weight }};
+    --heading-scale:        {{ settings.heading_font_size_scale | divided_by: 100.0 }};
+    --heading-letter-spacing: {{ settings.heading_letter_spacing | divided_by: 1000.0 }}em;
+    --heading-line-height:  {{ settings.heading_line_height | divided_by: 100.0 }};
+    --heading-text-transform: {{ settings.heading_text_transform }};
+
+    /* Body font */
     --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
     --font-primary--style:  {{ settings.type_primary_font.style }};
-    --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --font-primary--weight: {{ settings.body_font_weight }};
+    --body-scale:           {{ settings.body_font_size_scale | divided_by: 100.0 }};
+    --body-letter-spacing:  {{ settings.body_letter_spacing | divided_by: 1000.0 }}em;
+    --body-line-height:     {{ settings.body_line_height | divided_by: 100.0 }};
 
-    /* Layout */
-    --page-width:  {{ settings.max_page_width }};
+    /* ── Layout ───────────────────────────────────────────────── */
+    --page-width:  {{ settings.container_width }}px;
     --page-margin: {{ settings.min_page_margin }}px;
+    --grid-gap:    {{ settings.grid_gap }}px;
+    --card-radius: {{ settings.card_corner_radius }}px;
+    --sidebar-width: {{ settings.sidebar_width }}px;
 
-    /* Colors from theme editor */
-    --color-bg:       {{ settings.background_color | default: '#0b0d12' }};
-    --color-surface:  {{ settings.surface_color  | default: '#12161d' }};
-    --color-text:     {{ settings.foreground_color | default: '#efe8dc' }};
-    --color-accent:   {{ settings.accent_color   | default: '#be9458' }};
-    --color-cta:      {{ settings.cta_color      | default: '#be9458' }};
-    --color-border:   {{ settings.border_color   | default: '#2f261a' }};
-    --color-text-muted: {{ settings.text_muted_color | default: '#a89a84' }};
-    --color-on-accent: {{ settings.on_accent_color | default: '#0b0d12' }};
+    /* ── Colors ───────────────────────────────────────────────── */
+    --color-bg:           {{ bg }};
+    --color-surface:      {{ surface }};
+    --color-text:         {{ text }};
+    --color-text-muted:   {{ muted }};
+    --color-accent:       {{ accent }};
+    --color-accent-hover: {{ accent_hover }};
+    --color-on-accent:    {{ on_accent }};
+    --color-secondary:    {{ secondary }};
+    --color-cta:          {{ cta }};
+    --color-cta-hover:    {{ cta_hover }};
+    --color-border:       {{ border }};
+    --color-success:      {{ success }};
+    --color-badge:        {{ error }};
+    --color-badge-text:   #ffffff;
+    --color-overlay:      rgba(0,0,0,0.6);
 
-    /* Border radius */
-    --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+    /* ── Shapes ───────────────────────────────────────────────── */
+    --style-border-radius-inputs:  {{ settings.input_corner_radius }}px;
+    --style-border-radius-buttons: {{ settings.button_corner_radius }}px;
+
+    /* ── Sections ─────────────────────────────────────────────── */
+    --section-padding-top:    {{ settings.section_padding_top }}px;
+    --section-padding-bottom: {{ settings.section_padding_bottom }}px;
+    --section-spacing:        {{ settings.section_spacing }}px;
+  }
+
+  /* ── Heading typography application ─────────────────────────── */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading--family);
+    font-style:  var(--font-heading--style);
+    font-weight: var(--font-heading--weight);
+    letter-spacing: var(--heading-letter-spacing);
+    line-height: var(--heading-line-height);
+    text-transform: var(--heading-text-transform);
+  }
+
+  /* ── Body typography application ────────────────────────────── */
+  body {
+    font-weight: var(--font-primary--weight);
+    letter-spacing: var(--body-letter-spacing);
+    line-height: var(--body-line-height);
+    font-size: calc(1rem * var(--body-scale));
+  }
+
+  /* ── Boxed layout ───────────────────────────────────────────── */
+  {%- if settings.enable_boxed_layout -%}
+    body {
+      max-width: calc(var(--page-width) + var(--page-margin) * 2);
+      margin-inline: auto;
+      border-inline: 1px solid var(--color-border);
+    }
+  {%- endif -%}
+
+  /* ── Section spacing ────────────────────────────────────────── */
+  .shopify-section {
+    padding-top:    var(--section-padding-top);
+    padding-bottom: var(--section-padding-bottom);
+  }
+  .shopify-section + .shopify-section {
+    margin-top: var(--section-spacing);
+  }
+
+  {%- if settings.section_show_divider -%}
+    .shopify-section + .shopify-section::before {
+      content: '';
+      display: block;
+      height: 1px;
+      background: var(--color-border);
+      grid-column: 2;
+      margin-bottom: var(--section-padding-top);
+    }
+  {%- endif -%}
+
+  /* ── Buttons — border radius override ───────────────────────── */
+  .btn {
+    border-radius: var(--style-border-radius-buttons);
   }
 {% endstyle %}
