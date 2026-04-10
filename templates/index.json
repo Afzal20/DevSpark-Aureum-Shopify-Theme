@@ -12,25 +12,14 @@
     "hero": {
       "type": "hero-banner",
       "settings": {
+        "urgency_text": "Limited drop • ends this week",
         "heading": "Crafted for those who lead.",
         "subheading": "Limited-run footwear in premium materials. Built for presence, comfort, and lasting value.",
-        "cta_label": "Shop new arrivals",
-        "badge_text": "Limited drop • ss 2026",
-        "badge_style": "cta",
-        "cta_style": "primary",
-        "cta2_label": "Explore best sellers",
-        "alignment": "left",
-        "overlay_opacity": 50,
-        "trust_strip": "Free express shipping • 30-day returns • Secure checkout",
-        "show_countdown": true,
-        "urgency_label": "Offer ends in",
-        "countdown_end": "2026-04-30T23:59:59Z",
-        "stat_1_value": "12K+",
-        "stat_1_label": "Pairs sold",
-        "stat_2_value": "98%",
-        "stat_2_label": "Satisfaction",
-        "stat_3_value": "40+",
-        "stat_3_label": "Ateliers"
+        "primary_cta_text": "Shop new arrivals",
+        "secondary_cta_text": "Explore best sellers",
+        "trust_badge_1": "Free express shipping",
+        "trust_badge_2": "30-day returns",
+        "trust_badge_3": "Secure checkout"
       }
     },
     "featured_new": {
@@ -47,9 +36,61 @@
     },
     "collections": {
       "type": "collections-grid",
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "category_name": "New arrivals",
+            "category_link": "/collections/new-arrivals"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "category_name": "Best sellers",
+            "category_link": "/collections/best-sells"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "category_name": "Formal",
+            "category_link": "/collections/all"
+          }
+        },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "category_name": "Casual",
+            "category_link": "/collections/all"
+          }
+        },
+        "category_5": {
+          "type": "category",
+          "settings": {
+            "category_name": "Accessories",
+            "category_link": "/collections/all"
+          }
+        },
+        "category_6": {
+          "type": "category",
+          "settings": {
+            "category_name": "Gift picks",
+            "category_link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4",
+        "category_5",
+        "category_6"
+      ],
       "settings": {
         "heading": "Shop by category",
-        "heading_alignment": "center"
+        "subheading": "Explore curated categories to find your perfect pair faster."
       }
     },
     "featured_best": {
