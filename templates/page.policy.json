@@ -1,0 +1,22 @@
+/*
+ * ------------------------------------------------------------
+ * Policy page template — used for privacy policy, terms of
+ * service, refund policy, and similar legal pages.
+ *
+ * To use: In Shopify Admin, go to a page and select the
+ * "Policy" template from the template dropdown.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {
+        "show_updated_date": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

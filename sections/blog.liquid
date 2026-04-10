@@ -1,35 +1,186 @@
-{% comment %}
-  This section is used in the blog template to render the blog page listing all
-  articles within a blog.
+{%- comment -%}
+  Blog listing page — displays articles in a responsive grid
+  with featured image, title, excerpt, author, and pagination.
+{%- endcomment -%}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/blog
-{% endcomment %}
+<div class="blog-page" id="blog-page">
 
-<h1>{{ blog.title }}</h1>
+  {%- comment -%} Blog header {%- endcomment -%}
+  <header class="blog-header">
+    <h1 class="blog-header__title">{{ blog.title }}</h1>
+    {%- if section.settings.show_description -%}
+      {%- if blog.articles_count > 0 -%}
+        <p class="blog-header__count text-muted">
+          {{ blog.articles_count }} {{ blog.articles_count | pluralize: 'article', 'articles' }}
+        </p>
+      {%- endif -%}
+    {%- endif -%}
+  </header>
 
-{% paginate blog.articles by 5 %}
-  {% for article in blog.articles %}
-    <div>
-      {% if article.image %}
-        {{ article.image | image_url: width: 1000 | image_tag }}
-      {% endif %}
-      <h2>
-        {{ article.title | link_to: article.url }}
-      </h2>
-      {% assign date = article.published_at | time_tag: format: 'date' %}
-      <p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
-      <p>{{ article.excerpt }}</p>
-    </div>
-  {% endfor %}
-
-  {%- if paginate.pages > 1 -%}
-    {{- paginate | default_pagination -}}
+  {%- comment -%} Tag filters {%- endcomment -%}
+  {%- if blog.all_tags.size > 0 and section.settings.show_tags -%}
+    <nav class="blog-tags" aria-label="Blog categories" id="blog-tags">
+      <a
+        href="{{ blog.url }}"
+        class="blog-tag {% unless current_tags %}blog-tag--active{% endunless %}"
+      >
+        {{ 'blog.all' | t }}
+      </a>
+      {%- for tag in blog.all_tags -%}
+        {%- if current_tags contains tag -%}
+          {{ tag | link_to_remove_tag: tag | replace: '<a', '<a class="blog-tag blog-tag--active"' }}
+        {%- else -%}
+          {{ tag | link_to_tag: tag | replace: '<a', '<a class="blog-tag"' }}
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
   {%- endif -%}
-{% endpaginate %}
+
+  {%- comment -%} Articles grid {%- endcomment -%}
+  {%- if blog.articles_count > 0 -%}
+    {%- paginate blog.articles by section.settings.articles_per_page -%}
+      <div class="blog-grid" id="blog-grid" style="--blog-columns: {{ section.settings.columns }};">
+        {%- for article in blog.articles -%}
+          {%- render 'article-card',
+            article: article,
+            show_excerpt: section.settings.show_excerpt,
+            show_date: section.settings.show_date,
+            show_author: section.settings.show_author
+          -%}
+        {%- endfor -%}
+      </div>
+
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endpaginate -%}
+  {%- else -%}
+    <div class="empty-state">
+      <span class="empty-state__icon">📝</span>
+      <p class="empty-state__title">{{ 'blog.no_articles' | t }}</p>
+      <p>{{ 'blog.no_articles_description' | t }}</p>
+      <a href="{{ routes.root_url }}" class="btn btn--primary">{{ 'blog.back_home' | t }}</a>
+    </div>
+  {%- endif -%}
+
+</div>
+
+{% stylesheet %}
+  /* ── Blog page layout ─────────────────────────────────────── */
+  .blog-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-block: var(--space-10) var(--space-16);
+  }
+  .blog-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .blog-header__title {
+    font-size: clamp(var(--font-size-xl), 4vw, var(--font-size-3xl));
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .blog-header__count {
+    font-size: var(--font-size-sm);
+  }
+
+  /* ── Tag filters ──────────────────────────────────────────── */
+  .blog-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .blog-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    border: 1.5px solid var(--color-border);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+  }
+  .blog-tag:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .blog-tag--active {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-color: var(--color-accent);
+  }
+  .blog-tag--active:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
+
+  /* ── Blog grid ────────────────────────────────────────────── */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--blog-columns, 3), 1fr);
+    gap: var(--space-6);
+  }
+  @media (max-width: 900px)  { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px)  { .blog-grid { grid-template-columns: 1fr; } }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.blog",
-  "settings": []
+  "settings": [
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "Articles per page",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "default": 9
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show tag filters",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show article count",
+      "default": true
+    }
+  ]
 }
 {% endschema %}

@@ -1,0 +1,161 @@
+{% doc %}
+  Renders an article card for blog listing pages.
+
+  @param {article} article - The article object to display
+  @param {boolean} [show_excerpt] - Whether to display the excerpt (default: true)
+  @param {boolean} [show_date] - Whether to display the published date (default: true)
+  @param {boolean} [show_author] - Whether to display the author name (default: true)
+
+  @example
+  {% render 'article-card', article: article %}
+{% enddoc %}
+
+{%- liquid
+  assign show_excerpt = show_excerpt | default: true
+  assign show_date    = show_date | default: true
+  assign show_author  = show_author | default: true
+-%}
+
+<article class="article-card" id="article-card-{{ article.id }}">
+  <a href="{{ article.url }}" class="article-card__link" aria-label="{{ article.title | escape }}">
+
+    {%- comment -%} Featured image {%- endcomment -%}
+    <div class="article-card__media">
+      {%- if article.image -%}
+        {{
+          article.image
+          | image_url: width: 960, height: 540, crop: 'center'
+          | image_tag:
+            widths: '360,540,720,960',
+            sizes: '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw',
+            loading: 'lazy',
+            decoding: 'async',
+            alt: article.title
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg article-card__placeholder' }}
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Card body {%- endcomment -%}
+    <div class="article-card__body">
+      {%- comment -%} Meta info {%- endcomment -%}
+      {%- if show_date or show_author -%}
+        <div class="article-card__meta text-muted text-sm">
+          {%- if show_date -%}
+            <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+              {{ article.published_at | date: '%B %d, %Y' }}
+            </time>
+          {%- endif -%}
+          {%- if show_date and show_author -%}
+            <span aria-hidden="true">&middot;</span>
+          {%- endif -%}
+          {%- if show_author -%}
+            <span>{{ article.author }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <h3 class="article-card__title">{{ article.title }}</h3>
+
+      {%- if show_excerpt and article.excerpt_or_content != blank -%}
+        <p class="article-card__excerpt text-muted">
+          {{ article.excerpt_or_content | strip_html | truncatewords: 20 }}
+        </p>
+      {%- endif -%}
+
+      <span class="article-card__read-more text-sm">
+        {{ 'blog.read_more' | t }}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </span>
+    </div>
+
+  </a>
+</article>
+
+{% stylesheet %}
+  .article-card {
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-surface);
+    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  }
+  .article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: color-mix(in srgb, var(--color-accent), transparent 50%);
+  }
+  .article-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+  .article-card__media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--color-bg);
+  }
+  .article-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+  }
+  .article-card:hover .article-card__media img {
+    transform: scale(1.04);
+  }
+  .article-card__placeholder {
+    width: 100%;
+    height: 100%;
+    opacity: 0.4;
+  }
+  .article-card__body {
+    padding: var(--space-5) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+  }
+  .article-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  .article-card__title {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .article-card__excerpt {
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .article-card__read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-top: auto;
+    padding-top: var(--space-2);
+    transition: gap var(--transition-fast);
+  }
+  .article-card:hover .article-card__read-more {
+    gap: var(--space-2);
+  }
+{% endstylesheet %}

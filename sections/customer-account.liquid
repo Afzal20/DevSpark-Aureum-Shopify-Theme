@@ -1,0 +1,218 @@
+{%- comment -%}
+  Customer account dashboard — displays order history,
+  account details, and default address.
+{%- endcomment -%}
+
+<div class="account-page" id="account-page">
+
+  {%- comment -%} Account header {%- endcomment -%}
+  <header class="account-header">
+    <div class="account-header__info">
+      <h1 class="account-header__title">{{ 'customers.account.title' | t }}</h1>
+      <p class="text-muted">
+        {{ 'customers.account.welcome' | t: name: customer.first_name }}
+      </p>
+    </div>
+    <a href="{{ routes.account_logout_url }}" class="btn btn--ghost btn--sm" id="logout-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      {{ 'customers.account.logout' | t }}
+    </a>
+  </header>
+
+  <div class="account-grid">
+
+    {%- comment -%} Order history {%- endcomment -%}
+    <section class="account-section account-orders" id="account-orders">
+      <h2 class="account-section__title">{{ 'customers.account.orders_title' | t }}</h2>
+
+      {%- if customer.orders.size > 0 -%}
+        <div class="orders-table-wrap">
+          <table class="orders-table" id="orders-table">
+            <thead>
+              <tr>
+                <th>{{ 'customers.account.order_number' | t }}</th>
+                <th>{{ 'customers.account.order_date' | t }}</th>
+                <th>{{ 'customers.account.order_status' | t }}</th>
+                <th>{{ 'customers.account.order_total' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for order in customer.orders -%}
+                <tr>
+                  <td>
+                    <a href="{{ order.customer_url }}" class="order-link">
+                      {{ order.name }}
+                    </a>
+                  </td>
+                  <td>
+                    <time datetime="{{ order.created_at | date: '%Y-%m-%d' }}">
+                      {{ order.created_at | date: '%B %d, %Y' }}
+                    </time>
+                  </td>
+                  <td>
+                    <span class="badge badge--ghost">
+                      {{ order.financial_status_label }}
+                    </span>
+                  </td>
+                  <td>{{ order.total_price | money }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      {%- else -%}
+        <div class="empty-state empty-state--compact">
+          <span class="empty-state__icon">📦</span>
+          <p class="empty-state__title">{{ 'customers.account.no_orders' | t }}</p>
+          <p class="text-muted">{{ 'customers.account.no_orders_description' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">
+            {{ 'customers.account.start_shopping' | t }}
+          </a>
+        </div>
+      {%- endif -%}
+    </section>
+
+    {%- comment -%} Account details sidebar {%- endcomment -%}
+    <aside class="account-section account-details" id="account-details">
+      <h2 class="account-section__title">{{ 'customers.account.details_title' | t }}</h2>
+
+      <div class="account-info-card">
+        <div class="account-info-card__row">
+          <span class="text-muted text-sm">{{ 'customers.account.name_label' | t }}</span>
+          <span>{{ customer.name }}</span>
+        </div>
+        <div class="account-info-card__row">
+          <span class="text-muted text-sm">{{ 'customers.account.email_label' | t }}</span>
+          <span>{{ customer.email }}</span>
+        </div>
+
+        {%- if customer.default_address -%}
+          <div class="divider"></div>
+          <div class="account-info-card__row">
+            <span class="text-muted text-sm">{{ 'customers.account.default_address' | t }}</span>
+            <address class="account-address">
+              {{ customer.default_address | format_address }}
+            </address>
+          </div>
+        {%- endif -%}
+
+        <a href="{{ routes.account_addresses_url }}" class="btn btn--ghost btn--sm btn--full" id="manage-addresses-btn">
+          {{ 'customers.account.manage_addresses' | t }}
+        </a>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+{% stylesheet %}
+  /* ── Account page ─────────────────────────────────────────── */
+  .account-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-block: var(--space-10) var(--space-16);
+  }
+  .account-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+  .account-header__title {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  /* ── Account grid ─────────────────────────────────────────── */
+  .account-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--space-8);
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .account-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .account-section__title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-5);
+  }
+
+  /* ── Orders table ─────────────────────────────────────────── */
+  .orders-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+  }
+  .orders-table th {
+    text-align: left;
+    padding: var(--space-3) var(--space-4);
+    font-weight: 700;
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    border-bottom: 1.5px solid var(--color-border);
+    white-space: nowrap;
+  }
+  .orders-table td {
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+  }
+  .orders-table tr:last-child td { border-bottom: none; }
+  .orders-table tr:hover td {
+    background: color-mix(in srgb, var(--color-surface), transparent 30%);
+  }
+  .order-link {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .order-link:hover { text-decoration: underline; }
+
+  /* ── Account details sidebar ──────────────────────────────── */
+  .account-info-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .account-info-card__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .account-address {
+    font-style: normal;
+    line-height: 1.6;
+    font-size: var(--font-size-sm);
+  }
+
+  .empty-state--compact {
+    padding: var(--space-10) var(--space-4);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Customer account",
+  "settings": []
+}
+{% endschema %}

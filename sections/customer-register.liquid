@@ -1,0 +1,109 @@
+{%- comment -%}
+  Customer registration page — sign-up form with required fields,
+  validation, and error handling.
+{%- endcomment -%}
+
+<div class="auth-page" id="register-page">
+  <div class="auth-card">
+    <header class="auth-card__header">
+      <h1 class="auth-card__title">{{ 'customers.register.title' | t }}</h1>
+      <p class="auth-card__sub text-muted">{{ 'customers.register.subtitle' | t }}</p>
+    </header>
+
+    {%- form 'create_customer' -%}
+      <div class="auth-form" id="register-form">
+
+        {%- comment -%} Form errors {%- endcomment -%}
+        {%- if form.errors -%}
+          <div class="form-errors" role="alert" id="register-errors">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div class="auth-form__row">
+          <div class="form-group">
+            <label for="register-first-name" class="form-label">{{ 'customers.register.first_name' | t }}</label>
+            <input
+              type="text"
+              name="customer[first_name]"
+              id="register-first-name"
+              class="form-input"
+              autocomplete="given-name"
+              required
+            >
+          </div>
+          <div class="form-group">
+            <label for="register-last-name" class="form-label">{{ 'customers.register.last_name' | t }}</label>
+            <input
+              type="text"
+              name="customer[last_name]"
+              id="register-last-name"
+              class="form-input"
+              autocomplete="family-name"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-email" class="form-label">{{ 'customers.register.email' | t }}</label>
+          <input
+            type="email"
+            name="customer[email]"
+            id="register-email"
+            class="form-input"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="register-password" class="form-label">{{ 'customers.register.password' | t }}</label>
+          <input
+            type="password"
+            name="customer[password]"
+            id="register-password"
+            class="form-input"
+            autocomplete="new-password"
+            minlength="5"
+            required
+          >
+          <span class="text-muted text-sm">{{ 'customers.register.password_hint' | t }}</span>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full btn--lg" id="register-submit">
+          {{ 'customers.register.submit' | t }}
+        </button>
+      </div>
+    {%- endform -%}
+
+    <div class="auth-card__footer">
+      <p class="text-muted text-sm">
+        {{ 'customers.register.has_account' | t }}
+        <a href="{{ routes.account_login_url }}" class="auth-link" id="login-link">
+          {{ 'customers.register.sign_in' | t }}
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .auth-form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+  @media (max-width: 500px) {
+    .auth-form__row { grid-template-columns: 1fr; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Customer register",
+  "settings": []
+}
+{% endschema %}
