@@ -26,7 +26,7 @@
       <div class="section-header__top">
         <div class="section-header__title-wrap">
           {%- if section.settings.badge_text != blank -%}
-            <span class="badge badge--cta">{{ section.settings.badge_text }}</span>
+            <span class="section-header__badge">{{ section.settings.badge_text }}</span>
           {%- endif -%}
           {%- if section.settings.heading != blank -%}
             <h2 class="section-header__title">{{ section.settings.heading }}</h2>
@@ -36,11 +36,11 @@
         {%- if section.settings.show_view_all -%}
           {%- if section.settings.collection != blank and source_collection.handle != 'all' -%}
             <a href="{{ source_collection.url }}" class="section-header__all-link" id="featured-products-view-all-inline">
-              all products <span aria-hidden="true">→</span>
+              ALL PRODUCTS <span aria-hidden="true">→</span>
             </a>
           {%- else -%}
             <a href="{{ routes.all_products_collection_url }}" class="section-header__all-link" id="featured-products-view-all-inline">
-              all products <span aria-hidden="true">→</span>
+              ALL PRODUCTS <span aria-hidden="true">→</span>
             </a>
           {%- endif -%}
         {%- endif -%}
@@ -81,7 +81,7 @@
 .section-header__top {
   width: 100%;
   display: flex;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
 }
@@ -89,6 +89,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+.section-header__badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #c9a84c;
+  color: #111;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .section-header__title {
   font-size: clamp(var(--font-size-xl), 3vw, var(--font-size-3xl));
@@ -122,19 +136,19 @@
 /* Product grid */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: var(--space-6);
 }
 
 @media (max-width: 1024px) {
-  .product-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 }
 @media (max-width: 768px) {
   .section-header__top {
     align-items: start;
     flex-direction: column;
   }
-  .product-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); }
+  .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-4); }
   .featured-products { padding-block: var(--space-10); }
 }
 @media (max-width: 480px) {
