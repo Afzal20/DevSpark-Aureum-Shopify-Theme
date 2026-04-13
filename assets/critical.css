@@ -82,16 +82,16 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 :root {
   /* Colors */
   --color-accent:        #C9A84C;
-  --color-bg:            #0D0D0D;
-  --color-surface:       #1A1A1A;
-  --color-text-primary:  #FFFFFF;
-  --color-text-muted:    #999999;
+  --color-bg:            #0a0a0a;
+  --color-surface:       #141414;
+  --color-text-primary:  #e8e4dc;
+  --color-text-muted:    #8a8274;
   --color-text:          var(--color-text-primary);
-  --color-border:        #4a3b26;
-  --color-accent-hover:  #d2aa70;
+  --color-border:        #1e1a14;
+  --color-accent-hover:  #d4b35a;
   --color-cta:           var(--color-accent);
-  --color-cta-hover:     #d2aa70;
-  --color-on-accent:     #0b0d12;
+  --color-cta-hover:     #d4b35a;
+  --color-on-accent:     #0a0a0a;
   --color-badge:         #ef4444;
   --color-badge-text:    #ffffff;
   --color-success:       #10b981;
@@ -122,6 +122,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   --space-8:  2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
+  --space-14: 3.5rem;
   --space-16: 4rem;
   --space-20: 5rem;
   --space-24: 6rem;
@@ -140,10 +141,46 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   --heading-h4-size: clamp(1.25rem, 1.6vw, 1.5rem);
   --heading-h5-size: 1.125rem;
   --heading-h6-size: 1rem;
-  --heading-line-height-tight: 1.15;
-  --heading-line-height-snug: 1.25;
+  --heading-line-height-tight: 1.1;
+  --heading-line-height-snug: 1.2;
 
+  /* Border radius */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
 
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.35);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg:  0 8px 30px rgba(0,0,0,0.45);
+  --shadow-xl:  0 20px 60px rgba(0,0,0,0.5);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+
+  /* Layout */
+  --page-width:        1440px;
+  --page-margin:       clamp(1rem, 4vw, 3rem);
+  --grid-gap:          20px;
+  --card-radius:       12px;
+  --header-height:     4.5rem;
+  --sidebar-width:     260px;
+  --style-border-radius-inputs: var(--radius-md);
+  --style-border-radius-buttons: 8px;
+
+  /* Section spacing */
+  --section-padding-top:    28px;
+  --section-padding-bottom: 28px;
+  --section-spacing:        0px;
+  color-scheme: dark;
+}
+
+/* ─── Heading Styles ─────────────────────────────────────────────────────── */
 h1,
 h2,
 h3,
@@ -152,19 +189,19 @@ h5,
 h6 {
   color: var(--color-text);
   font-family: var(--font-heading, var(--font-heading--family), var(--font-primary--family), 'Inter', system-ui, -apple-system, sans-serif);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
 }
 
 h1 {
   font-size: var(--heading-h1-size);
   line-height: var(--heading-line-height-tight);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 h2 {
   font-size: var(--heading-h2-size);
   line-height: var(--heading-line-height-tight);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 h3 {
@@ -192,41 +229,6 @@ h6 {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-  /* Border radius */
-  --radius-sm:   4px;
-  --radius-md:   8px;
-  --radius-lg:   12px;
-  --radius-xl:   16px;
-  --radius-2xl:  24px;
-  --radius-full: 9999px;
-
-  /* Shadows */
-  --shadow-sm:  0 1px 3px rgba(0,0,0,0.35);
-  --shadow-md:  0 4px 12px rgba(0,0,0,0.4);
-  --shadow-lg:  0 8px 30px rgba(0,0,0,0.45);
-  --shadow-xl:  0 20px 60px rgba(0,0,0,0.5);
-
-  /* Transitions */
-  --transition-fast:   150ms ease;
-  --transition-base:   250ms ease;
-  --transition-slow:   400ms ease;
-
-  /* Layout (overridden by css-variables.liquid from theme settings) */
-  --page-width:        1440px;
-  --page-margin:       clamp(1rem, 5vw, 4rem);
-  --grid-gap:          24px;
-  --card-radius:       12px;
-  --header-height:     4.5rem;
-  --sidebar-width:     280px;
-  --style-border-radius-inputs: var(--radius-md);
-  --style-border-radius-buttons: 10px;
-
-  /* Section spacing (overridden by css-variables.liquid) */
-  --section-padding-top:    40px;
-  --section-padding-bottom: 40px;
-  --section-spacing:        0px;
-  color-scheme: dark;
-}
 
 /* ─── Section Grid System ─────────────────────────────────────────────────── */
 .shopify-section {
@@ -245,16 +247,16 @@ h6 {
 .shopify-section > * { grid-column: 2; }
 .shopify-section > .full-width { grid-column: 1 / -1; }
 
-/* Consistent horizontal spacing across sections */
+/* Consistent horizontal spacing */
 .shopify-section > *,
 .shopify-section > .full-width {
-  padding-inline: clamp(1rem, 5vw, 4rem);
+  padding-inline: clamp(1rem, 4vw, 3rem);
 }
 
 /* Consistent section heading style */
 .shopify-section :is(h1, h2, h3, .section-header__title, .collection-hero__title, .trust-signals__title, .hero-convert__title, .luxury-promo__heading, .category-section__title) {
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 /* ─── Utility Classes ────────────────────────────────────────────────────── */
@@ -297,7 +299,7 @@ h6 {
   justify-content: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-6);
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: var(--font-size-sm);
   font-weight: 600;
   letter-spacing: 0.025em;
@@ -357,7 +359,7 @@ h6 {
   background: var(--color-cta-hover);
   border-color: var(--color-cta-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(245,197,24,0.35);
+  box-shadow: 0 4px 16px rgba(201, 168, 76, 0.25);
 }
 
 .btn--ghost {
@@ -557,6 +559,11 @@ select.form-input {
 .empty-state__icon { font-size: 4rem; line-height: 1; }
 .empty-state__title { font-size: var(--font-size-xl); font-weight: 700; color: var(--color-text); }
 
+/* ─── Main content min-height ────────────────────────────────────────────── */
+main#main-content {
+  flex: 1;
+}
+
 /* ─── Responsive helpers ─────────────────────────────────────────────────── */
 @media (max-width: 767px) {
   :root { --page-margin: 16px; }
@@ -570,6 +577,6 @@ select.form-input {
   .hero-convert__title,
   .collection-hero__title {
     font-size: clamp(1.5rem, 7vw, 2.25rem);
-    line-height: 1.15;
+    line-height: 1.1;
   }
 }

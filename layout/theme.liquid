@@ -35,6 +35,8 @@
     {% comment %} Favicon {% endcomment %}
     {%- if settings.favicon -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- else -%}
+      <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0a'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23C9A84C' font-family='system-ui' font-size='18' font-weight='700'>D</text></svg>" type="image/svg+xml">
     {%- endif -%}
 
     {% # Critical CSS — design system, reset, tokens %}

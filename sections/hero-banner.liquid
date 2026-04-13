@@ -43,9 +43,24 @@
       </div>
 
       <div class="hero-convert__trust" aria-label="Trust badges">
-        {%- if section.settings.trust_badge_1 != blank -%}<p>{{ section.settings.trust_badge_1 }}</p>{%- endif -%}
-        {%- if section.settings.trust_badge_2 != blank -%}<p>{{ section.settings.trust_badge_2 }}</p>{%- endif -%}
-        {%- if section.settings.trust_badge_3 != blank -%}<p>{{ section.settings.trust_badge_3 }}</p>{%- endif -%}
+        {%- if section.settings.trust_badge_1 != blank -%}
+          <div class="hero-convert__trust-item">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg>
+            <span>{{ section.settings.trust_badge_1 }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.trust_badge_2 != blank -%}
+          <div class="hero-convert__trust-item">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16" aria-hidden="true"><path d="M3 10h14"/><path d="M8 6l-4 4 4 4"/></svg>
+            <span>{{ section.settings.trust_badge_2 }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.trust_badge_3 != blank -%}
+          <div class="hero-convert__trust-item">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16" aria-hidden="true"><path d="M10 2l6 3v5c0 4-2.5 6.5-6 8-3.5-1.5-6-4-6-8V5l6-3z"/></svg>
+            <span>{{ section.settings.trust_badge_3 }}</span>
+          </div>
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -55,10 +70,13 @@
 .hero-convert {
   position: relative;
   overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid #2a2415;
-  background: #070707;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 168, 76, 0.1);
+  background: #060606;
   color: #f5f2eb;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
 }
 .hero-convert__media,
 .hero-convert__overlay,
@@ -67,99 +85,138 @@
   inset: 0;
 }
 .hero-convert__img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.hero-convert__overlay { background: linear-gradient(to bottom, rgba(0,0,0,.56), rgba(0,0,0,.9)); }
-.hero-convert__bg { background: radial-gradient(circle at top, #1a1509 0%, #070707 55%); }
+.hero-convert__overlay { background: linear-gradient(135deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.55) 40%, rgba(0,0,0,.82) 100%); }
+.hero-convert__bg {
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(201, 168, 76, 0.04) 0%, transparent 50%),
+    #060606;
+}
 
 .hero-convert__inner {
   position: relative;
   z-index: 1;
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 48px 16px;
+  padding: 72px 48px;
 }
-.hero-convert__content { max-width: 760px; }
+.hero-convert__content {
+  max-width: 680px;
+}
+
+/* Urgency badge */
 .hero-convert__urgency {
   display: inline-flex;
-  border: 1px solid #7f6a2b;
-  background: rgba(59,48,18,.45);
-  color: #f5d77d;
+  align-items: center;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  background: rgba(201, 168, 76, 0.08);
+  color: #d4b66a;
   border-radius: 999px;
-  padding: 6px 12px;
-  margin: 0 0 14px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .12em;
+  padding: 5px 14px;
+  margin: 0 0 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: .14em;
   text-transform: uppercase;
 }
+
+/* Title */
 .hero-convert__title {
   margin: 0;
-  color: #fffaf0;
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  color: #fffcf5;
+  font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   font-weight: 700;
 }
+
+/* Subtitle */
 .hero-convert__subtitle {
-  margin: 14px 0 0;
-  max-width: 62ch;
-  color: #d9d2c2;
-  font-size: clamp(.95rem, 2.5vw, 1.1rem);
-  line-height: 1.65;
+  margin: 18px 0 0;
+  max-width: 54ch;
+  color: #b8b0a0;
+  font-size: clamp(0.88rem, 1.5vw, 1.05rem);
+  line-height: 1.7;
+  letter-spacing: 0.01em;
 }
-.hero-convert__actions { margin-top: 1.5rem; display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Actions */
+.hero-convert__actions {
+  margin-top: 32px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 .hero-convert__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  padding: 10px 24px;
+  min-height: 48px;
+  padding: 12px 28px;
   border-radius: 8px;
   text-transform: uppercase;
-  letter-spacing: .08em;
-  font-size: .75rem;
+  letter-spacing: .1em;
+  font-size: .72rem;
   font-weight: 700;
   text-decoration: none;
+  transition: all 0.25s ease;
 }
 .hero-convert__btn--primary {
   border: 1px solid #c9a84c;
   background: #c9a84c;
-  color: #111;
+  color: #0a0a0a;
 }
-.hero-convert__btn--primary:hover { background: #d8b75b; }
+.hero-convert__btn--primary:hover {
+  background: #d4b35a;
+  border-color: #d4b35a;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(201, 168, 76, 0.2);
+}
 .hero-convert__btn--secondary {
-  border: 1px solid #c9a84c;
-  color: #ece7dc;
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  color: #d4c9a8;
   background: transparent;
 }
-.hero-convert__btn--secondary:hover { border-color: #d8b75b; background: transparent; }
+.hero-convert__btn--secondary:hover {
+  border-color: rgba(201, 168, 76, 0.6);
+  color: #fffcf5;
+  background: rgba(201, 168, 76, 0.06);
+}
 
+/* Trust badges */
 .hero-convert__trust {
-  margin-top: 28px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  align-items: center;
-  justify-items: center;
-}
-.hero-convert__trust p {
-  margin: 0;
-  width: 100%;
-  padding: 9px 10px;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 8px;
-  background: rgba(0,0,0,.25);
-  color: #d8d0bc;
-  font-size: .84rem;
-  text-align: center;
+  margin-top: 36px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
+.hero-convert__trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8a8274;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.hero-convert__trust-item svg {
+  color: #c9a84c;
+  flex-shrink: 0;
+}
+
+/* Responsive */
 @media (max-width: 900px) {
-  .hero-convert__inner { padding: 42px 20px; }
+  .hero-convert { min-height: 420px; }
+  .hero-convert__inner { padding: 48px 24px; }
 }
 @media (max-width: 700px) {
+  .hero-convert { min-height: 380px; border-radius: 10px; }
+  .hero-convert__inner { padding: 36px 20px; }
   .hero-convert__actions { flex-direction: column; }
   .hero-convert__btn { width: 100%; }
-  .hero-convert__trust { grid-template-columns: 1fr; }
+  .hero-convert__trust { flex-direction: column; gap: 12px; }
 }
 {% endstylesheet %}
 

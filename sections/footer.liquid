@@ -1,98 +1,19 @@
 <footer class="site-footer" role="contentinfo">
-  <div class="footer-top">
-    <div class="container footer-top__inner">
-      <section class="footer-brand" aria-label="{{ section.settings.brand_heading | escape }}">
+  <div class="footer-main">
+    <div class="container footer-main__inner">
+      {%- comment -%} Left: Brand + tagline {%- endcomment -%}
+      <div class="footer-brand">
         <a href="{{ routes.root_url }}" class="footer-brand__logo" aria-label="{{ shop.name }}">
           {%- if section.settings.logo != blank -%}
-            {{ section.settings.logo | image_url: width: 220 | image_tag: loading: 'lazy', alt: shop.name }}
+            {{ section.settings.logo | image_url: width: 180 | image_tag: loading: 'lazy', alt: shop.name }}
           {%- elsif shop.brand.logo != blank -%}
-            {{ shop.brand.logo | image_url: width: 220 | image_tag: loading: 'lazy', alt: shop.name }}
+            {{ shop.brand.logo | image_url: width: 180 | image_tag: loading: 'lazy', alt: shop.name }}
           {%- else -%}
             <span class="footer-brand__name">{{ shop.name }}</span>
           {%- endif -%}
         </a>
-
-        {%- if section.settings.brand_heading != blank -%}
-          <h2 class="footer-brand__heading">{{ section.settings.brand_heading }}</h2>
-        {%- endif -%}
-
         {%- if section.settings.tagline != blank -%}
           <p class="footer-brand__tagline">{{ section.settings.tagline }}</p>
-        {%- endif -%}
-      </section>
-
-      <section class="footer-col" aria-label="{{ section.settings.heading_1 | escape }}">
-        <h3 class="footer-col__heading">{{ section.settings.heading_1 }}</h3>
-        {%- if section.settings.menu_1 != blank -%}
-          <ul class="footer-col__list" role="list">
-            {%- for link in linklists[section.settings.menu_1].links -%}
-              <li><a class="footer-col__link" href="{{ link.url }}">{{ link.title }}</a></li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-      </section>
-
-      <section class="footer-col" aria-label="{{ section.settings.heading_2 | escape }}">
-        <h3 class="footer-col__heading">{{ section.settings.heading_2 }}</h3>
-        {%- if section.settings.menu_2 != blank -%}
-          <ul class="footer-col__list" role="list">
-            {%- for link in linklists[section.settings.menu_2].links -%}
-              <li><a class="footer-col__link" href="{{ link.url }}">{{ link.title }}</a></li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-      </section>
-
-      <section class="footer-col" aria-label="{{ section.settings.policies_heading | escape }}">
-        <h3 class="footer-col__heading">{{ section.settings.policies_heading }}</h3>
-        <ul class="footer-col__list" role="list">
-          {%- if shop.privacy_policy.url != blank -%}
-            <li><a class="footer-col__link" href="{{ shop.privacy_policy.url }}">{{ section.settings.privacy_label }}</a></li>
-          {%- endif -%}
-          {%- if shop.refund_policy.url != blank -%}
-            <li><a class="footer-col__link" href="{{ shop.refund_policy.url }}">{{ section.settings.returns_label }}</a></li>
-          {%- endif -%}
-          {%- if shop.shipping_policy.url != blank -%}
-            <li><a class="footer-col__link" href="{{ shop.shipping_policy.url }}">{{ section.settings.shipping_label }}</a></li>
-          {%- endif -%}
-          {%- if shop.terms_of_service.url != blank -%}
-            <li><a class="footer-col__link" href="{{ shop.terms_of_service.url }}">{{ section.settings.terms_label }}</a></li>
-          {%- endif -%}
-        </ul>
-      </section>
-
-      <section class="footer-newsletter" aria-label="{{ section.settings.newsletter_heading | escape }}">
-        <h3 class="footer-col__heading">{{ section.settings.newsletter_heading }}</h3>
-        {%- if section.settings.newsletter_text != blank -%}
-          <p class="footer-newsletter__sub">{{ section.settings.newsletter_text }}</p>
-        {%- endif -%}
-
-        {%- if section.settings.show_newsletter -%}
-          {% form 'customer', class: 'footer-newsletter__form' %}
-            <input type="hidden" name="contact[tags]" value="newsletter">
-            <label for="FooterNewsletterEmail-{{ section.id }}" class="sr-only">{{ section.settings.newsletter_input_label }}</label>
-            <div class="footer-newsletter__field">
-              <input
-                id="FooterNewsletterEmail-{{ section.id }}"
-                type="email"
-                name="contact[email]"
-                class="form-input"
-                value="{% if customer %}{{ customer.email }}{% endif %}"
-                placeholder="{{ section.settings.newsletter_placeholder }}"
-                autocorrect="off"
-                autocapitalize="off"
-                autocomplete="email"
-                required
-              >
-              <button class="btn footer-newsletter__btn" type="submit">{{ section.settings.newsletter_button }}</button>
-            </div>
-            {%- if form.errors -%}
-              <p class="footer-newsletter__message footer-newsletter__message--error">{{ form.errors | default_errors }}</p>
-            {%- endif -%}
-            {%- if form.posted_successfully? -%}
-              <p class="footer-newsletter__message footer-newsletter__message--success">{{ section.settings.newsletter_success }}</p>
-            {%- endif -%}
-          {% endform %}
         {%- endif -%}
 
         <div class="footer-social" role="list" aria-label="{{ section.settings.social_heading | escape }}">
@@ -117,23 +38,68 @@
             </a>
           {%- endif -%}
         </div>
-      </section>
+      </div>
+
+      {%- comment -%} Center: Compact nav links {%- endcomment -%}
+      <nav class="footer-nav" aria-label="Footer navigation">
+        {%- if section.settings.menu_1 != blank -%}
+          {%- for link in linklists[section.settings.menu_1].links -%}
+            <a class="footer-nav__link" href="{{ link.url }}">{{ link.title }}</a>
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if section.settings.menu_2 != blank -%}
+          {%- for link in linklists[section.settings.menu_2].links -%}
+            <a class="footer-nav__link" href="{{ link.url }}">{{ link.title }}</a>
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if shop.privacy_policy.url != blank -%}
+          <a class="footer-nav__link" href="{{ shop.privacy_policy.url }}">{{ section.settings.privacy_label }}</a>
+        {%- endif -%}
+        {%- if shop.terms_of_service.url != blank -%}
+          <a class="footer-nav__link" href="{{ shop.terms_of_service.url }}">{{ section.settings.terms_label }}</a>
+        {%- endif -%}
+      </nav>
+
+      {%- comment -%} Right: Newsletter {%- endcomment -%}
+      {%- if section.settings.show_newsletter -%}
+        <div class="footer-newsletter">
+          {% form 'customer', class: 'footer-newsletter__form' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <label for="FooterNewsletterEmail-{{ section.id }}" class="sr-only">{{ section.settings.newsletter_input_label }}</label>
+            <div class="footer-newsletter__field">
+              <input
+                id="FooterNewsletterEmail-{{ section.id }}"
+                type="email"
+                name="contact[email]"
+                class="form-input footer-newsletter__input"
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="{{ section.settings.newsletter_placeholder }}"
+                autocorrect="off"
+                autocapitalize="off"
+                autocomplete="email"
+                required
+              >
+              <button class="footer-newsletter__btn" type="submit" aria-label="{{ section.settings.newsletter_button }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+            {%- if form.errors -%}
+              <p class="footer-newsletter__message footer-newsletter__message--error">{{ form.errors | default_errors }}</p>
+            {%- endif -%}
+            {%- if form.posted_successfully? -%}
+              <p class="footer-newsletter__message footer-newsletter__message--success">{{ section.settings.newsletter_success }}</p>
+            {%- endif -%}
+          {% endform %}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 
   <div class="footer-bottom">
     <div class="container footer-bottom__inner">
       <p class="footer-bottom__copy">
-        &copy; {{ 'now' | date: '%Y' }}
-        <a href="{{ routes.root_url }}">{{ shop.name }}</a>. {{ section.settings.copyright_text }}
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}
       </p>
-      {%- if section.settings.menu_bottom != blank -%}
-        <ul class="footer-bottom__links" role="list">
-          {%- for link in linklists[section.settings.menu_bottom].links -%}
-            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
     </div>
   </div>
 </footer>
@@ -141,168 +107,187 @@
 {% stylesheet %}
 .site-footer {
   margin-top: auto;
-  background: #060607;
-  color: #f4f1ea;
-  border-top: 1px solid color-mix(in srgb, var(--color-accent), transparent 80%);
+  background: #050505;
+  color: #c8c1b2;
+  border-top: 1px solid rgba(201, 168, 76, 0.08);
 }
 
-.footer-top { padding-block: var(--space-14) var(--space-10); }
-.footer-top__inner {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr 1fr 1.35fr;
-  gap: var(--space-8);
+.footer-main {
+  padding: 40px 0 28px;
 }
 
-.footer-brand,
-.footer-col,
-.footer-newsletter {
+.footer-main__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Brand */
+.footer-brand {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 10px;
+  max-width: 260px;
+  flex-shrink: 0;
 }
 
-.footer-brand__logo img { height: 2.2rem; width: auto; }
-.footer-brand__name { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; color: var(--color-accent); }
-.footer-brand__heading { margin: 0; font-size: 0.95rem; color: #f2ebdc; }
-.footer-brand__tagline,
-.footer-newsletter__sub {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: #b7af9d;
-}
-
-.footer-col__heading {
-  margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+.footer-brand__logo img { height: 1.8rem; width: auto; }
+.footer-brand__name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--color-accent);
 }
 
-.footer-col__list { display: grid; gap: 8px; margin: 0; padding: 0; }
-.footer-col__link {
-  font-size: 0.88rem;
-  color: #c8c1b2;
-  transition: color var(--transition-fast);
+.footer-brand__tagline {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #8a8274;
 }
-.footer-col__link:hover { color: #f4f1ea; }
 
-.footer-newsletter__field { display: flex; gap: 8px; }
-.footer-newsletter__field .form-input {
-  flex: 1;
-  min-height: 2.55rem;
-  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 70%);
-  border-radius: 10px;
-  background: #0f0f10;
-  color: #f4f1ea;
-  padding-inline: 12px;
-}
-.footer-newsletter__field .form-input::placeholder { color: #8f8776; }
-.footer-newsletter__btn {
-  min-height: 2.55rem;
-  border-radius: 10px;
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  border: 1px solid var(--color-accent);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 700;
-  padding-inline: 14px;
-}
-.footer-newsletter__btn:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
-
-.footer-newsletter__message {
-  margin: 4px 0 0;
-  font-size: 0.78rem;
-}
-.footer-newsletter__message--error { color: #f6a3a3; }
-.footer-newsletter__message--success { color: #9be3b0; }
-
+/* Social */
 .footer-social {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-top: 4px;
 }
 .footer-social__link {
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 1.75rem;
+  height: 1.75rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 72%);
-  color: #d5c5a1;
-  background: #0f0f10;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  color: #9a917e;
+  background: transparent;
+  transition: color 0.2s, border-color 0.2s;
 }
 .footer-social__link:hover {
-  border-color: color-mix(in srgb, var(--color-accent), transparent 40%);
-  color: #f4f1ea;
+  border-color: rgba(201, 168, 76, 0.4);
+  color: #d4c9a8;
 }
 .footer-social__link svg {
-  width: 16px;
-  height: 16px;
+  width: 13px;
+  height: 13px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
 }
 
+/* Nav */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  align-self: center;
+}
+.footer-nav__link {
+  font-size: 0.75rem;
+  color: #8a8274;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.footer-nav__link:hover { color: #e8e2d4; }
+
+/* Newsletter */
+.footer-newsletter {
+  flex-shrink: 0;
+  align-self: center;
+}
+.footer-newsletter__field {
+  display: flex;
+  gap: 0;
+}
+.footer-newsletter__input {
+  min-height: 2.2rem;
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  background: #0a0a0a;
+  color: #e8e2d4;
+  padding: 0 12px;
+  font-size: 0.78rem;
+  width: 180px;
+}
+.footer-newsletter__input::placeholder { color: #5a5548; }
+.footer-newsletter__input:focus {
+  outline: none;
+  border-color: rgba(201, 168, 76, 0.4);
+}
+
+.footer-newsletter__btn {
+  min-height: 2.2rem;
+  border-radius: 0 6px 6px 0;
+  background: var(--color-accent, #C9A84C);
+  color: #0b0d12;
+  border: 1px solid var(--color-accent, #C9A84C);
+  padding: 0 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.footer-newsletter__btn:hover {
+  background: #d4b35a;
+  border-color: #d4b35a;
+}
+
+.footer-newsletter__message {
+  margin: 6px 0 0;
+  font-size: 0.72rem;
+}
+.footer-newsletter__message--error { color: #f6a3a3; }
+.footer-newsletter__message--success { color: #9be3b0; }
+
+/* Bottom */
 .footer-bottom {
-  border-top: 1px solid color-mix(in srgb, var(--color-accent), transparent 82%);
-  padding-block: var(--space-5);
+  border-top: 1px solid rgba(201, 168, 76, 0.06);
+  padding: 14px 0;
 }
 .footer-bottom__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  flex-wrap: wrap;
+  justify-content: center;
 }
 .footer-bottom__copy {
   margin: 0;
-  font-size: 0.78rem;
-  color: #a49c8a;
-}
-.footer-bottom__copy a { color: var(--color-accent); }
-.footer-bottom__copy a:hover { color: #f4f1ea; }
-
-.footer-bottom__links {
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
-}
-.footer-bottom__links a {
-  font-size: 0.76rem;
-  color: #a49c8a;
-}
-.footer-bottom__links a:hover { color: #f4f1ea; }
-
-@media (max-width: 1200px) {
-  .footer-top__inner {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-  .footer-brand,
-  .footer-newsletter { grid-column: 1 / -1; }
+  font-size: 0.68rem;
+  color: #5a5548;
+  letter-spacing: 0.03em;
 }
 
-@media (max-width: 700px) {
-  .footer-top__inner { grid-template-columns: 1fr 1fr; }
-  .footer-col,
-  .footer-brand,
-  .footer-newsletter { grid-column: 1 / -1; }
-
-  .footer-newsletter__field { flex-direction: column; }
-  .footer-newsletter__btn { width: 100%; }
-
-  .footer-bottom__inner {
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-main__inner {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
   }
-  .footer-bottom__links {
-    flex-wrap: wrap;
-    gap: 10px 16px;
+  .footer-brand {
+    align-items: center;
+    max-width: none;
+  }
+  .footer-nav {
+    justify-content: center;
+  }
+  .footer-newsletter {
+    width: 100%;
+    max-width: 320px;
+  }
+  .footer-newsletter__input {
+    width: 100%;
+    flex: 1;
+  }
+  .footer-social {
+    justify-content: center;
   }
 }
 {% endstylesheet %}
@@ -318,41 +303,23 @@
     },
     {
       "type": "text",
-      "id": "brand_heading",
-      "label": "Brand heading",
-      "default": "Craftsmanship first"
-    },
-    {
-      "type": "text",
       "id": "tagline",
-      "label": "Brand info",
+      "label": "Brand tagline",
       "default": "Premium pieces crafted with quality materials and timeless design."
     },
     {
       "type": "header",
-      "content": "Navigation columns"
-    },
-    {
-      "type": "text",
-      "id": "heading_1",
-      "label": "Column 1 heading",
-      "default": "Shop"
+      "content": "Navigation"
     },
     {
       "type": "link_list",
       "id": "menu_1",
-      "label": "Column 1 menu"
-    },
-    {
-      "type": "text",
-      "id": "heading_2",
-      "label": "Column 2 heading",
-      "default": "Company"
+      "label": "Menu 1"
     },
     {
       "type": "link_list",
       "id": "menu_2",
-      "label": "Column 2 menu"
+      "label": "Menu 2"
     },
     {
       "type": "header",
@@ -360,33 +327,15 @@
     },
     {
       "type": "text",
-      "id": "policies_heading",
-      "label": "Policies heading",
-      "default": "Policies"
-    },
-    {
-      "type": "text",
       "id": "privacy_label",
       "label": "Privacy label",
-      "default": "Privacy policy"
-    },
-    {
-      "type": "text",
-      "id": "returns_label",
-      "label": "Returns label",
-      "default": "Return policy"
-    },
-    {
-      "type": "text",
-      "id": "shipping_label",
-      "label": "Shipping label",
-      "default": "Shipping policy"
+      "default": "Privacy"
     },
     {
       "type": "text",
       "id": "terms_label",
       "label": "Terms label",
-      "default": "Terms of service"
+      "default": "Terms"
     },
     {
       "type": "header",
@@ -395,20 +344,8 @@
     {
       "type": "checkbox",
       "id": "show_newsletter",
-      "label": "Show newsletter signup",
+      "label": "Show newsletter",
       "default": true
-    },
-    {
-      "type": "text",
-      "id": "newsletter_heading",
-      "label": "Newsletter heading",
-      "default": "Join our newsletter"
-    },
-    {
-      "type": "text",
-      "id": "newsletter_text",
-      "label": "Newsletter text",
-      "default": "Get updates on new drops, exclusive offers, and style inspiration."
     },
     {
       "type": "text",
@@ -431,7 +368,7 @@
     {
       "type": "text",
       "id": "newsletter_success",
-      "label": "Newsletter success text",
+      "label": "Success text",
       "default": "Thanks for subscribing."
     },
     {
@@ -463,21 +400,6 @@
       "type": "url",
       "id": "social_youtube",
       "label": "YouTube URL"
-    },
-    {
-      "type": "header",
-      "content": "Bottom bar"
-    },
-    {
-      "type": "link_list",
-      "id": "menu_bottom",
-      "label": "Bottom links"
-    },
-    {
-      "type": "text",
-      "id": "copyright_text",
-      "label": "Copyright text",
-      "default": "All rights reserved."
     }
   ]
 }
