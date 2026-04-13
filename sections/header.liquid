@@ -7,9 +7,11 @@
 
       <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
         {%- if section.settings.logo != blank -%}
-          {{ section.settings.logo | image_url: width: 220 | image_tag: loading: 'eager', alt: shop.name }}
+          {{ section.settings.logo | image_url: width: 220 | image_tag: loading: 'eager', alt: shop.name, class: 'header__logo-img' }}
+        {%- elsif settings.logo != blank -%}
+          {{ settings.logo | image_url: width: 220 | image_tag: loading: 'eager', alt: shop.name, class: 'header__logo-img' }}
         {%- elsif shop.brand.logo != blank -%}
-          {{ shop.brand.logo | image_url: width: 220 | image_tag: loading: 'eager', alt: shop.name }}
+          {{ shop.brand.logo | image_url: width: 220 | image_tag: loading: 'eager', alt: shop.name, class: 'header__logo-img' }}
         {%- else -%}
           <span class="header__logo-text">{{ shop.name }}</span>
         {%- endif -%}

@@ -545,6 +545,12 @@
     "settings": [
       {
         "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Displayed in the header and footer. Recommended: SVG or PNG on transparent background."
+      },
+      {
+        "type": "image_picker",
         "id": "favicon",
         "label": "t:settings_schema.favicon.label",
         "info": "t:settings_schema.favicon.info"

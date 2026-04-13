@@ -6,6 +6,8 @@
         <a href="{{ routes.root_url }}" class="footer-brand__logo" aria-label="{{ shop.name }}">
           {%- if section.settings.logo != blank -%}
             {{ section.settings.logo | image_url: width: 180 | image_tag: loading: 'lazy', alt: shop.name }}
+          {%- elsif settings.logo != blank -%}
+            {{ settings.logo | image_url: width: 180 | image_tag: loading: 'lazy', alt: shop.name }}
           {%- elsif shop.brand.logo != blank -%}
             {{ shop.brand.logo | image_url: width: 180 | image_tag: loading: 'lazy', alt: shop.name }}
           {%- else -%}
