@@ -29,7 +29,8 @@
     padding-block: var(--space-12);
   }
   .recommendations-grid {
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    justify-content: start;
     margin-top: var(--space-6);
   }
 {% endstylesheet %}
@@ -83,7 +84,6 @@
       ],
       "default": "left"
     }
-  ],
-  "templates": ["product"]
+  ]
 }
 {% endschema %}
