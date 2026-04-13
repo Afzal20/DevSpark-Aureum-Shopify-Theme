@@ -249,6 +249,21 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: var(--space-2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+.collection-sidebar__list::-webkit-scrollbar {
+  width: 6px;
+}
+.collection-sidebar__list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.collection-sidebar__list::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-pill);
 }
 .collection-sidebar__label {
   display: flex;
@@ -298,7 +313,13 @@
   .collection-view-toggle { display: none; } 
   .collection-content { flex-direction: column; }
   .collection-content--has-sidebar .collection-sidebar { width: 100%; position: static; margin-bottom: var(--space-6); }
-  .collection-sidebar__list { flex-direction: row; flex-wrap: wrap; }
+  .collection-sidebar__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
 }
 @media (max-width: 480px)  { 
   .collection-grid { gap: var(--space-3); } 
