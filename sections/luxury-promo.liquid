@@ -38,8 +38,12 @@
   }
 
   .luxury-promo__inner {
+    position: relative;
+    overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--color-accent), transparent 78%);
-    background: radial-gradient(circle at 75% 20%, rgba(190, 148, 88, 0.22) 0%, rgba(9, 11, 16, 0.9) 45%, #090b10 100%);
+    background:
+      radial-gradient(circle at 78% 18%, rgba(201, 168, 76, 0.24) 0%, rgba(9, 11, 16, 0.9) 44%, #090b10 100%),
+      linear-gradient(145deg, rgba(201, 168, 76, 0.08), rgba(255, 255, 255, 0.01) 35%, rgba(0, 0, 0, 0.2));
     min-height: 320px;
     display: grid;
     grid-template-columns: 1fr;
@@ -50,7 +54,25 @@
     text-align: center;
   }
 
+  .luxury-promo__inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.02) 0,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+    opacity: 0.35;
+  }
+
   .luxury-promo__copy {
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: var(--space-4);
     max-width: 44ch;
@@ -59,18 +81,26 @@
 
   .luxury-promo__eyebrow {
     margin: 0;
-    font-size: var(--font-size-xs);
-    letter-spacing: 0.16em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #c9a84c;
+    color: #111;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-accent);
   }
 
   .luxury-promo__heading {
     margin: 0;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-size: clamp(1.8rem, 4vw, 3rem);
     line-height: 0.95;
     color: var(--color-text);
+    text-align: center;
   }
 
   .luxury-promo__text {
@@ -84,10 +114,23 @@
     text-transform: uppercase;
     letter-spacing: 0.12em;
     font-size: 0.72rem;
+    border-radius: 4px;
+    padding: 0.8rem 2rem;
+    background: #c9a84c;
+    border: 1px solid #c9a84c;
+    color: #111;
+    font-weight: 700;
+  }
+
+  .luxury-promo__btn:hover {
+    background: #d8b75b;
+    border-color: #d8b75b;
+    color: #111;
   }
 
   .luxury-promo__media {
     position: relative;
+    z-index: 1;
     display: flex;
     justify-content: center;
     align-items: center;
