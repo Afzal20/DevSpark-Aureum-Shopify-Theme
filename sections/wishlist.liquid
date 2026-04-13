@@ -31,13 +31,11 @@
     margin-bottom: var(--space-8);
   }
   .wishlist-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   }
   .wishlist-grid.is-loading {
     min-height: 200px;
   }
-  @media (max-width: 900px)  { .wishlist-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 640px)  { .wishlist-grid { grid-template-columns: repeat(2, 1fr); } }
 {% endstylesheet %}
 
 {% javascript %}

@@ -135,10 +135,9 @@
 .search-result-card__title { font-weight: 600; font-size: var(--font-size-base); }
 .search-result-card__excerpt { line-height: 1.5; }
 
-.search-results { grid-template-columns: repeat(4, 1fr); }
+.search-results { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 
-@media (max-width: 900px) { .search-results { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 640px) { .search-results { grid-template-columns: repeat(2, 1fr); } .search-form__submit { display: none; } }
+@media (max-width: 640px) { .search-form__submit { display: none; } }
 {% endstylesheet %}
 
 {% schema %}

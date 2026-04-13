@@ -122,23 +122,23 @@
 /* Product grid */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: var(--space-6);
 }
 
 @media (max-width: 1024px) {
-  .product-grid { grid-template-columns: repeat(4, 1fr); }
+  .product-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 }
 @media (max-width: 768px) {
   .section-header__top {
     align-items: start;
     flex-direction: column;
   }
-  .product-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .product-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); }
   .featured-products { padding-block: var(--space-10); }
 }
 @media (max-width: 480px) {
-  .product-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+  .product-grid { gap: var(--space-3); }
 }
 {% endstylesheet %}
 

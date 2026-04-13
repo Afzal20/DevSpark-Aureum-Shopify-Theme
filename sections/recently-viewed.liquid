@@ -35,11 +35,9 @@
 {% stylesheet %}
   .recently-viewed { padding-block: var(--space-12); }
   .recently-viewed__grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     margin-top: var(--space-6);
   }
-  @media (max-width: 900px)  { .recently-viewed__grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 640px)  { .recently-viewed__grid { grid-template-columns: repeat(2, 1fr); } }
 {% endstylesheet %}
 
 {% javascript %}
