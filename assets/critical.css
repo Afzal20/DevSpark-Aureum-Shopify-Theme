@@ -208,7 +208,7 @@ h6 {
 
   /* Layout (overridden by css-variables.liquid from theme settings) */
   --page-width:        1440px;
-  --page-margin:       20px;
+  --page-margin:       clamp(1rem, 5vw, 4rem);
   --grid-gap:          24px;
   --card-radius:       12px;
   --header-height:     4.5rem;
@@ -239,6 +239,12 @@ h6 {
 }
 .shopify-section > * { grid-column: 2; }
 .shopify-section > .full-width { grid-column: 1 / -1; }
+
+/* Consistent horizontal spacing across sections */
+.shopify-section > *,
+.shopify-section > .full-width {
+  padding-inline: clamp(1rem, 5vw, 4rem);
+}
 
 /* ─── Utility Classes ────────────────────────────────────────────────────── */
 .container {
@@ -543,4 +549,16 @@ select.form-input {
 /* ─── Responsive helpers ─────────────────────────────────────────────────── */
 @media (max-width: 767px) {
   :root { --page-margin: 16px; }
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .hero-convert__title,
+  .collection-hero__title {
+    font-size: clamp(1.5rem, 7vw, 2.25rem);
+    line-height: 1.15;
+  }
 }
