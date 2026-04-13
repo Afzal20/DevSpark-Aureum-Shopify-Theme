@@ -1,0 +1,10 @@
+/** Base design tokens */
+:root {
+  --color-accent: #C9A84C;
+  --color-bg: #0D0D0D;
+  --color-surface: #1A1A1A;
+  --color-text-primary: #FFFFFF;
+  --color-text-muted: #999999;
+  --font-heading: 'Your heading font', sans-serif;
+  --font-body: 'Your body font', sans-serif;
+}

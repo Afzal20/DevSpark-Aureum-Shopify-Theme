@@ -38,6 +38,7 @@
     {%- endif -%}
 
     {% # Critical CSS — design system, reset, tokens %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
 
     {% # SEO, OG, Twitter, structured data %}
