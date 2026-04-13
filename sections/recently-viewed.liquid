@@ -35,8 +35,18 @@
 {% stylesheet %}
   .recently-viewed { padding-block: var(--space-12); }
   .recently-viewed__grid {
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
     margin-top: var(--space-6);
+  }
+  @media (min-width: 1200px) {
+    .recently-viewed__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .recently-viewed__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .recently-viewed__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 {% endstylesheet %}
 
