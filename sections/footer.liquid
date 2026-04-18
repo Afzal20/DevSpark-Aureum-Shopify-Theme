@@ -1,4 +1,4 @@
-<footer class="site-footer" role="contentinfo">
+<footer class="site-footer full-width" role="contentinfo">
   <div class="footer-main">
     <div class="container footer-main__inner">
       {%- comment -%} Left: Brand + tagline {%- endcomment -%}
@@ -109,9 +109,15 @@
 {% stylesheet %}
 .site-footer {
   margin-top: auto;
-  background: #050505;
-  color: #c8c1b2;
-  border-top: 1px solid rgba(201, 168, 76, 0.08);
+  width: 100%;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
 }
 
 .footer-main {
@@ -146,7 +152,7 @@
   margin: 0;
   font-size: 0.8rem;
   line-height: 1.55;
-  color: #8a8274;
+  color: var(--color-text-muted);
 }
 
 /* Social */
@@ -163,14 +169,14 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 1px solid rgba(201, 168, 76, 0.15);
-  color: #9a917e;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
   background: transparent;
   transition: color 0.2s, border-color 0.2s;
 }
 .footer-social__link:hover {
-  border-color: rgba(201, 168, 76, 0.4);
-  color: #d4c9a8;
+  border-color: var(--color-accent-subtle-border);
+  color: var(--color-text);
 }
 .footer-social__link svg {
   width: 13px;
@@ -190,12 +196,12 @@
 }
 .footer-nav__link {
   font-size: 0.75rem;
-  color: #8a8274;
+  color: var(--color-text-muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   transition: color 0.2s;
 }
-.footer-nav__link:hover { color: #e8e2d4; }
+.footer-nav__link:hover { color: var(--color-text); }
 
 /* Newsletter */
 .footer-newsletter {
@@ -208,27 +214,27 @@
 }
 .footer-newsletter__input {
   min-height: 2.2rem;
-  border: 1px solid rgba(201, 168, 76, 0.18);
+  border: 1px solid var(--color-border);
   border-right: none;
   border-radius: 6px 0 0 6px;
-  background: #0a0a0a;
-  color: #e8e2d4;
+  background: var(--color-bg);
+  color: var(--color-text);
   padding: 0 12px;
   font-size: 0.78rem;
   width: 180px;
 }
-.footer-newsletter__input::placeholder { color: #5a5548; }
+.footer-newsletter__input::placeholder { color: var(--color-text-muted); }
 .footer-newsletter__input:focus {
   outline: none;
-  border-color: rgba(201, 168, 76, 0.4);
+  border-color: var(--color-accent);
 }
 
 .footer-newsletter__btn {
   min-height: 2.2rem;
   border-radius: 0 6px 6px 0;
-  background: var(--color-accent, #C9A84C);
-  color: #0b0d12;
-  border: 1px solid var(--color-accent, #C9A84C);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border: 1px solid var(--color-accent);
   padding: 0 10px;
   cursor: pointer;
   display: flex;
@@ -237,31 +243,32 @@
   transition: background 0.2s;
 }
 .footer-newsletter__btn:hover {
-  background: #d4b35a;
-  border-color: #d4b35a;
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
 }
 
 .footer-newsletter__message {
   margin: 6px 0 0;
   font-size: 0.72rem;
 }
-.footer-newsletter__message--error { color: #f6a3a3; }
-.footer-newsletter__message--success { color: #9be3b0; }
+.footer-newsletter__message--error { color: var(--color-badge); }
+.footer-newsletter__message--success { color: var(--color-success); }
 
 /* Bottom */
 .footer-bottom {
-  border-top: 1px solid rgba(201, 168, 76, 0.06);
-  padding: 14px 0;
+  border-top: 1px solid var(--color-border);
+  padding: 0;
 }
 .footer-bottom__inner {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-block: 0;
 }
 .footer-bottom__copy {
   margin: 0;
   font-size: 0.68rem;
-  color: #5a5548;
+  color: var(--color-text-muted);
   letter-spacing: 0.03em;
 }
 

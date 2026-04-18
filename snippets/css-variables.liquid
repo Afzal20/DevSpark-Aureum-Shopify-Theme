@@ -22,89 +22,45 @@
     assign preset = settings.color_preset
 
     if preset == 'midnight_blue'
-      assign bg = '#0a0e1a'
-      assign surface = '#111827'
-      assign text = '#e5e7eb'
-      assign muted = '#9ca3af'
-      assign accent = '#3b82f6'
-      assign accent_hover = '#60a5fa'
-      assign on_accent = '#ffffff'
-      assign secondary = '#8b5cf6'
-      assign cta = '#3b82f6'
-      assign cta_hover = '#60a5fa'
-      assign border = '#1f2937'
-      assign success = '#10b981'
-      assign error = '#ef4444'
-    elsif preset == 'warm_ivory'
-      assign bg = '#faf8f5'
-      assign surface = '#ffffff'
-      assign text = '#1c1917'
-      assign muted = '#78716c'
-      assign accent = '#b45309'
-      assign accent_hover = '#d97706'
-      assign on_accent = '#ffffff'
-      assign secondary = '#0f766e'
-      assign cta = '#b45309'
-      assign cta_hover = '#d97706'
-      assign border = '#e7e5e4'
-      assign success = '#16a34a'
-      assign error = '#dc2626'
+      assign dark_bg = '#0a0e1a'
+      assign dark_surface = '#111827'
+      assign dark_text = '#e5e7eb'
+      assign dark_muted = '#9ca3af'
+      assign dark_accent = '#3b82f6'
+      assign dark_accent_hover = '#60a5fa'
+      assign dark_on_accent = '#ffffff'
     elsif preset == 'forest_emerald'
-      assign bg = '#071210'
-      assign surface = '#0d1f1b'
-      assign text = '#d1fae5'
-      assign muted = '#6ee7b7'
-      assign accent = '#10b981'
-      assign accent_hover = '#34d399'
-      assign on_accent = '#022c22'
-      assign secondary = '#f59e0b'
-      assign cta = '#10b981'
-      assign cta_hover = '#34d399'
-      assign border = '#1a3a32'
-      assign success = '#10b981'
-      assign error = '#f87171'
+      assign dark_bg = '#071210'
+      assign dark_surface = '#0d1f1b'
+      assign dark_text = '#d1fae5'
+      assign dark_muted = '#6ee7b7'
+      assign dark_accent = '#10b981'
+      assign dark_accent_hover = '#34d399'
+      assign dark_on_accent = '#022c22'
     elsif preset == 'rose_blush'
-      assign bg = '#1a0a10'
-      assign surface = '#2a1520'
-      assign text = '#fce7f3'
-      assign muted = '#f9a8d4'
-      assign accent = '#ec4899'
-      assign accent_hover = '#f472b6'
-      assign on_accent = '#ffffff'
-      assign secondary = '#a855f7'
-      assign cta = '#ec4899'
-      assign cta_hover = '#f472b6'
-      assign border = '#3b1a2c'
-      assign success = '#34d399'
-      assign error = '#fb7185'
-    elsif preset == 'dark_gold'
-      assign bg = '#0a0a0a'
-      assign surface = '#141414'
-      assign text = '#e8e4dc'
-      assign muted = '#8a8274'
-      assign accent = '#C9A84C'
-      assign accent_hover = '#d4b35a'
-      assign on_accent = '#0a0a0a'
-      assign secondary = '#6c8fa8'
-      assign cta = '#C9A84C'
-      assign cta_hover = '#d4b35a'
-      assign border = '#1e1a14'
-      assign success = '#10b981'
-      assign error = '#ef4444'
+      assign dark_bg = '#1a0a10'
+      assign dark_surface = '#2a1520'
+      assign dark_text = '#fce7f3'
+      assign dark_muted = '#f9a8d4'
+      assign dark_accent = '#ec4899'
+      assign dark_accent_hover = '#f472b6'
+      assign dark_on_accent = '#ffffff'
+    elsif preset == 'warm_ivory'
+      assign dark_bg = '#0a0a0a'
+      assign dark_surface = '#141414'
+      assign dark_text = '#e8e4dc'
+      assign dark_muted = '#8a8274'
+      assign dark_accent = '#c9a84c'
+      assign dark_accent_hover = '#d4b35a'
+      assign dark_on_accent = '#0a0a0a'
     else
-      assign bg = settings.background_color | default: '#0a0a0a'
-      assign surface = settings.surface_color | default: '#141414'
-      assign text = settings.foreground_color | default: '#e8e4dc'
-      assign muted = settings.text_muted_color | default: '#8a8274'
-      assign accent = settings.accent_color | default: '#C9A84C'
-      assign accent_hover = settings.accent_hover_color | default: '#d4b35a'
-      assign on_accent = settings.on_accent_color | default: '#0a0a0a'
-      assign secondary = settings.secondary_accent_color | default: '#6c8fa8'
-      assign cta = settings.cta_color | default: '#C9A84C'
-      assign cta_hover = settings.cta_hover_color | default: '#d4b35a'
-      assign border = settings.border_color | default: '#1e1a14'
-      assign success = settings.success_color | default: '#10b981'
-      assign error = settings.error_color | default: '#ef4444'
+      assign dark_bg = settings.background_color | default: '#0a0a0a'
+      assign dark_surface = settings.surface_color | default: '#141414'
+      assign dark_text = settings.foreground_color | default: '#e8e4dc'
+      assign dark_muted = settings.text_muted_color | default: '#8a8274'
+      assign dark_accent = settings.accent_color | default: '#C9A84C'
+      assign dark_accent_hover = settings.accent_hover_color | default: '#d4b35a'
+      assign dark_on_accent = settings.on_accent_color | default: '#0a0a0a'
     endif
   -%}
 
@@ -128,29 +84,12 @@
     --body-letter-spacing:  {{ settings.body_letter_spacing | divided_by: 1000.0 }}em;
     --body-line-height:     {{ settings.body_line_height | divided_by: 100.0 }};
 
-    /* ── Layout ───────────────────────────────────────────────── */
+    /* ── Layout & Core ─────────────────────────────────────────── */
     --page-width:  {{ settings.container_width }}px;
     --page-margin: {{ settings.min_page_margin }}px;
     --grid-gap:    {{ settings.grid_gap }}px;
     --card-radius: {{ settings.card_corner_radius }}px;
     --sidebar-width: {{ settings.sidebar_width }}px;
-
-    /* ── Colors ───────────────────────────────────────────────── */
-    --color-bg:           {{ bg }};
-    --color-surface:      {{ surface }};
-    --color-text:         {{ text }};
-    --color-text-muted:   {{ muted }};
-    --color-accent:       {{ accent }};
-    --color-accent-hover: {{ accent_hover }};
-    --color-on-accent:    {{ on_accent }};
-    --color-secondary:    {{ secondary }};
-    --color-cta:          {{ cta }};
-    --color-cta-hover:    {{ cta_hover }};
-    --color-border:       {{ border }};
-    --color-success:      {{ success }};
-    --color-badge:        {{ error }};
-    --color-badge-text:   #ffffff;
-    --color-overlay:      rgba(0,0,0,0.6);
 
     /* ── Shapes ───────────────────────────────────────────────── */
     --style-border-radius-inputs:  {{ settings.input_corner_radius }}px;
@@ -160,6 +99,62 @@
     --section-padding-top:    {{ settings.section_padding_top }}px;
     --section-padding-bottom: {{ settings.section_padding_bottom }}px;
     --section-spacing:        {{ settings.section_spacing }}px;
+  }
+
+  [data-theme="light"], :root {
+    color-scheme: light;
+    --color-bg: #f8f5f0;
+    --color-surface: #ffffff;
+    --color-text: #1a1714;
+    --color-text-muted: #6b6358;
+    --color-accent: #a67c3d;
+    --color-accent-hover: #c49452;
+    --color-on-accent: #ffffff;
+    --color-secondary: #0d7364;
+    --color-cta: #a67c3d;
+    --color-cta-hover: #c49452;
+    --color-border: #e0dbd4;
+    --color-success: #16a34a;
+    --color-badge: #dc2626;
+    --color-badge-text: #ffffff;
+    --color-overlay: rgba(0,0,0,0.6);
+    --color-surface-raised: #ffffff;
+    --color-surface-sunken: #f0ece6;
+    --shadow-alpha: 0.08;
+    --shadow-color: 0 0% 0%;
+    --color-accent-subtle-bg: color-mix(in srgb, var(--color-accent), var(--color-bg) 88%);
+    --color-accent-subtle-border: color-mix(in srgb, var(--color-accent), transparent 60%);
+    --color-border-subtle: rgba(0, 0, 0, 0.06);
+    --color-heading: var(--color-text);
+    --color-body-alt: #2d2820;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-bg: {{ dark_bg }};
+    --color-surface: {{ dark_surface }};
+    --color-text: {{ dark_text }};
+    --color-text-muted: {{ dark_muted }};
+    --color-accent: {{ dark_accent }};
+    --color-accent-hover: {{ dark_accent_hover }};
+    --color-on-accent: {{ dark_on_accent }};
+    --color-secondary: {{ settings.secondary_accent_color | default: '#6c8fa8' }};
+    --color-cta: {{ dark_accent }};
+    --color-cta-hover: {{ dark_accent_hover }};
+    --color-border: {{ settings.border_color | default: '#1e1a14' }};
+    --color-success: {{ settings.success_color | default: '#10b981' }};
+    --color-badge: {{ settings.error_color | default: '#ef4444' }};
+    --color-badge-text: #ffffff;
+    --color-overlay: rgba(0,0,0,0.6);
+    --color-surface-raised: color-mix(in srgb, var(--color-surface), #fff 4%);
+    --color-surface-sunken: color-mix(in srgb, var(--color-bg), #000 15%);
+    --shadow-alpha: 0.35;
+    --shadow-color: 0 0% 0%;
+    --color-accent-subtle-bg: color-mix(in srgb, var(--color-accent), transparent 88%);
+    --color-accent-subtle-border: color-mix(in srgb, var(--color-accent), transparent 70%);
+    --color-border-subtle: rgba(255, 255, 255, 0.06);
+    --color-heading: var(--color-text);
+    --color-body-alt: var(--color-text-muted);
   }
 
   /* ── Heading typography application ─────────────────────────── */

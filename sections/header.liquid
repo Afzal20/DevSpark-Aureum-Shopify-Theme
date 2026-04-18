@@ -32,6 +32,15 @@
           </a>
         {%- endif -%}
 
+        <button type="button" class="header__icon-btn" id="theme-toggle" aria-label="Toggle theme">
+          <svg class="theme-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-toggle__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
         <a href="{{ routes.cart_url }}" class="header__icon-btn header__cart" aria-label="{{ 'header.cart_items_count' | t: count: cart.item_count }}" id="header-cart-btn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
@@ -134,20 +143,20 @@
 .site-header {
   z-index: 220;
   padding: 10px var(--page-margin);
-  background: linear-gradient(to bottom, rgba(7, 7, 7, 0.92), rgba(7, 7, 7, 0.72));
-  border-bottom: 1px solid color-mix(in srgb, var(--color-accent), transparent 86%);
+  background: color-mix(in srgb, var(--color-bg), transparent 15%);
+  border-bottom: 1px solid var(--color-accent-subtle-border);
   transition: backdrop-filter var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 .header--sticky { position: sticky; top: 0; }
 .site-header.is-scrolled {
   backdrop-filter: blur(10px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-md);
 }
 
 .header-shell {
-  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 75%);
+  border: 1px solid var(--color-accent-subtle-border);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--color-surface), #fff 2%);
+  background: var(--color-surface-raised);
   padding: 10px 12px;
 }
 .header-top {
@@ -166,9 +175,9 @@
   display: flex;
   align-items: center;
   min-height: 2.35rem;
-  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 76%);
+  border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: #0d0d0d;
+  background: var(--color-surface-sunken);
   padding-inline: 10px 12px;
   max-width: 520px;
   width: 100%;
@@ -194,8 +203,14 @@
   border-radius: 999px;
   color: var(--color-text);
   position: relative;
+  border: none;
+  background: transparent;
+  cursor: pointer;
 }
 .header__icon-btn:hover { background: color-mix(in srgb, var(--color-accent), transparent 88%); }
+
+[data-theme="dark"] .theme-toggle__moon { display: none !important; }
+[data-theme="light"] .theme-toggle__sun { display: none !important; }
 
 .header__cart {
   width: auto;
@@ -257,9 +272,9 @@
   left: 0;
   min-width: 220px;
   border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 70%);
-  background: #0f0f0f;
-  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
   padding: 7px;
   opacity: 0;
   visibility: hidden;
@@ -281,14 +296,14 @@
   font-size: .85rem;
   color: var(--color-text-muted);
 }
-.header__dropdown-link:hover { color: var(--color-text); background: #171717; }
+.header__dropdown-link:hover { color: var(--color-text); background: var(--color-surface-sunken); }
 
 .header__currency-form { display: inline-flex; }
 .header__currency-select {
   min-height: 2rem;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--color-accent), transparent 75%);
-  background: #0e0e0e;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-sunken);
   color: var(--color-text);
   font-size: .72rem;
   padding: 0 10px;
@@ -313,14 +328,14 @@
   display: none;
 }
 .header__nav-mobile.is-open { display: block; }
-.header__overlay { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+.header__overlay { position: absolute; inset: 0; background: var(--color-overlay); }
 .header__nav-mobile-inner {
   position: relative;
   z-index: 2;
   width: min(340px, 86vw);
   height: 100%;
-  background: #0d0d0d;
-  border-right: 1px solid color-mix(in srgb, var(--color-accent), transparent 70%);
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -328,7 +343,7 @@
   overflow-y: auto;
 }
 [dir='rtl'] .header__dropdown { left: auto; right: 0; }
-[dir='rtl'] .header__nav-mobile-inner { margin-inline-start: auto; border-right: 0; border-left: 1px solid color-mix(in srgb, var(--color-accent), transparent 70%); }
+[dir='rtl'] .header__nav-mobile-inner { margin-inline-start: auto; border-right: 0; border-left: 1px solid var(--color-border); }
 
 .header__nav-mobile-close {
   align-self: flex-end;
@@ -336,7 +351,7 @@
   width: 2.2rem;
   height: 2.2rem;
   border-radius: 999px;
-  background: #181818;
+  background: var(--color-surface-sunken);
   color: var(--color-text);
 }
 
@@ -412,7 +427,17 @@
   const overlay = document.getElementById('header-overlay');
   const dropdownButtons = Array.from(document.querySelectorAll('.header__nav-link--dropdown'));
   const currencyForms = Array.from(document.querySelectorAll('.header__currency-form'));
+  const themeToggleBtn = document.getElementById('theme-toggle');
   let restoreFocusEl = null;
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', function() {
+      const docEl = document.documentElement;
+      let newTheme = docEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      docEl.setAttribute('data-theme', newTheme);
+      try { localStorage.setItem('theme', newTheme); } catch (e) {}
+    });
+  }
 
   function closeDesktopDropdowns() {
     dropdownButtons.forEach((btn) => {

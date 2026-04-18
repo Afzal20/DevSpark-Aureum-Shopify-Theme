@@ -1,7 +1,10 @@
-
 {
-  "current": {},
+  "current": {
+    "color_preset": "warm_ivory"
+  },
   "presets": {
-    "DevsparkShop": {}
+    "DevsparkShop": {
+      "color_preset": "warm_ivory"
+    }
   }
 }

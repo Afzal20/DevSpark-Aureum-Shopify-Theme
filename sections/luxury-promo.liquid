@@ -42,8 +42,8 @@
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--color-accent), transparent 78%);
     background:
-      radial-gradient(circle at 78% 18%, rgba(201, 168, 76, 0.24) 0%, rgba(9, 11, 16, 0.9) 44%, #090b10 100%),
-      linear-gradient(145deg, rgba(201, 168, 76, 0.08), rgba(255, 255, 255, 0.01) 35%, rgba(0, 0, 0, 0.2));
+      radial-gradient(circle at 78% 18%, color-mix(in srgb, var(--color-accent), transparent 76%) 0%, color-mix(in srgb, var(--color-bg), transparent 10%) 44%, var(--color-bg) 100%),
+      linear-gradient(145deg, color-mix(in srgb, var(--color-accent), transparent 92%), color-mix(in srgb, var(--color-surface), transparent 99%) 35%, color-mix(in srgb, var(--color-bg), transparent 80%));
     min-height: 320px;
     display: grid;
     grid-template-columns: 1fr;
@@ -85,8 +85,8 @@
     align-items: center;
     justify-content: center;
     border-radius: 999px;
-    background: #c9a84c;
-    color: #111;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
     padding: 4px 10px;
     font-size: 0.7rem;
     font-weight: 700;
@@ -116,16 +116,16 @@
     font-size: 0.72rem;
     border-radius: 4px;
     padding: 0.8rem 2rem;
-    background: #c9a84c;
-    border: 1px solid #c9a84c;
-    color: #111;
+    background: var(--color-cta);
+    border: 1px solid var(--color-cta);
+    color: var(--color-on-accent);
     font-weight: 700;
   }
 
   .luxury-promo__btn:hover {
-    background: #d8b75b;
-    border-color: #d8b75b;
-    color: #111;
+    background: var(--color-cta-hover);
+    border-color: var(--color-cta-hover);
+    color: var(--color-on-accent);
   }
 
   .luxury-promo__media {

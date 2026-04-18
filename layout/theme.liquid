@@ -1,22 +1,31 @@
 {%- liquid
   assign locale_code = request.locale.iso_code | downcase
   assign is_rtl = false
-  if locale_code contains 'ar'
+  if locale_code contains 'ar' or locale_code contains 'he' or locale_code contains 'fa' or locale_code contains 'ur'
     assign is_rtl = true
   endif
-  if locale_code contains 'he'
-    assign is_rtl = true
-  endif
-  if locale_code contains 'fa'
-    assign is_rtl = true
-  endif
-  if locale_code contains 'ur'
-    assign is_rtl = true
+  assign theme_mode = 'light'
+  if settings.color_preset != 'warm_ivory'
+    assign theme_mode = 'dark'
   endif
 -%}
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}" data-theme="dark">
+<html lang="{{ request.locale.iso_code }}" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}" data-theme="{{ theme_mode }}">
   <head>
+    <script>
+      (function() {
+        try {
+          var persistedTheme = localStorage.getItem('theme');
+          var documentElement = document.documentElement;
+          if (persistedTheme === 'dark' || persistedTheme === 'light') {
+            documentElement.setAttribute('data-theme', persistedTheme);
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            // Optional fallback to OS theme
+            // documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (err) {}
+      })();
+    </script>
     {% # Inline CSS variables from theme settings %}
     {% render 'css-variables' %}
 
@@ -40,7 +49,6 @@
     {%- endif -%}
 
     {% # Critical CSS — design system, reset, tokens %}
-    {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
 
     {% # SEO, OG, Twitter, structured data %}

@@ -20,6 +20,10 @@ html[dir='rtl'] body {
   direction: rtl;
 }
 
+#main-content {
+  flex-grow: 1;
+}
+
 /* ─── Skip link ─────────────────────────────────────────────────── */
 .skip-link {
   position: absolute;
@@ -49,8 +53,8 @@ input, textarea, select {
   border-radius: var(--style-border-radius-inputs);
 }
 
-select { background-color: var(--color-bg); color: currentcolor; }
-dialog { background-color: var(--color-bg); color: var(--color-text); }
+select { background-color: var(--color-surface); color: currentcolor; }
+dialog { background-color: var(--color-surface); color: var(--color-text); }
 
 p { text-wrap: pretty; }
 p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
@@ -80,26 +84,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 /* ─── Design Tokens ──────────────────────────────────────────────────────── */
 :root {
-  /* Colors */
-  --color-accent:        #C9A84C;
-  --color-bg:            #0a0a0a;
-  --color-surface:       #141414;
-  --color-text-primary:  #e8e4dc;
-  --color-text-muted:    #8a8274;
-  --color-text:          var(--color-text-primary);
-  --color-border:        #1e1a14;
-  --color-accent-hover:  #d4b35a;
-  --color-cta:           var(--color-accent);
-  --color-cta-hover:     #d4b35a;
-  --color-on-accent:     #0a0a0a;
-  --color-badge:         #ef4444;
-  --color-badge-text:    #ffffff;
-  --color-success:       #10b981;
-  --color-overlay:       rgba(0,0,0,0.6);
-
-  /* Fonts */
-  --font-heading: 'Your heading font', sans-serif;
-  --font-body: 'Your body font', sans-serif;
+  /* Colors — fallbacks; overridden by css-variables.liquid */
+  --color-text-primary:  var(--color-text);
 
   /* Typography */
   --font-size-xs:    0.75rem;
@@ -152,11 +138,11 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   --radius-2xl:  24px;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-sm:  0 1px 3px rgba(0,0,0,0.35);
-  --shadow-md:  0 4px 12px rgba(0,0,0,0.4);
-  --shadow-lg:  0 8px 30px rgba(0,0,0,0.45);
-  --shadow-xl:  0 20px 60px rgba(0,0,0,0.5);
+  /* Shadows — use --shadow-alpha from css-variables.liquid */
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, var(--shadow-alpha, 0.12));
+  --shadow-md:  0 4px 12px rgba(0, 0, 0, var(--shadow-alpha, 0.12));
+  --shadow-lg:  0 8px 30px rgba(0, 0, 0, var(--shadow-alpha, 0.15));
+  --shadow-xl:  0 20px 60px rgba(0, 0, 0, var(--shadow-alpha, 0.18));
 
   /* Transitions */
   --transition-fast:   150ms ease;
@@ -164,20 +150,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   --transition-slow:   400ms ease;
 
   /* Layout */
-  --page-width:        1440px;
   --page-margin:       clamp(1rem, 4vw, 3rem);
-  --grid-gap:          20px;
-  --card-radius:       12px;
   --header-height:     4.5rem;
-  --sidebar-width:     260px;
-  --style-border-radius-inputs: var(--radius-md);
-  --style-border-radius-buttons: 8px;
-
-  /* Section spacing */
-  --section-padding-top:    28px;
-  --section-padding-bottom: 28px;
-  --section-spacing:        0px;
-  color-scheme: dark;
 }
 
 /* ─── Heading Styles ─────────────────────────────────────────────────────── */
@@ -247,10 +221,18 @@ h6 {
 .shopify-section > * { grid-column: 2; }
 .shopify-section > .full-width { grid-column: 1 / -1; }
 
-/* Consistent horizontal spacing */
 .shopify-section > *,
 .shopify-section > .full-width {
   padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.shopify-section > .full-width {
+  padding-inline: 0;
+}
+
+main#main-content {
+  flex: 1 0 auto;
+  width: 100%;
 }
 
 /* Consistent section heading style */
@@ -399,7 +381,7 @@ h6 {
 .badge--accent { background: var(--color-accent); color: var(--color-on-accent); }
 .badge--cta    { background: var(--color-cta); color: var(--color-on-accent); }
 .badge--danger { background: var(--color-badge); color: var(--color-badge-text); }
-.badge--success{ background: var(--color-success); color: #fff; }
+.badge--success{ background: var(--color-success); color: var(--color-badge-text); }
 .badge--ghost  { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); }
 
 /* ─── Rating Stars ───────────────────────────────────────────────────────── */
@@ -472,8 +454,8 @@ select.form-input {
 
 .form-input[aria-invalid='true'],
 .field--error .form-input {
-  border-color: #e27c87;
-  box-shadow: 0 0 0 2px color-mix(in srgb, #e27c87, transparent 82%);
+  border-color: var(--color-badge);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-badge), transparent 82%);
 }
 
 .form-help {
@@ -492,13 +474,13 @@ select.form-input {
 .form-message--success {
   border: 1px solid color-mix(in srgb, var(--color-success), transparent 40%);
   background: color-mix(in srgb, var(--color-success), transparent 90%);
-  color: #9ae4bc;
+  color: var(--color-success);
 }
 
 .form-message--error {
-  border: 1px solid color-mix(in srgb, #e27c87, transparent 45%);
-  background: color-mix(in srgb, #e27c87, transparent 90%);
-  color: #ffced4;
+  border: 1px solid color-mix(in srgb, var(--color-badge), transparent 45%);
+  background: color-mix(in srgb, var(--color-badge), transparent 90%);
+  color: var(--color-badge);
 }
 
 .form-message--error ul,

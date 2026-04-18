@@ -92,7 +92,7 @@
 
 {% stylesheet %}
   .concierge-page {
-    background: radial-gradient(circle at 20% 0%, #181f2a 0%, #0b0d12 45%, #090b10 100%);
+    background: var(--color-bg);
     padding: var(--space-16) var(--space-4);
   }
 
@@ -141,9 +141,9 @@
   }
 
   .concierge-card {
-    background: linear-gradient(180deg, #111620 0%, #0d1017 100%);
-    border: 1px solid color-mix(in srgb, var(--color-accent), transparent 65%);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    background: var(--color-surface);
+    border: 1px solid var(--color-accent-subtle-border);
+    box-shadow: var(--shadow-lg);
     padding: var(--space-6);
     display: grid;
     gap: var(--space-4);
@@ -171,8 +171,8 @@
   }
 
   .concierge-input {
-    background: rgba(255, 255, 255, 0.02);
-    border-color: color-mix(in srgb, var(--color-accent), transparent 74%);
+    background: var(--color-surface-sunken);
+    border-color: var(--color-border);
     color: var(--color-text);
     border-radius: 10px;
   }
@@ -203,7 +203,7 @@
 
   .concierge-card__success {
     margin: 0;
-    color: #8fd6a8;
+    color: var(--color-success);
     font-size: var(--font-size-sm);
   }
 
