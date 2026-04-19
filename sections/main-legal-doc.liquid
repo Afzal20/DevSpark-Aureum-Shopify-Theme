@@ -1,0 +1,420 @@
+{%- comment -%}
+  Beautiful Legal Document Section
+  Presents privacy policy and terms in a human-readable format.
+{%- endcomment -%}
+
+<div class="legal-doc" id="legal-doc-{{ section.id }}" style="--accent: {{ section.settings.accent_color }};">
+  {%- comment -%} Hero Section {%- endcomment -%}
+  <div class="legal-doc__hero">
+    <div class="container text-center">
+      <h1 class="legal-doc__title">{{ page.title | default: 'Privacy & Terms' }}</h1>
+      <p class="legal-doc__subtitle">
+        We believe in transparency. Here is our policy written in plain English, along with the legal details you need to know.
+      </p>
+      <div class="legal-doc__meta">
+        <span class="badge">Last updated: {{ page.updated_at | default: 'now' | date: "%B %d, %Y" }}</span>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Content Layout {%- endcomment -%}
+  <div class="container legal-doc__layout">
+    {%- if section.settings.use_page_content -%}
+      <div class="legal-doc__page-content rte">
+        {{ page.content }}
+      </div>
+    {%- else -%}
+      {%- comment -%} Sticky Sidebar for TOC {%- endcomment -%}
+      <aside class="legal-doc__sidebar hidden-mobile">
+        <nav class="legal-toc">
+          <div class="legal-toc__title">In this document</div>
+          <ul class="legal-toc__list">
+            {%- for block in section.blocks -%}
+              <li>
+                <a href="#block-{{ block.id }}" class="legal-toc__link js-toc-link">
+                  {{ block.settings.title }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      </aside>
+
+      {%- comment -%} Main Policy Blocks {%- endcomment -%}
+      <main class="legal-doc__main">
+        <div class="legal-blocks">
+          {%- for block in section.blocks -%}
+            <div class="legal-block" id="block-{{ block.id }}" {{ block.shopify_attributes }}>
+              <h2 class="legal-block__title">{{ block.settings.title }}</h2>
+              
+              {%- if block.settings.tldr != blank -%}
+                <div class="legal-block__tldr">
+                  <div class="tldr-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div class="tldr-content">
+                    <span class="tldr-label">The short version:</span>
+                    <p>{{ block.settings.tldr }}</p>
+                  </div>
+                </div>
+              {%- endif -%}
+
+              <div class="legal-block__body rte">
+                {{ block.settings.content }}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </main>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .legal-doc {
+    --bg-color: var(--color-background, #ffffff);
+    --text-color: var(--color-text, #111827);
+    --muted-color: var(--color-text-muted, #6b7280);
+    --border-color: var(--color-border, #e5e7eb);
+    --accent-light: color-mix(in srgb, var(--accent) 15%, transparent);
+    background-color: var(--bg-color);
+  }
+
+  /* Hero */
+  .legal-doc__hero {
+    padding: 80px 20px;
+    background: linear-gradient(180deg, var(--accent-light) 0%, var(--bg-color) 100%);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 60px;
+  }
+  .legal-doc__title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .legal-doc__subtitle {
+    font-size: 1.125rem;
+    color: var(--muted-color);
+    max-width: 600px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+  .legal-doc__meta .badge {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+
+  /* Layout */
+  .legal-doc__layout {
+    display: flex;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    position: relative;
+    align-items: flex-start;
+  }
+
+  /* Sidebar */
+  .legal-doc__sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 100px; /* Adjust based on your header height ! */
+  }
+  .legal-toc {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .legal-toc__title {
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+  .legal-toc__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .legal-toc__link {
+    display: block;
+    color: var(--muted-color);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    line-height: 1.4;
+  }
+  .legal-toc__link:hover {
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  /* Main Blocks */
+  .legal-doc__main {
+    flex-grow: 1;
+    min-width: 0;
+  }
+  .legal-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+  .legal-block {
+    scroll-margin-top: 120px; /* Offset for anchor links */
+  }
+  .legal-block__title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border-color);
+  }
+
+  /* TLDR Box */
+  .legal-block__tldr {
+    display: flex;
+    gap: 16px;
+    background: var(--accent-light);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 30px;
+  }
+  .tldr-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--bg-color);
+    border-radius: 10px;
+    color: var(--accent);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  .tldr-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tldr-label {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tldr-content p {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 1.05rem;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  /* Rich Text Overrides for Policy */
+  .legal-block__body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted-color);
+  }
+  .legal-block__body h3 {
+    font-size: 1.25rem;
+    color: var(--text-color);
+    margin-top: 30px;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .legal-block__body p {
+    margin-bottom: 20px;
+  }
+  .legal-block__body ul {
+    margin-bottom: 20px;
+    padding-left: 24px;
+    list-style: disc;
+  }
+  .legal-block__body li {
+    margin-bottom: 8px;
+  }
+  .legal-block__body a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .legal-block__body a:hover {
+    color: var(--text-color);
+  }
+
+  /* Standard page content (fallback) */
+  .legal-doc__page-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .legal-doc__layout {
+      flex-direction: column;
+    }
+    .hidden-mobile {
+      display: none;
+    }
+    .legal-doc__hero {
+      padding: 60px 20px 40px;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  class StickyToc {
+    constructor() {
+      this.links = document.querySelectorAll('.js-toc-link');
+      if (!this.links.length) return;
+      this.setupSmoothScroll();
+    }
+    setupSmoothScroll() {
+      this.links.forEach(link => {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('href');
+          if (targetId && targetId.startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(targetId);
+            if (target) {
+              const headerOffset = 100;
+              const elementPosition = target.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+              });
+            }
+          }
+        });
+      });
+    }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    new StickyToc();
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Legal Document",
+  "settings": [
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#4F46E5"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_page_content",
+      "label": "Use default Shopify page content",
+      "info": "If unchecked, the blocks below will be used to show your rewritten policy layout.",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "policy_section",
+      "name": "Policy Section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Data Collection"
+        },
+        {
+          "type": "textarea",
+          "id": "tldr",
+          "label": "TL;DR Summary",
+          "default": "We only collect what we need to process your order."
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Legal Content",
+          "default": "<p>Full legal terminology goes here...</p>"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "policy_section",
+        "settings": {
+          "title": "1. What Information We Collect",
+          "tldr": "We only collect data necessary to provide our services and improve your experience. We never sell your personal information.",
+          "content": "<p>When you visit our site, we collect certain information about your device, your interaction with the site, and information necessary to process your purchases. This includes your name, billing address, shipping address, payment information, email address, and phone number.</p><p>We use this information to fulfill your orders, communicate with you, screen our orders for potential risk or fraud, and provide you with information or advertising relating to our products or services when in line with the preferences you have shared with us.</p>"
+        }
+      },
+      {
+        "type": "policy_section",
+        "settings": {
+          "title": "2. How We Share Your Information",
+          "tldr": "We share your information only with trusted partners like Shopify (who powers our store) and our shipping providers, purely to fulfill your order.",
+          "content": "<p>We share your Personal Information with service providers to help us provide our services and fulfill our contracts with you. For example, we use Shopify to power our online store. We may also share your Personal Information to comply with applicable laws and regulations, to respond to a subpoena, search warrant or other lawful request for information we receive, or to otherwise protect our rights.</p>"
+        }
+      },
+      {
+        "type": "policy_section",
+        "settings": {
+          "title": "3. Your Rights & Choices",
+          "tldr": "You have full control. You can ask us to update or delete your data at any time.",
+          "content": "<p>If you are a resident of the EEA or California, you have the right to access the Personal Information we hold about you, to port it to a new service, and to ask that your Personal Information be corrected, updated, or erased. If you would like to exercise these rights, please contact us through our contact page.</p>"
+        }
+      },
+      {
+        "type": "policy_section",
+        "settings": {
+          "title": "4. Security & Retention",
+          "tldr": "We store your data securely and discard it when it is no longer needed.",
+          "content": "<p>When you place an order through the Site, we will retain your Personal Information for our records unless and until you ask us to erase this information. We implement robust security measures to protect your data from unauthorized access, using industry-standard encryption protocols.</p>"
+        }
+      },
+      {
+        "type": "policy_section",
+        "settings": {
+          "title": "5. Simple Terms & Conditions",
+          "tldr": "By using our store, you agree to play fair, and we agree to provide you with the best service possible. Here are the ground rules.",
+          "content": "<p>These Terms of Service apply to all users of the site. By accessing or using any part of the site, you agree to be bound by these Terms. Any new features or tools which are added to the current store shall also be subject to the Terms of Service. We reserve the right to update, change or replace any part of these Terms by posting updates and/or changes to our website.</p><ul><li>You must be of the age of majority in your jurisdiction to use this site.</li><li>You may not use our products for any illegal or unauthorized purpose.</li><li>We reserve the right to refuse service to anyone for any reason at any time.</li></ul>"
+        }
+      },
+      {
+        "type": "policy_section",
+        "settings": {
+          "title": "6. Contact Us",
+          "tldr": "Have questions about your privacy or our terms? Reach out to us.",
+          "content": "<p>For more information about our privacy practices, if you have questions, or if you would like to make a complaint, please contact us by email at the address provided on our store's contact page.</p>"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

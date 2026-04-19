@@ -10,10 +10,68 @@
 {
   "sections": {
     "main": {
-      "type": "page",
+      "type": "main-legal-doc",
       "settings": {
-        "show_updated_date": true
-      }
+        "use_page_content": false
+      },
+      "blocks": {
+        "block-1": {
+          "type": "policy_section",
+          "settings": {
+            "title": "1. What Information We Collect",
+            "tldr": "We only collect data necessary to provide our services and improve your experience. We never sell your personal information.",
+            "content": "<p>When you visit our site, we collect certain information about your device, your interaction with the site, and information necessary to process your purchases. This includes your name, billing address, shipping address, payment information, email address, and phone number.</p><p>We use this information to fulfill your orders, communicate with you, screen our orders for potential risk or fraud, and provide you with information or advertising relating to our products or services when in line with the preferences you have shared with us.</p>"
+          }
+        },
+        "block-2": {
+          "type": "policy_section",
+          "settings": {
+            "title": "2. How We Share Your Information",
+            "tldr": "We share your information only with trusted partners like Shopify (who powers our store) and our shipping providers, purely to fulfill your order.",
+            "content": "<p>We share your Personal Information with service providers to help us provide our services and fulfill our contracts with you. For example, we use Shopify to power our online store. We may also share your Personal Information to comply with applicable laws and regulations, to respond to a subpoena, search warrant or other lawful request for information we receive, or to otherwise protect our rights.</p>"
+          }
+        },
+        "block-3": {
+          "type": "policy_section",
+          "settings": {
+            "title": "3. Your Rights & Choices",
+            "tldr": "You have full control. You can ask us to update or delete your data at any time.",
+            "content": "<p>If you are a resident of the EEA or California, you have the right to access the Personal Information we hold about you, to port it to a new service, and to ask that your Personal Information be corrected, updated, or erased. If you would like to exercise these rights, please contact us through our contact page.</p>"
+          }
+        },
+        "block-4": {
+          "type": "policy_section",
+          "settings": {
+            "title": "4. Security & Retention",
+            "tldr": "We store your data securely and discard it when it is no longer needed.",
+            "content": "<p>When you place an order through the Site, we will retain your Personal Information for our records unless and until you ask us to erase this information. We implement robust security measures to protect your data from unauthorized access, using industry-standard encryption protocols.</p>"
+          }
+        },
+        "block-5": {
+          "type": "policy_section",
+          "settings": {
+            "title": "5. Simple Terms & Conditions",
+            "tldr": "By using our store, you agree to play fair, and we agree to provide you with the best service possible. Here are the ground rules.",
+            "content": "<p>These Terms of Service apply to all users of the site. By accessing or using any part of the site, you agree to be bound by these Terms. Any new features or tools which are added to the current store shall also be subject to the Terms of Service. We reserve the right to update, change or replace any part of these Terms by posting updates and/or changes to our website.</p><ul><li>You must be of the age of majority in your jurisdiction to use this site.</li><li>You may not use our products for any illegal or unauthorized purpose.</li><li>We reserve the right to refuse service to anyone for any reason at any time.</li></ul>"
+          }
+        },
+        "block-6": {
+          "type": "policy_section",
+          "settings": {
+            "title": "6. Contact Us",
+            "tldr": "Have questions about your privacy or our terms? Reach out to us.",
+            "content": "<p>For more information about our privacy practices, if you have questions, or if you would like to make a complaint, please contact us by email at the address provided on our store's contact page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "block-1",
+        "block-2",
+        "block-3",
+        "block-4",
+        "block-5",
+        "block-6"
+      ]
     }
   },
   "order": [

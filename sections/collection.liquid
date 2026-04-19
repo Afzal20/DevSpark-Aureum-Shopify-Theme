@@ -296,13 +296,13 @@
 /* ── Sidebar ─────────────────────────────────────────────────── */
 .collection-sidebar {
   flex-shrink: 0;
-  width: 200px;
+  width: 220px;
   position: sticky;
   top: 80px;
   border: 1px solid var(--color-border-subtle);
   border-radius: 10px;
   background: var(--color-surface);
-  padding: 14px;
+  padding: 10px 14px;
 }
 .collection-sidebar__head {
   display: flex;
@@ -398,7 +398,7 @@
 
 /* ── Responsive breakpoints ──────────────────────────────────── */
 @media (min-width: 1200px) {
-  .collection-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .collection-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
   .collection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -572,10 +572,19 @@
         headers: { 'X-Requested-With': 'XMLHttpRequest' }
       });
       if (!response.ok) throw new Error('Request failed');
-      const sections = await response.json();
-      const sectionHtml = sections[sectionId];
-      if (!sectionHtml) throw new Error('Section payload missing');
-      const doc = new DOMParser().parseFromString(sectionHtml, 'text/html');
+      const contentType = response.headers.get('content-type') || '';
+      let doc;
+
+      if (contentType.indexOf('application/json') !== -1) {
+        const sections = await response.json();
+        const sectionHtml = sections[sectionId];
+        if (!sectionHtml) throw new Error('Section payload missing');
+        doc = new DOMParser().parseFromString(sectionHtml, 'text/html');
+      } else {
+        const html = await response.text();
+        doc = new DOMParser().parseFromString(html, 'text/html');
+      }
+
       const incomingGrid = doc.getElementById('collection-grid');
       const incomingPaginationData = doc.getElementById('collection-pagination-data');
       if (!incomingGrid) throw new Error('Product grid missing');
@@ -608,7 +617,7 @@
       entries.forEach(function (entry) {
         if (entry.isIntersecting && autoLoadEnabled) loadNextProducts();
       });
-    }, { rootMargin: '200px 0px' });
+    }, { rootMargin: '320px 0px' });
 
     imageObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -637,6 +646,11 @@
   }
 
   window.addEventListener('scroll', onScrollOrResize, { passive: true });
+  window.addEventListener('scroll', function () {
+    if (!autoLoadEnabled || !nextUrl || loading) return;
+    const nearBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 400;
+    if (nearBottom) loadNextProducts();
+  }, { passive: true });
   window.addEventListener('resize', onScrollOrResize);
 })();
 {% endjavascript %}
