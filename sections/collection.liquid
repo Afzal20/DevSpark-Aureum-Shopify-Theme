@@ -296,13 +296,13 @@
 /* ── Sidebar ─────────────────────────────────────────────────── */
 .collection-sidebar {
   flex-shrink: 0;
-  width: 220px;
+  width: 200px;
   position: sticky;
   top: 80px;
   border: 1px solid var(--color-border-subtle);
   border-radius: 10px;
   background: var(--color-surface);
-  padding: 10px 14px;
+  padding: 14px;
 }
 .collection-sidebar__head {
   display: flex;
@@ -398,7 +398,7 @@
 
 /* ── Responsive breakpoints ──────────────────────────────────── */
 @media (min-width: 1200px) {
-  .collection-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .collection-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
   .collection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
